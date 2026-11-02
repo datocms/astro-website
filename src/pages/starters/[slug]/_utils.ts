@@ -17,7 +17,7 @@ export type DeploymentType = 'netlify' | 'vercel' | 'heroku' | 'github';
 type EnvValue =
   | {
       type: 'datocmsAccessToken';
-      tokenName: string;
+      tokenName?: string;
     }
   | {
       type: 'datocmsProjectUrl';
@@ -134,13 +134,11 @@ export function normalizeManifest(
         ? {
             [manifest.datocmsApiTokenEnvName]: {
               type: 'datocmsAccessToken',
-              tokenName: 'Read-only API token',
             },
           }
         : {
             DATO_API_TOKEN: {
               type: 'datocmsAccessToken',
-              tokenName: 'Read-only API token',
             },
           }),
       ...(manifest.projectUrlEnvName
