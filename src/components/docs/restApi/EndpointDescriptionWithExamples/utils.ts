@@ -106,8 +106,7 @@ export async function markdownWithExamples(content: string) {
 }
 
 type ParsedItem =
-  | { type: 'html'; content: string }
-  | { type: 'example'; id: string; alone?: boolean };
+  { type: 'html'; content: string } | { type: 'example'; id: string; alone?: boolean };
 
 export function parseHtmlWithExamples(html: string): ParsedItem[] {
   const root = parse(html);
