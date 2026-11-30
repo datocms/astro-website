@@ -133,12 +133,12 @@ export const wellKnown: MiddlewareHandler = ({ url }, next) => {
 };
 
 export const security: MiddlewareHandler = async (context, next) => {
-  const response = await next();
+  let response = await next();
 
   if (context.routePattern === IMAGE_ENDPOINT_ROUTE_PATTERN) {
     // The image endpoint serves content that we do not control, so it gets a
     // stricter policy than our own pages. See `~/lib/imageEndpoint`.
-    sandboxImageEndpointResponse(response);
+    response = sandboxImageEndpointResponse(response);
   } else {
     response.headers.set(
       'content-security-policy',

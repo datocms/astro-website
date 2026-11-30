@@ -14,26 +14,22 @@ function imageResponse(contentType: string, body = 'bytes') {
 
 describe('sandboxImageEndpointResponse', () => {
   it('sandboxes an SVG', () => {
-    const response = imageResponse('image/svg+xml', scriptedSvg);
+    const result = sandboxImageEndpointResponse(imageResponse('image/svg+xml', scriptedSvg));
 
-    sandboxImageEndpointResponse(response);
-
-    expect(response.headers.get('content-security-policy')).toBe(SANDBOX_CSP);
-    expect(response.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(result.headers.get('content-security-policy')).toBe(SANDBOX_CSP);
+    expect(result.headers.get('x-content-type-options')).toBe('nosniff');
   });
 
   it('serves the SVG itself unchanged', async () => {
-    const response = imageResponse('image/svg+xml', scriptedSvg);
+    const result = sandboxImageEndpointResponse(imageResponse('image/svg+xml', scriptedSvg));
 
-    sandboxImageEndpointResponse(response);
-
-    expect(response.status).toBe(200);
-    expect(await response.text()).toBe(scriptedSvg);
-    expect(response.headers.get('content-type')).toBe('image/svg+xml');
-    expect(response.headers.get('cache-control')).toBe('public, max-age=31536000');
+    expect(result.status).toBe(200);
+    expect(await result.text()).toBe(scriptedSvg);
+    expect(result.headers.get('content-type')).toBe('image/svg+xml');
+    expect(result.headers.get('cache-control')).toBe('public, max-age=31536000');
   });
 
-  it('sandboxes every response, whatever its type or status', () => {
+  it('sandboxes every response, whatever its type or status', async () => {
     const responses = [
       imageResponse('image/webp'),
       imageResponse('image/png'),
@@ -42,10 +38,11 @@ describe('sandboxImageEndpointResponse', () => {
     ];
 
     for (const response of responses) {
-      sandboxImageEndpointResponse(response);
+      const result = sandboxImageEndpointResponse(response);
 
-      expect(response.headers.get('content-security-policy')).toBe(SANDBOX_CSP);
-      expect(response.headers.get('x-content-type-options')).toBe('nosniff');
+      expect(result.status).toBe(response.status);
+      expect(result.headers.get('content-security-policy')).toBe(SANDBOX_CSP);
+      expect(result.headers.get('x-content-type-options')).toBe('nosniff');
     }
   });
 
@@ -53,8 +50,28 @@ describe('sandboxImageEndpointResponse', () => {
     const response = imageResponse('image/svg+xml', scriptedSvg);
     response.headers.set('content-security-policy', 'frame-ancestors https://example.com');
 
-    sandboxImageEndpointResponse(response);
+    const result = sandboxImageEndpointResponse(response);
 
-    expect(response.headers.get('content-security-policy')).toBe(SANDBOX_CSP);
+    expect(result.headers.get('content-security-policy')).toBe(SANDBOX_CSP);
+  });
+
+  // A response from `fetch()` has the same kind of headers as a response from
+  // the cache of a Cloudflare Worker: `set()` throws on them.
+  it('sandboxes a response whose headers cannot be changed', async () => {
+    const response = await fetch(`data:image/svg+xml,${encodeURIComponent(scriptedSvg)}`);
+    expect(() => response.headers.set('x-test', '1')).toThrow(TypeError);
+
+    const result = sandboxImageEndpointResponse(response);
+
+    expect(result.headers.get('content-security-policy')).toBe(SANDBOX_CSP);
+    expect(result.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(result.headers.get('content-type')).toBe('image/svg+xml');
+    expect(await result.text()).toBe(scriptedSvg);
+  });
+
+  it('gives back a response whose headers can still be changed', () => {
+    const result = sandboxImageEndpointResponse(imageResponse('image/webp'));
+
+    expect(() => result.headers.set('strict-transport-security', 'max-age=1')).not.toThrow();
   });
 });

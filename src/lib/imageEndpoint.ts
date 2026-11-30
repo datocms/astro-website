@@ -43,9 +43,21 @@ const SANDBOX_CSP = "default-src 'none'; style-src 'unsafe-inline'; form-action 
 
 /**
  * Makes a response of the image endpoint inert when a browser opens it as a
- * document. The response itself, SVG included, is served unchanged.
+ * document. The body, SVG included, is served unchanged.
+ *
+ * It returns a new response and does not change the one it gets. On Cloudflare
+ * the image endpoint keeps its responses in the cache of the Worker, and the
+ * headers of a response that comes from that cache cannot be changed: `set()`
+ * throws, and the request ends with a 500.
  */
-export function sandboxImageEndpointResponse(response: Response): void {
-  response.headers.set('content-security-policy', SANDBOX_CSP);
-  response.headers.set('x-content-type-options', 'nosniff');
+export function sandboxImageEndpointResponse(response: Response): Response {
+  const headers = new Headers(response.headers);
+  headers.set('content-security-policy', SANDBOX_CSP);
+  headers.set('x-content-type-options', 'nosniff');
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
 }
