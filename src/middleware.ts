@@ -4,6 +4,7 @@ import { DEPLOYMENT_DESTINATION, SECRET_API_TOKEN } from 'astro:env/server';
 import { sequence } from 'astro:middleware';
 import { parse } from 'node-html-parser';
 import { baseUrl, isDraftModeEnabled } from './lib/draftMode';
+import { IMAGE_ENDPOINT_ROUTE_PATTERN, sandboxImageEndpointResponse } from './lib/imageEndpoint';
 import { convertHtmlToMarkdown } from './lib/llmtxt';
 import logToRollbar from './lib/logToRollbar';
 import apiCatalog from './documents/well-known/api-catalog.json?raw';
@@ -131,14 +132,21 @@ export const wellKnown: MiddlewareHandler = ({ url }, next) => {
   return new Response(file.body, { headers });
 };
 
-export const security: MiddlewareHandler = async (_context, next) => {
+export const security: MiddlewareHandler = async (context, next) => {
   const response = await next();
 
+  if (context.routePattern === IMAGE_ENDPOINT_ROUTE_PATTERN) {
+    // The image endpoint serves content that we do not control, so it gets a
+    // stricter policy than our own pages. See `~/lib/imageEndpoint`.
+    sandboxImageEndpointResponse(response);
+  } else {
+    response.headers.set(
+      'content-security-policy',
+      'frame-ancestors https://datocms.admin.datocms.com https://cms.datocms.com https://plugins-cdn.datocms.com http://localhost:3002 http://localhost:3000',
+    );
+  }
+
   response.headers.set('strict-transport-security', 'max-age=63072000; includeSubdomains; preload');
-  response.headers.set(
-    'content-security-policy',
-    'frame-ancestors https://datocms.admin.datocms.com https://cms.datocms.com https://plugins-cdn.datocms.com http://localhost:3002 http://localhost:3000',
-  );
 
   // ronak: point agents at our machine-readable resources
   if ((response.headers.get('content-type') || '').includes('text/html')) {
