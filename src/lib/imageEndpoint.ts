@@ -1,11 +1,14 @@
 /**
  * Hardening for Astro's image endpoint.
  *
- * The endpoint fetches a file from one of the hosts in `image.domains` and
- * serves it back from our own origin. One of those hosts is
- * `www.datocms-assets.com`, where anyone with a free DatoCMS account can upload
- * files, so what the endpoint returns is untrusted content served as
- * www.datocms.com.
+ * The endpoint fetches a file from another host and serves it back from our own
+ * origin. The `image` setting in `astro.config.ts` says which hosts: Mux, and
+ * the part of `www.datocms-assets.com` that holds the files of our own DatoCMS
+ * project.
+ *
+ * That list is the first protection. This file is the second one, for the day
+ * the list is too wide again: it used to allow all of `www.datocms-assets.com`,
+ * where anyone with a free DatoCMS account can upload files.
  *
  * Astro does not re-encode SVG sources: it returns them unchanged, as
  * `image/svg+xml`. Without a sandbox, a browser that opens such a response in a
