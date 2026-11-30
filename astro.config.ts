@@ -234,6 +234,14 @@ export default defineConfig({
   // This project does not use static markdown, only remote. See our <Markdown /> component
   markdown: {},
   vite: {
+    // For `astro dev` only. The browser loads the video player (`VideoPlayer` of
+    // `react-datocms`) straight from `node_modules`, and one of the packages it
+    // imports, `react-string-replace`, is CommonJS. The browser cannot import
+    // that, so the player never starts. Listing the package here makes Vite
+    // convert it first. Production builds do not need this.
+    optimizeDeps: {
+      include: ['react-datocms > react-string-replace'],
+    },
     plugins: [
       // Stop the build when a client JS chunk that a page loads immediately is
       // larger than the limit. The plugin examines the entry chunks and the
