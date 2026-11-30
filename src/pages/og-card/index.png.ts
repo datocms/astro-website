@@ -74,22 +74,25 @@ export const GET: APIRoute = async ({ request, url }) => {
             gap: '20px',
           })}"
         >
-          ${kicker
-            ? /* HTML */ `<div
-                style="${css({
-                  fontSize: '30px',
-                  color: '#71788a',
-                  letterSpacing: '-0.04em',
-                  textTransform: 'uppercase',
-                  display: 'flex',
-                  fontWeight: 'bold',
-                })}"
-              >
-                ${kicker}
-              </div>`
-            : ''}
-          ${logoPngUrl
-            ? /* HTML */ `
+          ${
+            kicker
+              ? /* HTML */ `<div
+                  style="${css({
+                    fontSize: '30px',
+                    color: '#71788a',
+                    letterSpacing: '-0.04em',
+                    textTransform: 'uppercase',
+                    display: 'flex',
+                    fontWeight: 'bold',
+                  })}"
+                >
+                  ${kicker}
+                </div>`
+              : ''
+          }
+          ${
+            logoPngUrl
+              ? /* HTML */ `
               <img
                 src="${logoPngUrl}"
                 style"${css({
@@ -100,24 +103,28 @@ export const GET: APIRoute = async ({ request, url }) => {
                 })}"
               />
             `
-            : ''}
-          ${title
-            ? /* HTML */ `
-                <div
-                  style="${css({
-                    fontSize: `${title.length < 40 ? 90 : 70}px`,
-                    letterSpacing: '-0.06em',
-                    lineHeight: '0.9',
-                    display: 'flex',
-                    fontWeight: 'bold',
-                  })}"
-                >
-                  ${title}
-                </div>
-              `
-            : ''}
-          ${excerpt
-            ? `
+              : ''
+          }
+          ${
+            title
+              ? /* HTML */ `
+                  <div
+                    style="${css({
+                      fontSize: `${title.length < 40 ? 90 : 70}px`,
+                      letterSpacing: '-0.06em',
+                      lineHeight: '0.9',
+                      display: 'flex',
+                      fontWeight: 'bold',
+                    })}"
+                  >
+                    ${title}
+                  </div>
+                `
+              : ''
+          }
+          ${
+            excerpt
+              ? `
               <div
                 style="${css({
                   fontSize: '28px',
@@ -128,10 +135,12 @@ export const GET: APIRoute = async ({ request, url }) => {
                 ${truncate(excerpt, { length: 200 })}
               </div>
             `
-            : ''}
+              : ''
+          }
         </div>
-        ${pills && pills.length > 0
-          ? `
+        ${
+          pills && pills.length > 0
+            ? `
           <div
             style="${css({
               display: 'flex',
@@ -160,7 +169,8 @@ export const GET: APIRoute = async ({ request, url }) => {
               )
               .join('')}
           </div>`
-          : ''}
+            : ''
+        }
         <div
           style="${css({
             display: 'flex',
