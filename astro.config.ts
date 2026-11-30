@@ -195,7 +195,13 @@ export default defineConfig({
   // page before the click.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   image: {
-    domains: ['image.mux.com', 'www.datocms-assets.com'],
+    // What `/_image` may fetch: Mux thumbnails, and the files of our own DatoCMS
+    // project (205). Do not allow all of `www.datocms-assets.com`: that host also
+    // serves what every other DatoCMS customer uploads.
+    domains: ['image.mux.com'],
+    remotePatterns: [
+      { protocol: 'https', hostname: 'www.datocms-assets.com', pathname: '/205/**' },
+    ],
   },
   trailingSlash: 'never',
   env: {
