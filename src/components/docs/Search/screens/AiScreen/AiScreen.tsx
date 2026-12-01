@@ -26,7 +26,7 @@ const AskAi = lazy(() => import('./AskAi').then((m) => ({ default: m.AskAi })));
 export function AiScreen() {
   const {
     state: { searchInput },
-    actions: { setSearchInput, goHome, goAi },
+    actions: { setSearchInput, goSearch, goAi },
     meta: { aiInitialQuestion },
   } = useSearch();
 
@@ -77,7 +77,7 @@ export function AiScreen() {
     }
     if (e.key === 'Backspace' && searchInput === '' && !isAsking) {
       e.preventDefault();
-      goHome();
+      goSearch();
       return;
     }
     if (e.key === 'Enter') {

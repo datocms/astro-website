@@ -262,7 +262,7 @@
   }
 }
 
-/* === Header (back, title, close) of the search and AI screens === */
+/* === Header (back, title, close) of the AI screen === */
 
 .cardHeader {
   display: flex;
@@ -338,7 +338,7 @@
   margin-right: calc(var(--space-3xs) * -1);
 }
 
-/* === Input rows (top for home and search, bottom for AI) === */
+/* === Input rows (top for the search, bottom for AI) === */
 
 .inputRow,
 .bottomInputRow {
@@ -456,7 +456,7 @@
   margin-top: auto;
 }
 
-/* === Section label (Search, Quick links, Try asking) === */
+/* === Section label (Quick links, Try asking) === */
 
 .sectionLabel {
   padding: var(--space-sm) 0 var(--space-2xs);
@@ -472,7 +472,7 @@
 }
 
 /*
- * === Rows of the home, of the search prompts and of the AI prompts ===
+ * === Rows: Ask AI, the quick links and the AI prompts ===
  * A prompt is a sentence and can wrap: the icon aligns with the first line.
  * A row goes to the full width of the card body, as a result.
  */
@@ -538,6 +538,39 @@
   flex: 1;
   min-width: 0;
   text-wrap: pretty;
+}
+
+/*
+ * === Pinned row (Ask AI, between the text field and the card body) ===
+ * The row does not scroll with the results. Its tint goes to the full
+ * width of the card, as the tint of a row in the card body.
+ */
+
+.pinnedRow {
+  flex-shrink: 0;
+  padding: var(--space-3xs) var(--space-md);
+  border-bottom: 1px solid var(--border-default);
+}
+
+/* The query in the row stays on one line: a long query does not move the results. */
+.rowLabelOneLine {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The shortcut of the row. A touch screen has no keys, thus it shows from 768. */
+.rowHint {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  height: 1lh;
+}
+
+@media (min-width: 768px) {
+  .rowHint {
+    display: inline-flex;
+  }
 }
 
 /* === Disclaimer footer (AI screen) === */

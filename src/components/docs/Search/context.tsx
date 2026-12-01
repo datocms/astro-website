@@ -9,26 +9,47 @@ import {
   useState,
 } from 'react';
 
-import { capture, isPostHogReady, makeSessionId } from './lib/posthog';
+import { ALL_GROUP_ID } from './constants';
+import { capture, captureBeforeUnload, isPostHogReady, makeSessionId } from './lib/posthog';
 
-export type Screen = 'home' | 'search' | 'ai';
+export type Screen = 'search' | 'ai';
 
 type SearchState = {
   screen: Screen;
   searchInput: string;
+  selectedGroup: string;
 };
 
 type SearchActions = {
   setSearchInput: (value: string) => void;
+  setSelectedGroup: (id: string) => void;
   closeModal: () => void;
-  goHome: () => void;
+  /** Go back to the search, with the query that it had. */
   goSearch: () => void;
   goAi: (question?: string) => void;
 };
 
 type Telemetry = {
   posthogReady: boolean;
-  trackSearchQuery: (props: { group: string; result_count: number }) => void;
+  trackSearchQuery: (props: {
+    group: string;
+    result_count: number;
+    query_hash: string;
+    looks_like_question: boolean;
+  }) => void;
+  trackResultClick: (props: {
+    position: number;
+    group: string;
+    source: string;
+    query_hash: string;
+    via: 'click' | 'enter';
+  }) => void;
+  trackAskAiChosen: (props: {
+    via: 'click' | 'enter' | 'shortcut';
+    has_query: boolean;
+    looks_like_question: boolean;
+    preselected: boolean;
+  }) => void;
   trackAiQuestion: (props: { turn_index: number }) => void;
   trackAiFeedback: (props: {
     sentiment: 'up' | 'down';
@@ -62,9 +83,20 @@ type ProviderProps = {
 };
 
 export function SearchProvider({ onClose, children }: ProviderProps) {
-  const [screen, setScreen] = useState<Screen>('home');
+  const [screen, setScreen] = useState<Screen>('search');
   const [searchInput, setSearchInput] = useState('');
+  const [selectedGroup, setSelectedGroup] = useState<string>(ALL_GROUP_ID);
   const [aiInitialQuestion, setAiInitialQuestion] = useState<string | undefined>(undefined);
+
+  /*
+   * The two screens share the text field state. The search query stays
+   * here while the AI screen is open, and "back" puts it in the field again.
+   */
+  const screenRef = useRef<Screen>(screen);
+  screenRef.current = screen;
+  const searchInputRef = useRef(searchInput);
+  searchInputRef.current = searchInput;
+  const savedSearchQueryRef = useRef('');
 
   const sessionIdRef = useRef<string>('');
   if (!sessionIdRef.current) sessionIdRef.current = makeSessionId();
@@ -116,14 +148,27 @@ export function SearchProvider({ onClose, children }: ProviderProps) {
     }
   }, []);
 
-  const trackSearchQuery = useCallback<Telemetry['trackSearchQuery']>(
+  const trackSearchQuery = useCallback<Telemetry['trackSearchQuery']>((props) => {
+    ranQueriesRef.current += 1;
+    capture('search_query_ran', { session_id: sessionIdRef.current, ...props });
+  }, []);
+
+  /*
+   * The search runs for each query, also for a query that goes to the AI.
+   * Thus a click on a result, not a query, shows that the visitor used the
+   * search path.
+   */
+  const trackResultClick = useCallback<Telemetry['trackResultClick']>(
     (props) => {
-      ranQueriesRef.current += 1;
-      capture('search_query_ran', { session_id: sessionIdRef.current, ...props });
-      if (props.result_count > 0) markPathUsed('search');
+      markPathUsed('search');
+      captureBeforeUnload('search_result_clicked', { session_id: sessionIdRef.current, ...props });
     },
     [markPathUsed],
   );
+
+  const trackAskAiChosen = useCallback<Telemetry['trackAskAiChosen']>((props) => {
+    capture('search_ask_ai_chosen', { session_id: sessionIdRef.current, ...props });
+  }, []);
 
   const trackAiQuestion = useCallback<Telemetry['trackAiQuestion']>(
     (props) => {
@@ -138,16 +183,14 @@ export function SearchProvider({ onClose, children }: ProviderProps) {
     capture('ai_answer_feedback', { session_id: sessionIdRef.current, ...props });
   }, []);
 
-  const goHome = useCallback(() => {
-    setScreen('home');
+  const goSearch = useCallback(() => {
+    if (screenRef.current === 'ai') setSearchInput(savedSearchQueryRef.current);
+    setScreen('search');
     setAiInitialQuestion(undefined);
   }, []);
 
-  const goSearch = useCallback(() => {
-    setScreen('search');
-  }, []);
-
   const goAi = useCallback((question?: string) => {
+    if (screenRef.current === 'search') savedSearchQueryRef.current = searchInputRef.current;
     const trimmed = question?.trim();
     setAiInitialQuestion(trimmed || undefined);
     setSearchInput('');
@@ -156,21 +199,30 @@ export function SearchProvider({ onClose, children }: ProviderProps) {
 
   const value = useMemo<SearchContextValue>(
     () => ({
-      state: { screen, searchInput },
-      actions: { setSearchInput, closeModal: onClose, goHome, goSearch, goAi },
+      state: { screen, searchInput, selectedGroup },
+      actions: { setSearchInput, setSelectedGroup, closeModal: onClose, goSearch, goAi },
       meta: { aiInitialQuestion },
-      telemetry: { posthogReady, trackSearchQuery, trackAiQuestion, trackAiFeedback },
+      telemetry: {
+        posthogReady,
+        trackSearchQuery,
+        trackResultClick,
+        trackAskAiChosen,
+        trackAiQuestion,
+        trackAiFeedback,
+      },
     }),
     [
       screen,
       searchInput,
+      selectedGroup,
       onClose,
-      goHome,
       goSearch,
       goAi,
       aiInitialQuestion,
       posthogReady,
       trackSearchQuery,
+      trackResultClick,
+      trackAskAiChosen,
       trackAiQuestion,
       trackAiFeedback,
     ],

@@ -78,15 +78,6 @@ export const goToEntries: GoToEntry[] = [
   { label: 'Next.js quickstart', url: '/docs/next-js' },
 ];
 
-export const searchStarterPrompts = [
-  'Visual Editing',
-  'Structured Text',
-  'Modular Content',
-  'Cache Tags',
-  'Plugin SDK',
-  'MCP Server',
-];
-
 export const aiStarterPrompts = [
   'How do I fetch content from DatoCMS?',
   'How can I optimize my website cache?',

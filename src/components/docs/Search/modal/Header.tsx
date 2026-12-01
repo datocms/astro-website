@@ -9,11 +9,11 @@ type Props = {
 
 export function ModalHeader({ title }: Props) {
   const {
-    actions: { goHome, closeModal },
+    actions: { goSearch, closeModal },
   } = useSearch();
   return (
     <div className={s.cardHeader}>
-      <button type="button" className={s.backButton} onClick={goHome} aria-label="Back">
+      <button type="button" className={s.backButton} onClick={goSearch} aria-label="Back">
         <span>
           <IconReact icon={ArrowLeft} />
         </span>

@@ -1,4 +1,8 @@
-type PostHogLike = { capture: (event: string, properties?: Record<string, unknown>) => void };
+type CaptureOptions = { send_instantly?: boolean; transport?: 'sendBeacon' };
+
+type PostHogLike = {
+  capture: (event: string, properties?: Record<string, unknown>, options?: CaptureOptions) => void;
+};
 
 function getPostHog(): PostHogLike | null {
   if (typeof window === 'undefined') return null;
@@ -8,6 +12,15 @@ function getPostHog(): PostHogLike | null {
 
 export function capture(event: string, properties?: Record<string, unknown>): void {
   getPostHog()?.capture(event, properties);
+}
+
+/*
+ * For an event that occurs immediately before the page unloads (a click on
+ * a result). The browser sends a beacon after the unload, thus the event is
+ * not lost with the queue of the page.
+ */
+export function captureBeforeUnload(event: string, properties?: Record<string, unknown>): void {
+  getPostHog()?.capture(event, properties, { send_instantly: true, transport: 'sendBeacon' });
 }
 
 export function isPostHogReady(): boolean {

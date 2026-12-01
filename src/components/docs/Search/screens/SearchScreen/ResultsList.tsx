@@ -16,9 +16,10 @@ type Props = {
   results: ResultWithArea[];
   selectedIndex: number;
   onHover: (idx: number) => void;
+  onOpen: (idx: number) => void;
 };
 
-export function ResultsList({ results, selectedIndex, onHover }: Props) {
+export function ResultsList({ results, selectedIndex, onHover, onOpen }: Props) {
   const isCommunity = results[0]?.area.id === 'community';
   return (
     <div>
@@ -29,6 +30,7 @@ export function ResultsList({ results, selectedIndex, onHover }: Props) {
           className={cn(s.result, selectedIndex === i && s.selected)}
           data-selected={selectedIndex === i || undefined}
           onMouseEnter={() => onHover(i)}
+          onClick={() => onOpen(i)}
           style={{ ['--i' as any]: i }}
         >
           <div className={s.resultArea}>
