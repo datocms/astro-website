@@ -1,5 +1,5 @@
 import { KNOWLEDGE_BASE_URL } from 'astro:env/client';
-import ky from 'ky';
+import ky, { HTTPError } from 'ky';
 import type { Result } from '../types';
 import { highlight } from './highlight';
 
@@ -7,6 +7,8 @@ const ENDPOINT = `${KNOWLEDGE_BASE_URL}/search`;
 
 type SearchResponse = {
   query: string;
+  /** True when the best result has a low relevance score. */
+  lowConfidence?: boolean;
   results: Array<{
     url?: string;
     label?: string;
@@ -18,6 +20,14 @@ type SearchResponse = {
 
 export type WebsiteResult = Result & { source?: string };
 
+export type WebsiteSearch = {
+  results: WebsiteResult[];
+  /** The server is not sure that the results match the query. */
+  lowConfidence: boolean;
+  /** The server refused the request: too many requests in one minute. */
+  rateLimited: boolean;
+};
+
 export type SearchFilter = { include: string[] } | { exclude: string[] };
 
 function splitLabel(label: string): { category?: string; title: string } {
@@ -26,13 +36,13 @@ function splitLabel(label: string): { category?: string; title: string } {
   return { category: label.slice(0, idx), title: label.slice(idx + 3) };
 }
 
-const cache = new Map<string, WebsiteResult[]>();
+const cache = new Map<string, WebsiteSearch>();
 
 export async function searchInWebsite(
   query: string,
   filter: SearchFilter,
   signal?: AbortSignal,
-): Promise<WebsiteResult[]> {
+): Promise<WebsiteSearch> {
   const filterKey =
     'include' in filter
       ? `in=${[...filter.include].sort().join(',')}`
@@ -46,7 +56,9 @@ export async function searchInWebsite(
   else searchParams.exclude = filter.exclude.join(',');
 
   try {
-    const { results } = await ky.get<SearchResponse>(ENDPOINT, { searchParams, signal }).json();
+    const { results, lowConfidence } = await ky
+      .get<SearchResponse>(ENDPOINT, { searchParams, signal })
+      .json();
 
     const seen = new Set<string>();
     const out: WebsiteResult[] = [];
@@ -63,11 +75,13 @@ export async function searchInWebsite(
         date: r.date,
       });
     }
-    cache.set(cacheKey, out);
-    return out;
+    const search = { results: out, lowConfidence: lowConfidence === true, rateLimited: false };
+    cache.set(cacheKey, search);
+    return search;
   } catch (error) {
     if ((error as Error)?.name === 'AbortError') throw error;
     console.error(`Error searching DatoCMS docs: ${error}`);
-    return [];
+    const rateLimited = error instanceof HTTPError && error.response.status === 429;
+    return { results: [], lowConfidence: false, rateLimited };
   }
 }

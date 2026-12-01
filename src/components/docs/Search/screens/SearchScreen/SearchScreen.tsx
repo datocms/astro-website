@@ -22,7 +22,7 @@ import { ResultsList } from './ResultsList';
 import { SkeletonResults } from './SkeletonResults';
 import { fetchResults } from './fetchResults';
 import type { ResultWithArea } from './types';
-import { ArrowRight, Sparkles } from 'lucide';
+import { ArrowRight, Sparkles, TriangleAlert } from 'lucide';
 import { IconReact } from '~/components/Icon/Icon';
 
 /*
@@ -69,10 +69,15 @@ export function SearchScreen() {
   const [selectedIndex, setSelectedIndex] = useState(() => defaultIndexFor(searchInput));
   const [results, setResults] = useState<ResultWithArea[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  // The two flags are for the results on the screen.
+  const [lowConfidence, setLowConfidence] = useState(false);
+  const [rateLimited, setRateLimited] = useState(false);
   const [communityCount, setCommunityCount] = useState(0);
   // True after the visitor moves the selection with the arrow keys.
   const movedSelectionRef = useRef(false);
   const queryHashRef = useRef('');
+  // True when the pointer, not a key, set the selection.
+  const pointerSelectionRef = useRef(false);
   const isMac = useMemo(isMacPlatform, []);
 
   const trimmedInput = searchInput.trim();
@@ -83,6 +88,7 @@ export function SearchScreen() {
   const hasResults = results.length > 0;
   const isQueryLongEnough = debouncedSearchTerm.length >= 2;
   const isQuestion = looksLikeQuestion(trimmedInput);
+  const isLowConfidence = lowConfidence && !isEmpty && !isBusy && hasResults;
   const defaultIndex = defaultIndexFor(trimmedInput);
   const listLength = isEmpty ? goToEntries.length : isBusy ? 0 : results.length;
   const firstIndex = isEmpty ? FIRST_LIST_INDEX : AI_ROW_INDEX;
@@ -98,6 +104,8 @@ export function SearchScreen() {
   useEffect(() => {
     if (!isQueryLongEnough) {
       setResults([]);
+      setLowConfidence(false);
+      setRateLimited(false);
       setIsLoading(false);
       return;
     }
@@ -115,13 +123,18 @@ export function SearchScreen() {
       .then(([res, queryHash]) => {
         if (controller.signal.aborted) return;
         queryHashRef.current = queryHash;
-        setResults(res);
+        setResults(res.results);
+        setLowConfidence(res.lowConfidence);
+        setRateLimited(res.rateLimited);
         setIsLoading(false);
+        // A refused request is not a search.
+        if (res.rateLimited) return;
         trackSearchQuery({
           group: selectedGroup,
-          result_count: res.length,
+          result_count: res.results.length,
           query_hash: queryHash,
           looks_like_question: looksLikeQuestion(debouncedSearchTerm),
+          low_confidence: res.lowConfidence,
         });
       })
       .catch((error) => {
@@ -162,17 +175,33 @@ export function SearchScreen() {
     if (!movedSelectionRef.current) setSelectedIndex(defaultIndex);
   }, [results, defaultIndex]);
 
+  /*
+   * The selected row stays in view when the keys or new results move the
+   * selection. The pointer is already on the row that it selects, thus a
+   * scroll then moves the list under the pointer.
+   */
   useEffect(() => {
+    if (pointerSelectionRef.current) {
+      pointerSelectionRef.current = false;
+      return;
+    }
     if (!bodyRef.current) return;
     const el = bodyRef.current.querySelector('[data-selected="true"]');
     if (el) (el as HTMLElement).scrollIntoView({ block: 'nearest', behavior: 'auto' });
   }, [selectedIndex]);
+
+  const selectWithPointer = (index: number) => {
+    if (index === selectedIndex) return;
+    pointerSelectionRef.current = true;
+    setSelectedIndex(index);
+  };
 
   const askAi = (via: 'click' | 'enter' | 'shortcut') => {
     trackAskAiChosen({
       via,
       has_query: !isEmpty,
       looks_like_question: isQuestion,
+      low_confidence: isLowConfidence,
       preselected: via === 'enter' && isQuestion && !movedSelectionRef.current,
     });
     goAi(trimmedInput);
@@ -259,7 +288,7 @@ export function SearchScreen() {
           <button
             type="button"
             className={cn(s.row, selectedIndex === AI_ROW_INDEX && s.rowSelected)}
-            onMouseEnter={() => setSelectedIndex(AI_ROW_INDEX)}
+            onMouseEnter={() => selectWithPointer(AI_ROW_INDEX)}
             onClick={() => askAi('click')}
           >
             <span className={s.rowIcon}>
@@ -289,7 +318,7 @@ export function SearchScreen() {
                   href={entry.url}
                   className={cn(s.row, selectedIndex === idx && s.rowSelected)}
                   data-selected={selectedIndex === idx || undefined}
-                  onMouseEnter={() => setSelectedIndex(idx)}
+                  onMouseEnter={() => selectWithPointer(idx)}
                   onClick={closeModal}
                 >
                   <span className={s.rowIcon}>
@@ -314,19 +343,31 @@ export function SearchScreen() {
               <ResultsList
                 results={results}
                 selectedIndex={selectedIndex - FIRST_LIST_INDEX}
-                onHover={(i) => setSelectedIndex(i + FIRST_LIST_INDEX)}
+                onHover={(i) => selectWithPointer(i + FIRST_LIST_INDEX)}
                 onOpen={(i) => trackResult(i, 'click')}
               />
             ) : null}
 
             {!isBusy && !hasResults && isQueryLongEnough && (
               <p className={s.statusLine}>
-                Sorry, no results found for &ldquo;{trimmedInput}&rdquo;.
+                {rateLimited ? (
+                  'Too many searches in a short time. Try again in a minute.'
+                ) : (
+                  <>Sorry, no results found for &ldquo;{trimmedInput}&rdquo;.</>
+                )}
               </p>
             )}
           </>
         )}
       </ModalBody>
+      {isLowConfidence && (
+        <div className={s.searchNote} role="status">
+          <span className={s.disclaimerIcon}>
+            <IconReact icon={TriangleAlert} />
+          </span>
+          <span className={s.disclaimerText}>These results may not match exactly. Try Ask AI.</span>
+        </div>
+      )}
     </>
   );
 }

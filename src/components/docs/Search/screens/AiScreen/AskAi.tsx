@@ -11,7 +11,7 @@ import { Streamdown } from 'streamdown';
 import { createCodePlugin } from '@streamdown/code';
 
 import s from '../../style.module.css';
-import { streamAskAi } from '../../apis/ask';
+import { AskRateLimitError, streamAskAi } from '../../apis/ask';
 import { useSearch } from '../../context';
 import { Thinking } from './Thinking';
 import { ThumbsDown, ThumbsUp } from 'lucide';
@@ -64,6 +64,7 @@ type Props = {
 
 export const AskAi = forwardRef<AskAiHandle, Props>(function AskAi({ initialQuestion }, ref) {
   const {
+    actions: { setSearchInput },
     telemetry: { posthogReady, trackAiQuestion, trackAiFeedback },
   } = useSearch();
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -140,7 +141,15 @@ export const AskAi = forwardRef<AskAiHandle, Props>(function AskAi({ initialQues
       if ((err as Error).name === 'AbortError') return;
       const current = turnsRef.current;
       const last = current.at(-1);
-      if (last && last.role === 'assistant' && last.content === '') {
+      if (err instanceof AskRateLimitError) {
+        /*
+         * The server did not accept the question. The question goes back
+         * into the text field, thus the visitor can send it again, and the
+         * conversation does not keep a question with no answer.
+         */
+        updateTurns(baseTurns);
+        setSearchInput(question);
+      } else if (last && last.role === 'assistant' && last.content === '') {
         updateTurns(current.slice(0, -1));
       }
       setAiError((err as Error).message || 'Something went wrong. Try asking again.');

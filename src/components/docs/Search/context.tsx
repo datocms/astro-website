@@ -36,6 +36,7 @@ type Telemetry = {
     result_count: number;
     query_hash: string;
     looks_like_question: boolean;
+    low_confidence: boolean;
   }) => void;
   trackResultClick: (props: {
     position: number;
@@ -48,6 +49,7 @@ type Telemetry = {
     via: 'click' | 'enter' | 'shortcut';
     has_query: boolean;
     looks_like_question: boolean;
+    low_confidence: boolean;
     preselected: boolean;
   }) => void;
   trackAiQuestion: (props: { turn_index: number }) => void;

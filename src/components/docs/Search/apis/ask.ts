@@ -9,6 +9,14 @@ export type AskChunk = {
   reasoning?: string;
 };
 
+/* The server refused the question: too many questions in one minute. */
+export class AskRateLimitError extends Error {
+  constructor() {
+    super('Too many questions in a short time. Try again in a minute.');
+    this.name = 'AskRateLimitError';
+  }
+}
+
 export async function* streamAskAi(
   messages: AskMessage[],
   signal?: AbortSignal,
@@ -19,6 +27,7 @@ export async function* streamAskAi(
     body: JSON.stringify({ messages }),
     signal,
   });
+  if (res.status === 429) throw new AskRateLimitError();
   if (!res.ok || !res.body) throw new Error(`Ask AI request failed: ${res.status}`);
 
   const reader = res.body.getReader();

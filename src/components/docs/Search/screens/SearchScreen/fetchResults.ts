@@ -5,23 +5,37 @@ import type { ResultWithArea } from './types';
 
 export type FetchMode = { kind: 'docs'; filter: SearchFilter } | { kind: 'community' };
 
+export type FetchedResults = {
+  results: ResultWithArea[];
+  lowConfidence: boolean;
+  rateLimited: boolean;
+};
+
 export async function fetchResults(
   query: string,
   mode: FetchMode,
   signal?: AbortSignal,
-): Promise<ResultWithArea[]> {
+): Promise<FetchedResults> {
   if (mode.kind === 'community') {
     const results = await searchInCommunity(query, signal);
     const seen = new Set<string>();
-    return results.flatMap((r) => {
-      if (seen.has(r.url)) return [];
-      seen.add(r.url);
-      return [{ ...r, area: communityArea }];
-    });
+    return {
+      results: results.flatMap((r) => {
+        if (seen.has(r.url)) return [];
+        seen.add(r.url);
+        return [{ ...r, area: communityArea }];
+      }),
+      // The forum gives no relevance score.
+      lowConfidence: false,
+      rateLimited: false,
+    };
   }
-  const results = await searchInWebsite(query, mode.filter, signal);
-  return results.map((r) => ({
-    ...r,
-    area: (r.source && areasBySource[r.source]) || otherArea,
-  }));
+  const search = await searchInWebsite(query, mode.filter, signal);
+  return {
+    ...search,
+    results: search.results.map((r) => ({
+      ...r,
+      area: (r.source && areasBySource[r.source]) || otherArea,
+    })),
+  };
 }
