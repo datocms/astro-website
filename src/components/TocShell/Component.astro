@@ -129,9 +129,14 @@ const { title, note, class: className } = Astro.props;
         requestAnimationFrame(() => marker.setAttribute('data-ready', ''));
 
         wide.addEventListener('change', syncBox, { signal });
+        // The height of the box follows the sticky header. When the box
+        // grows, the browser can scroll the list back to the top: the
+        // marked link then comes back into view.
         new ResizeObserver(() => {
           this.#measure();
           this.#place(marker);
+          const marked = this.#active ?? pageLink;
+          if (wide.matches && marked) revealInList(marked, body);
           syncMore();
         }).observe(body);
 
