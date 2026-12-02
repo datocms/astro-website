@@ -146,6 +146,20 @@ Many agents can work on this repo at the same time. Each agent must use its own 
 - Give each `agent-browser` call your own session: `agent-browser --session <your-name> ...`. Without `--session`, all agents share the `default` session.
 - Close only your session: `agent-browser --session <your-name> close`. Do not use `close --all`.
 
+## Git commit messages
+
+- Subject: one line, 72 characters maximum, imperative mood ("Fix", "Add",
+  "Remove"), no period at the end. It says what the commit changes, not the
+  state of the code after it.
+- Line 2 is empty.
+- Body: wrapped at 72 characters. It gives the reason for the change and the
+  details that the diff does not show. Leave it out when the subject says
+  everything.
+- One logical change for each commit. If the subject needs "and", make two
+  commits.
+- No vague subjects ("Small change", "Formatting", "Fixes").
+- The hook `scripts/commit-msg.sh` refuses a subject of more than 72 characters and a line 2 that is not empty.
+
 ## Markdown versions of the pages
 
 Each page has a Markdown version at `<path>.md`, and at its own URL with `Accept: text/markdown`. `src/lib/llmtxt/converter.ts` makes it from the HTML. `llms-txt` (a different repo) reads these files each night and makes the `/llms.txt` bundles. `knowledge` reads the same bundles. Thus the markup of a page is an API. The consumers use:
