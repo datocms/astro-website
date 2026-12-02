@@ -1,0 +1,58 @@
+/* The zoom element adds no box: the link is the box. */
+.root {
+  display: contents;
+}
+
+.media {
+  display: block;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.zoom {
+  cursor: zoom-in;
+}
+
+.zoom:focus-visible {
+  outline: 2px solid var(--border-strong);
+  outline-offset: var(--space-4xs);
+  border-radius: var(--radius-md);
+}
+
+/* The dialog is a child of the body, thus the rules are global. */
+:global(dialog[data-image-zoom-dialog]) {
+  max-width: calc(100vw - 2 * var(--space-md));
+  max-height: calc(100vh - 2 * var(--space-md));
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface-default);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: zoom-out;
+}
+
+:global(dialog[data-image-zoom-dialog])::backdrop {
+  background: var(--scrim-modal);
+}
+
+:global(dialog[data-image-zoom-dialog] img) {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 2 * var(--space-md));
+  object-fit: contain;
+}
+
+/*
+ * The script knows the size of the file: the image is as large as the file,
+ * but not larger than the screen. The small file shows at the same size
+ * until the large file comes.
+ */
+:global(dialog[data-image-zoom-dialog] img[data-sized]) {
+  width: min(
+    var(--zoom-width),
+    100vw - 2 * var(--space-md),
+    (100vh - 2 * var(--space-md)) * var(--zoom-ratio)
+  );
+  height: auto;
+  aspect-ratio: var(--zoom-ratio);
+}

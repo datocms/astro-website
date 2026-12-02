@@ -1,5 +1,6 @@
 ---
 import { CardCarousel } from '~/components/CardCarousel';
+import { ImageZoom } from '~/components/ImageZoom';
 import { ResponsiveImage } from '~/components/ResponsiveImage';
 import { readFragment, type FragmentOf } from '~/lib/datocms/graphql';
 import { ImageCarouselFragment } from './graphql';
@@ -26,6 +27,7 @@ function carouselSizes(ratio: number) {
   /*
   A row of images that scrolls on the horizontal axis. All the images have
   the height that the editor sets. On a narrow screen, the height is less.
+  A click on an image opens it at full size (ImageZoom).
   The figure is a group of Content Link: the alts of the images (in draft
   mode, they have the stega of the gallery) make the figure the target of
   one overlay, and do not go up to the article.
@@ -39,19 +41,21 @@ function carouselSizes(ratio: number) {
           (asset) =>
             asset.responsiveImage && (
               <div role="listitem" class={styles.item}>
-                <ResponsiveImage
-                  data={asset.responsiveImage}
-                  imgStyle={{
-                    width: 'auto',
-                    maxWidth: 'none',
-                    height: `min(${carouselHeight}px, 60vw)`,
-                  }}
-                  sizes={
-                    asset.width && asset.height
-                      ? carouselSizes(asset.width / asset.height)
-                      : undefined
-                  }
-                />
+                <ImageZoom url={asset.lightboxImageUrl} width={asset.width} height={asset.height}>
+                  <ResponsiveImage
+                    data={asset.responsiveImage}
+                    imgStyle={{
+                      width: 'auto',
+                      maxWidth: 'none',
+                      height: `min(${carouselHeight}px, 60vw)`,
+                    }}
+                    sizes={
+                      asset.width && asset.height
+                        ? carouselSizes(asset.width / asset.height)
+                        : undefined
+                    }
+                  />
+                </ImageZoom>
               </div>
             ),
         )

@@ -1,0 +1,106 @@
+---
+import styles from './style.module.css';
+
+interface Props {
+  /**
+   * The address of the image at full size. Without it, the image does not
+   * open: the link has no address.
+   */
+  url?: string | null;
+  /** The size of the file in px. The dialog opens at the final size of the image. */
+  width?: number | null;
+  height?: number | null;
+}
+
+// The file at full size is not wider than 2000px (`w: 2000, fit: max`).
+const MAX_WIDTH = 2000;
+
+const { url, width, height } = Astro.props;
+const zoomWidth = width && height ? Math.min(width, MAX_WIDTH) : undefined;
+const zoomRatio = width && height ? width / height : undefined;
+---
+
+{
+  /*
+  An image that opens at full size in a dialog. The slot holds the image.
+  Without JS, the link opens the image file. One dialog serves all the
+  images of the page.
+*/
+}
+<image-zoom class={styles.root}>
+  <a
+    href={url ?? undefined}
+    class:list={[styles.media, url && styles.zoom]}
+    data-image-zoom={url ? '' : undefined}
+    data-zoom-width={url ? zoomWidth : undefined}
+    data-zoom-ratio={url ? zoomRatio : undefined}
+    aria-label={url ? 'Open the image at full size' : undefined}
+  >
+    <slot />
+  </a>
+</image-zoom>
+
+<script>
+  import { WebComponent } from '~/lib/WebComponent';
+
+  // Open the large image in a modal dialog. Make one dialog for the page.
+  let zoom: { dialog: HTMLDialogElement; img: HTMLImageElement } | undefined;
+  // The address of the last image that the visitor opened. A file that
+  // loads late for an older image does not replace the current image.
+  let current = '';
+
+  function zoomDialog() {
+    if (zoom) return zoom;
+    const dialog = document.createElement('dialog');
+    dialog.setAttribute('data-image-zoom-dialog', '');
+    dialog.setAttribute('aria-label', 'Image at full size');
+    const img = document.createElement('img');
+    img.alt = '';
+    dialog.append(img);
+    // A click anywhere closes the dialog.
+    dialog.addEventListener('click', () => dialog.close());
+    document.body.append(dialog);
+    zoom = { dialog, img };
+    return zoom;
+  }
+
+  customElements.define(
+    'image-zoom',
+    class extends WebComponent {
+      parsedCallback() {
+        const link = this.$<HTMLAnchorElement>(':scope > a');
+        // A small image has no zoom: the link has no address.
+        if (!link.hasAttribute('data-image-zoom')) return;
+        this.on(link, 'click', (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+          const { dialog, img } = zoomDialog();
+          event.preventDefault();
+          const thumbnail = link.querySelector('img');
+          const full = link.href;
+          current = full;
+
+          // The dialog has the final size of the image from the start, thus
+          // it does not change its size when the large file comes.
+          const { zoomWidth, zoomRatio } = link.dataset;
+          img.style.setProperty('--zoom-width', zoomWidth ? `${zoomWidth}px` : '');
+          img.style.setProperty('--zoom-ratio', zoomRatio ?? '');
+          img.toggleAttribute('data-sized', Boolean(zoomWidth && zoomRatio));
+          img.alt = thumbnail?.alt ?? '';
+
+          // First the small file that the page already has, then the large
+          // file when it is loaded.
+          const preview = thumbnail?.complete ? thumbnail.currentSrc : '';
+          img.src = preview || full;
+          if (preview && preview !== full) {
+            const loader = new Image();
+            loader.onload = () => {
+              if (current === full) img.src = full;
+            };
+            loader.src = full;
+          }
+          dialog.showModal();
+        });
+      }
+    },
+  );
+</script>
