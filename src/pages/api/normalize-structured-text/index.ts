@@ -20,6 +20,52 @@ type InternalLinkError = {
   fieldPath: string;
 };
 
+const ON_CALL_PROJECT = 33592490;
+const ON_CALL_CARD_TABLE = 6361603213;
+const TRIAGE_COLUMN = 6361603214;
+
+/**
+ * Finds a card of the On Call card table that names the record and that is
+ * not done. The search skips the Done column and the Not now column: a card
+ * there is closed, and a new problem must open a new card.
+ */
+async function findOpenCardForRecord(
+  basecamp: Awaited<ReturnType<typeof buildBasecampClient>>,
+  itemId: string,
+) {
+  const { body: cardTable } = await basecamp.cardTables.get({
+    params: { bucketId: ON_CALL_PROJECT, cardTableId: ON_CALL_CARD_TABLE },
+  });
+
+  const openColumns = cardTable.lists.filter(
+    (column) => column.type === 'Kanban::Triage' || column.type === 'Kanban::Column',
+  );
+
+  // The content of a card links to the record with this path.
+  const recordPath = `/items/${itemId}/edit`;
+
+  for (const column of openColumns) {
+    for (let page = 1; ; page++) {
+      const { body: cards } = await basecamp.cardTableCards.list({
+        params: { bucketId: ON_CALL_PROJECT, columnId: column.id },
+        query: { page },
+      });
+
+      const card = cards.find((card) => !card.completed && card.content?.includes(recordPath));
+
+      if (card) {
+        return card;
+      }
+
+      if (cards.length === 0) {
+        break;
+      }
+    }
+  }
+
+  return undefined;
+}
+
 export const OPTIONS: APIRoute = () => {
   return new Response('OK', withCORS());
 };
@@ -202,10 +248,18 @@ export const POST: APIRoute = async ({ url, request }) => {
     );
 
     if (Object.keys(impossibleChangesByFieldId).length > 0) {
-      const ON_CALL_PROJECT = 33592490;
-      const TRIAGE_LIST = 6361603214;
-
       const basecamp = await buildBasecampClient();
+
+      // Each save of the record calls this webhook again. When an open card
+      // already names the record, do not open a second card.
+      const openCard = await findOpenCardForRecord(basecamp, item.id);
+
+      if (openCard) {
+        return json(
+          { result: `Open card already exists: ${openCard.app_url}`, errors },
+          withCORS(),
+        );
+      }
 
       const content = /* HTML */ `
         <p>
@@ -245,7 +299,7 @@ export const POST: APIRoute = async ({ url, request }) => {
       await basecamp.cardTableCards.create({
         params: {
           bucketId: ON_CALL_PROJECT,
-          columnId: TRIAGE_LIST,
+          columnId: TRIAGE_COLUMN,
         },
         body: {
           title: '[Website] Unable to link to records in some structured text fields',
