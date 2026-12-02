@@ -183,18 +183,6 @@ Density is generous on marketing surfaces: big type, much air, one idea for each
 
 This system came from overnice's work ("Warm Logic" is their name for the route), merged with the needs of the old site. It is still in progress. The reference pages above are the evidence. The other pages are not.
 
-**Key Characteristics:**
-
-- Six themes (yellow, orange, green, purple, blue, pink). Each is a set of three surfaces: a near-white paper, a bright accent and a deep inverse, in the hue of the accent (the deep of the yellow, green and purple themes is a neighbouring hue: see Colors). The docs have a seventh theme of their own (see "The docs theme").
-- Full-bleed bands of flat colour; a theme changes from section to section, never inside a component.
-- Two-tone headlines: the claim in the text colour, then the aside in a muted tone of the same hue.
-- One sans (ABC Oracle) at two weights, tight negative tracking; Geist Mono for code and product chrome: 500 in code blocks, and on the page 400 on light grounds and 500 on dark grounds.
-- Pill buttons with an arrow; instant hover that swaps the two colours.
-- The product as code-rendered scenes, cut off by the edge of the band, with a top-left corner radius only.
-- Pixel art as the playful signature: pixel videos of hands and people in the page closer, a pixel hover on photos.
-- Diagrams with one grammar (pill, track, pulse, ring) for what the product does when it is not a screen.
-- Totally flat: no shadows.
-
 ## Colors
 
 Six families for the site, and a seventh theme for the docs. Each family has a deep tone, a bright accent and a paper white. The paper always takes the hue of the accent. The deep takes it too in orange, blue and pink; in the other three it is a different hue that goes with the accent: a brown under the yellow (Espresso), a forest green under the lime green (Fern Deep), a dark plum-violet under the purple, a little warmer than the accent (Iris Deep). The frontmatter holds the anchors; `src/styles/tokens.css` holds the alpha steps and the semantic tokens that components use.
@@ -213,49 +201,33 @@ The names here are the design names. In `tokens.css` each theme block gives its 
 
 Careful: Docs Ink (`#1b1b1b`), the ink of the docs theme, is a near black with no hue. It is not the deep tone of a theme.
 
-### Primary
+### The families
 
-- **Pollen** (pollen): the accent of the yellow theme. A full band, the accent half of a split, the light button, the enterprise plan. It is light, so text on it is always dark (Espresso).
-- **Espresso** (espresso): the deep of the yellow theme. The text, the inverse band, the footer of a yellow page, the deep button.
-- **Cream Paper** (cream-paper): the page of the yellow theme. A white that leans to yellow.
+A section picks its theme with `data-theme`; the children inherit. The theme of each page is in "Page themes" (Layout). The pillars: Editing is green, Developers is purple, AI is blue, Media is pink. The home page is orange.
 
-### Secondary
-
-The five other themes have the same three roles. A section picks its theme with `data-theme`; the children inherit.
-
-- **Ember** (ember) on **Ember Deep** (ember-deep) and **Ember Paper** (ember-paper). Orange: the home page, Help, Brand.
-- **Fern** (fern) on **Fern Deep** (fern-deep) and **Fern Paper** (fern-paper). Green: News, the Editing pillar.
-- **Iris** (iris) on **Iris Deep** (iris-deep) and **Iris Paper** (iris-paper). Purple, a violet (hue 295) on a dark plum-violet deep (hue 301, a little warmer than the accent): Company and support, pricing, the Developers pillar.
-- **Glacier** (glacier) on **Harbour Deep** (harbour-deep) and **Glacier Paper** (glacier-paper). Blue: Ecosystem, the pages for buyers (enterprise, compare), the AI pillar.
-- **Bubblegum** (bubblegum) on **Plum Deep** (plum-deep) and **Bubblegum Paper** (bubblegum-paper). Pink, a rose (hue 10, 36 degrees from Ember) on a wine deep: Partners, the Media pillar.
-
-The theme of each page is in "Page themes" (Layout).
+- **The accent** is light in each theme, so text on it is always the deep. It is a full band, the accent half of a split, a button.
+- **The deep** is the text, the inverse band, the footer.
+- **The paper** is the page: a white that leans to the hue of the accent.
 
 The six accents follow one rule in OKLCH: each accent keeps the lightness and the hue of overnice's value, and its chroma is 82% of the most chroma that sRGB gives at that lightness and hue. The percentage aligns them: a colour at the edge of sRGB looks neon next to the others, and a colour far from it looks faded. Bubblegum and Iris are darker than the rule gives, because at their lightness 82% is a pastel. Do not make an accent lighter to make it softer: a lighter orange is a salmon. The comments of the theme blocks in `tokens.css` have the values and the reasons. Keep the rule when you add or change a hue.
 
-### Tertiary
+### Signals, code and pixels
 
-- **Signal Green** (signal-green, `--surface-positive`, `#3f9a4a`) and **Signal Red** (signal-red, `--surface-negative`, `#f25f5a`): a change applied, something deleted or refused. Only in diagrams, status and form feedback. They do not change with the theme.
-- **Code Espresso** (code-espresso, `#2b1615`, the `--code-background` of the yellow theme) and the `--code-background` of the other themes: the background of a code card. It is a calmer, deeper shade of the theme deep than the inverse surface. The syntax colours come from one OKLCH rule (see the comment in `tokens.css`): keywords take the accent hue, strings, constants and functions take three other hues of the family.
-- **Pixel highlights** (`--theme-pixel-highlight`): the brightest cells of the pixel pictures, a light partner of the accent. Default: cream `#f8f2c2` (not Cream Paper: a deeper cream). Orange: Pollen. Green: lime `#eef0a8`. Purple and docs: lilac `#d1c4ff` (`--color-lilac-pale`). Blue: aqua `#cbf5ee`. Pink: peach `#ffd6b3`.
+- **Signal Green** (signal-green, `--surface-positive`) and **Signal Red** (signal-red, `--surface-negative`): a change applied, something deleted or refused. Only in diagrams, status and form feedback. They do not change with the theme.
+- **Code Espresso** (code-espresso, the `--code-background` of the yellow theme) and the `--code-background` of the other themes: the background of a code card. It is a calmer, deeper shade of the theme deep than the inverse surface. The syntax colours come from one OKLCH rule (see the comment in `tokens.css`).
+- **Pixel highlights** (`--theme-pixel-highlight`): the brightest cells of the pixel pictures, a light partner of the accent. Each theme sets its own in `tokens.css`.
 
 ### Neutral
 
-There is no grey. The neutrals are the deep tone of the theme at alpha: text-soft at 80% on the page and 92% on the accent, text-muted at 61 to 93% (each theme sets the alpha that gives 4.5:1 on its ground: yellow holds 66%, orange and green need about 90% on the accent), and the hairline border at about 11% (in the dark scheme, the paper ink at 18%: a light line on a dark page needs more alpha). The one lighter role is the quiet run of a two-tone headline or display lockup (3:1, large text only). **White** (white) is only for a card that sits on a surface that stays light. The docs theme is the exception (next section).
+There is no grey. The neutrals are the deep tone of the theme at an alpha, and each theme sets the alpha that gives 4.5:1 on its ground. The hairline border is the deep at about 11% (in the dark scheme, the paper ink at 18%: a light line on a dark page needs more alpha). **White** (white) is only for a card that sits on a surface that stays light. The docs theme is the exception: its neutrals are greys.
 
 ### The docs theme
 
-The docs are a tool, not a story, thus they have a theme of their own: `docs`. Only the docs layout uses it. The dashboard and its login pages (in the `web` repository) take the same theme: `scripts/brand-assets.mjs` writes its colours and the purple of the field into `packages/ui-static/styles/_website-theme.css` of that repository.
+The docs are a tool, not a story, thus they have a theme of their own: `docs`. Only the docs layout uses it. The dashboard and its login pages (in the `web` repository) take the same colours.
 
-**The idea.** The page is neutral: white paper, an ink with no hue, greys. The orange of the brand is the one hue, and it is small: a mark here and there (the entry that you read, the active tab, a border, an icon, a decoration of the docs home), never a band or a large fill. The orange is never a brown: a dark orange, or an orange mixed with a grey, is a brown. Thus no text is orange in the light scheme, and the orange is always the accent itself or a light tint of it on the page.
+The page is neutral: white paper, an ink with no hue (Docs Ink), greys. The orange of the brand is the one hue, and it is small: a mark here and there, never a band or a large fill, and never text in the light scheme (a dark orange is a brown). The callouts have their own hues, not the hue of the theme.
 
-- **Grounds.** The page is white, and the ink is **Docs Ink** (docs-ink, `#1b1b1b`): a near black with no hue (OKLCH L 0.22, C 0). The tints of the ink are greys: this is the exception to "There is no grey". In the dark scheme the grounds have no hue, the text is a light grey with no hue (OKLCH L 0.94, C 0), also the running text, and the faint chip (inline code, a soft button) is the paper at 8%, not a tint of the accent. The docs have no accent band in light. In dark, the accent ground is a dark neutral band (OKLCH L 0.19) with the bright accent as text (`--theme-dark-band`): the one place where the text on the accent ground is light.
-- **The accent** (Ember, `#f07a3d`, `--surface-accent`): the hairline of the entry that you read in the table of contents, the active tab, the focus ring, the hit of a search, the border of a chip, the icons of the sidebar footer and of the external links, the border of a hovered Quickstart tile, the tints of the glyphs of the docs home, the symbol in the sidebar in the dark scheme (in light it is the ink, as BRAND.md asks for the logo on a light ground). A tint of the accent on the page (`--surface-accent-faint`) is for a small area at rest or on hover: a tag, a tile, a cell. It is never the fill of a list entry: a pale orange next to a grey is a salmon.
-- **No orange text in the light scheme.** An orange text with 4.5:1 on white is dark (OKLCH L 0.58 or less), and a dark orange is a brown. Thus `--text-accent` is Docs Ink (`--theme-text-accent`). In dark, `--text-accent` is the bright accent (`--theme-accent-bright`, `#ff915c`), which is not a brown.
-- **Links and navigation.** A link is ink with a 1px underline in the colour of the text, and the underline goes on hover. The sidebar is neutral: hover and the entry that you read are the same grey (`--surface-inverse-faint`), and the entry that you read has a 500 label. The table of contents marks the entry that you read with a 2px hairline in the accent, and it follows the scroll (`spyHeadings` in `src/lib/headingSpy.ts`, as `TocShell`). A chip has the page surface, a 1px accent border and ink text.
-- **The callouts do not take the hue of the theme.** Each kind has its own hue: info blue, tip violet, positive green, warning amber, danger red. The theme gives them as theme data (`--theme-status-*`); `--surface-status-*` and `--text-status-*` read it. A theme without the data keeps the old rule: info and tip are a tint of the ink, warning is a tint of the accent.
-- **The code card** is a near black with no hue (`#1d1d1d`). Only the syntax has colours.
-- **The hero of the docs home** has a pixel field (`src/components/docs/PixelField`): the renderer of the pixel videos, with live cells from a slow noise, in the `docsField` palette (a grid of the ground colour; no accent, no glints). The colours are those of the brand band of the login page of the dashboard. In light the ground is Ember Paper (`--surface-pixel-field-ground`), and the cells are a warm grey: the deep ink of the orange theme (`--color-orange-deep-5`) at 3%, 7% and 13% on that paper. In dark the ground is the page, and the cells are the light ink of the page (2%, 6%, 12%) with a part of the purple of the brand (3%, 7%, 13%). The pixel highlight of the docs is the lilac (`--color-lilac-pale`). 6px cells, steps of 125ms, the shared lens. The field is empty at the top left (the headline) and dense at the right and at the bottom. No gradient.
+All the rules of the docs: `src/components/docs/AGENTS.md`.
 
 ### Dark scheme
 
@@ -269,7 +241,7 @@ The site opens in the light scheme, whatever the scheme of the system: the brand
 - **Small accent shapes are the accent too.** A pill, a button or a hovered row has the accent and its deep text, as a band, in each theme and also in the docs.
 - **The code card** is a little lighter than the page and darker than the inverse. The hairline of the page is the paper ink at 18%: an alpha of the accent is a muddy line.
 - **The pictures follow.** On the accent band the silhouette of the closer and the globes draw as in the light scheme (`--surface-pixel-silhouette`, `--surface-pixel-globe-*`). A screen of the scene kit that follows the page gets the chroma of the page and sits a step under it (`global.css`): a window in the ground, not a grey box on it.
-- **The docs are neutral.** Their grounds are near black with almost no chroma, their text is the paper ink on each ground, and they have no vivid ink (the docs theme gives its own `--theme-dark-*` data). Their accent band is a dark neutral with the bright accent as text (`--theme-dark-band`, `--theme-dark-band-ink`): only the docs set these.
+- **The docs are neutral**, with a dark neutral band in the place of the accent band: `src/components/docs/AGENTS.md`.
 
 ### Colour: grounds and text roles
 
@@ -437,7 +409,7 @@ Completely flat. There are no shadows, at rest or on hover. Depth comes only fro
 - The edge of a bar that sticks over content that scrolls under it (the header, the category nav), and the edge of the breadcrumb band.
 - A box of form fields.
 
-Items that have a structure of their own (a label and a value, a number and a title and a text, a date and a title and an author) have space between them and no line: the facts of a sidebar, the steps, the posts of the blog index and of the related posts, the cards of the partners and of the tech partners, the rows of the plugins, the chapters of the user guides and of a course, the letters of the glossary. Space above a group is larger than space between its items, thus a month of the product updates still reads as a group. A line is never an ornament, and never the answer to items that are too near: give them more space. The one exception is the rows of the product updates: each row is one large link, thus a hairline between the rows shows where one link stops and the next starts (on the home, also above the closing link). On the changelog index, the month heading has space under it, thus the hover fill of the first row does not touch it.
+Items that have a structure of their own (a label and a value, a date and a title and an author) have space between them and no line: the facts of a sidebar, the posts of the blog index, the cards of the partners. Space above a group is larger than space between its items. A line is never an ornament, and never the answer to items that are too near: give them more space. The one exception is the rows of the product updates: each row is one large link, thus a hairline between the rows shows where one link stops and the next starts.
 
 No gradients: surfaces are solid, and the edge of a band cuts its content hard. One exception: a short fade at the edge of an area that scrolls (a row of tabs, a nav, a list in a card) tells that there is more content. The fade shows only at an edge that has more content.
 
@@ -448,6 +420,8 @@ Two families of form. Controls are pills: buttons, tabs, category nav items and 
 Small radii: 4px for tooltips and the windows inside a scene, 8px for inner screens, form notes and the card of a modal, 12px for code cards.
 
 ## Components
+
+The rules here are for every page. The rules of one component are next to its code, in an `AGENTS.md` file: each entry below names the file.
 
 ### Buttons
 
@@ -461,9 +435,9 @@ Friendly and direct: a pill that says where it goes. The ground under the button
   - **Solid** (the default): the main action. The colour that contrasts most with the ground, with the colour of the ground as text: the deep on the page and on the accent, the accent on the inverse.
   - **Soft:** the secondary action, next to a solid or an accent. A faint tint of the deep (of the accent on the inverse), with the primary text.
   - **Accent:** the loudest action, on the page only: the accent as fill, the deep as text (the hero "Get Started"). On the accent and on the inverse it is the same as solid.
-- **Hover:** the colours swap instantly, without a transition. Soft and accent go to the colour that contrasts most with the ground: the deep on a light or a bright ground (the page in the light scheme, the accent), the paper on a dark ground (the page in the dark scheme, the inverse, the dark band of the docs). Solid is already that colour at rest: it goes to the accent on the page in the light scheme, and to the paper everywhere else (the docs page in the dark scheme: the accent). On the accent and on the inverse, accent is the same as solid. Active keeps the hover and adds 80% opacity. Focus is a 2px outline in the current colour, 2px offset. Disabled is 40% opacity.
+- **Hover:** the colours swap instantly, without a transition. A soft or an accent button goes to the colour that contrasts most with the ground. A solid button has that colour at rest, thus it goes to the accent or to the paper. The button roles in `tokens.css` have each case. Active keeps the hover and adds 80% opacity. Focus is a 2px outline in the current colour, 2px offset. Disabled is 40% opacity.
 - **Leading logos:** a row of up to three overlapping logos (20px, 24px in size l) leads the label ("Explore Integrations"). The arrow stays optional.
-- **Contact card:** a button that reaches a person (`contact`: `sales`, `partners`, `support`) is a plain pill, with no photo. On hover and on keyboard focus, a card rises above it: the 40px portraits of the people who answer, their names and the role (muted), from the TeamMember records of the CMS (`src/components/ContactCard/contacts.ts`). The card is on the deep inverse surface of the footer (`--surface-inverse-deep`) on every ground, with an 8px radius and no shadow. Touch shows no card: the link goes straight to its page. Every sales, partner and support button has it; a button inside a link does not. The page closer band ("Questions? Ask away", to `/support`) has the support card too.
+- **Contact card:** a button that reaches a person (`contact`: `sales`, `partners`, `support`) shows a card with the people who answer, on hover and on keyboard focus: `src/components/ContactCard/AGENTS.md`.
 - **A button inside a link** (a preview that links): `<Button as="span">`, and the link sets the hover of the span with `--surface-button-hover` and `--text-button-hover`.
 - **A tint without a ground class** (an accent-subtle cell) is part of the page: its buttons take the page values.
 
@@ -481,52 +455,35 @@ There are few cards. Content sits in bands, cells and halves.
 - **Shadow Strategy:** none (see Elevation & Depth).
 - **Border:** none. Space separates two rows or two cells (see "The Space Before Line Rule").
 - **Internal Padding:** the band padding (`--section-padding-y` and `--section-padding-x`).
-- **Hover:** a cell or a row that is one link (a case study, a partner, a post, a product update) fills with the accent, instantly, and its text takes the roles of the accent. Never a tint: a tint next to a hairline is a pastel with an outline. The tints are for cells at rest, for controls (a field, a nav item) and for the docs. A cell with a cover has no fill: its title takes an underline, and the cover has its own hover. On a blog cover the seam walks 8 columns to the right in 400ms, by whole columns on an ease-out curve, and walks back when the pointer leaves (no walk with reduced motion); on a chat cover the reply bubble moves.
+- **Hover:** a cell or a row that is one link (a case study, a partner, a post, a product update) fills with the accent, instantly, and its text takes the roles of the accent. Never a tint: a tint next to a hairline is a pastel with an outline. The tints are for cells at rest, for controls (a field, a nav item) and for the docs. A cell with a cover has no fill: its title takes an underline, and the cover has its own hover (`src/components/PixelCover/AGENTS.md` for a blog cover; on a chat cover the reply bubble moves).
 
 ### Modals
 
-A modal is a small page, not a box of boxes. The search (`src/components/docs/Search`) is the reference, and the dialog that compares the Free plan and the Professional plan (`src/pages/pricing/_sub/FreeLimitsDialog.astro`) follows it.
+A modal is a small page, not a box of boxes.
 
-- **Card:** below 768, a sheet that fills the screen. From 768, a card in the centre of the viewport, on the page ground (`--surface-default`), with the 8px radius and no shadow. The card is as tall as its content, and not taller than the viewport less 30px at the top and at the bottom: it never has empty space below its content. The page behind it is dimmed with `--scrim-modal`. In the dark scheme, a 1px ring in `--border-default` shows the edge of the card. The radius is the only one: nothing inside the card has a radius, except the controls (pills).
-- **Bands, not boxes:** the Full Bleed Rule applies inside the card. A coloured surface (a note, a warning, a row with a tint, the row under the pointer) goes from side to side of the card. A coloured box with a radius and a margin around it is not permitted. The card cuts the bands at its edges.
-- **Warning band:** a warning in a modal has the signs of a warning callout of the docs: the warning tint (`--surface-status-warning`), the triangle icon (`TriangleAlert`, 20px) and the title (500) in `--text-status-warning`, and the detail in `--text-soft`. The icon is at the inset, in the centre of the first line, and the text is a column at its right.
-- **One inset:** only the text has side padding: 20px on a sheet, 30px on a card. The title, the text of each band and the first and the last cell of a table start and stop on this line. The icon of the close button, not its circle, is on this line too.
-- **Top row:** the title (`.title`) at the left and the close button at the right (a 40px circle, a muted icon of 20px). When a band of colour follows, the row has no line at the bottom: the change of surface separates them. When content on the page ground follows (the results of the search), a hairline separates them.
-- **Scroll:** when the content is taller than the card, the top row and a band directly below it stay, and only the content below them scrolls. The bottom edge of the card ends the last row, with no padding and no line after it.
-- **Tables:** a table in a modal has a row for each record, with a hairline between the rows (values to compare across columns) and the faint tint (`--surface-accent-faint`) on each second row. A value and its note are on one line, the note muted, after a dot ("3 · €39/mo per extra project"). Below 768, the name of the row is on its own line, the values are in two columns below it, and the note is on its own line with no dot.
-- **Motion:** the card comes 10px from above and fades in (160ms, ease-out), and the scrim fades in. With reduced motion, they show at once.
+- **Card:** below 768, a sheet that fills the screen. From 768, a card in the centre of the viewport, on the page ground, with the 8px radius and no shadow, as tall as its content. The page behind it is dimmed with `--scrim-modal`.
+- **Bands, not boxes:** the Full Bleed Rule applies inside the card. A coloured surface goes from side to side of the card, and nothing inside the card has a radius, except the controls (pills).
+- **One inset:** only the text has side padding: 20px on a sheet, 30px on a card. All the content starts and stops on this line.
+
+The search of the docs is the reference. The other rules (the top row, the scroll, a warning band, a table, the motion): `src/components/docs/Search/AGENTS.md`.
 
 ### Inputs / Fields
 
 - **Style:** no border at rest, Label above the control, padding 30px, square by default.
 - **Focus:** a 2px ring in the deep (`--border-strong`) drawn inside the field. Hover fills with the faint accent.
 - **Error / Disabled:** error text in `--text-negative`.
-- **Box:** the fields of a form sit in a FormBox (`src/components/FormBox`, Astro and React): a box with a 1px line in `--text-soft` and the medium radius, one row for each line of fields, the same line between the rows and between the cells of a row (a row is a stack below 768). The contact forms and the docs forms (Clone and Deploy buttons) use it; a React island takes `FormFieldReactComponent` and the control classes of `src/components/FormField/ReactComponent.tsx`.
+- **Box:** the fields of a form sit in a FormBox: `src/components/FormBox/AGENTS.md`.
 
 ### Navigation
 
-- **Header:** 82px, on the surface of the page or of the hero band, with no line at the bottom: it runs into the hero. The logo is at the left, the links start 40px after it, the actions are at the right. "Get Started" is a pill button.
-  - The links (`.labelMedium`) are 40px pills like the chips. One tint pill (`--surface-inverse-faint`) slides between the items (300ms, `cubic-bezier(0.3, 0, 0, 1)`): to the item under the cursor or with the focus, else it rests on the open item or on the group of the page that the visitor reads.
-  - The header sticks to the top. When the visitor scrolls down past it, it slides up out of view; when the visitor scrolls up by 10px or more, it slides back (200ms, the same curve). It stays while a card or the mobile menu is open, and while the pointer or the focus is in it.
-  - After a scroll of more than its height it is 64px tall and on the page ground on all pages, with a hairline at the bottom.
-  - While it shows, `--header-offset` is its height (82px or 64px), else 0. Each sticky element adds it to its top (or uses `--sticky-offset`, which contains it), thus it moves down with the header.
-- **Dropdown cards:** a card hangs from the bottom of the header under its item, with a width that comes from its columns (one for Customers and Partners, two for Product and Resources). The item of the tint pill (under the cursor, open, or of the page) is wide: its label has the 16px of a button at each side, and the other items have 10px, because the bar has no room for six wide items. When the wide item changes, the labels slide to their new places with the duration and the curve of the pill (a translate, not a change of layout at each frame). This is the one place where a hover moves its neighbours. The text of a card starts under the label of its item. A card with one column and no promo is compact: 40px of air on all sides, and no heading when the heading repeats the label of the item. Philosophy and Pricing are plain links.
-  - The card is a field of the deep of the page theme (light text), as the footer, with no border: it stands apart from a page hero and from an accent hero. The tint pill of the open item stays the faint tint.
-  - The air is one step: 40px around the card and between its sections, 16px under a heading, 12px between the links. Muted headings, `.title` links, muted descriptions.
-  - One shell holds every card: from closed it grows down from the header (260ms) and the rows arrive 20ms apart; from another card it glides to the new place and size (300ms, the same curve) while the two contents cross-fade. With reduced motion, the swaps are instant.
-  - The Product card has a field at its right with the ground of the footer: the invitation to the demo (title, muted line with a face, solid button, and a pixel hand that stands on the bottom edge). The face plays and the hand mounts when the menu opens for the first time on the page: the hand comes in once and stays in its OK pose, and it pauses when the menu closes.
-  - No other card has a field, and the mobile menu has none: the menus are a map of pages, the demo is the one action, and the demo is not usable on a phone.
-- **Breadcrumb:** each detail page that has an index (a post, a plugin, a partner, a chapter) has a band of 64px directly below its hero, on the page ground, with a hairline at the bottom (`src/components/Breadcrumb/`). `/cms/*` and `/compare/*` have no index and no band.
-  - At the left, `←` and the trail of the pages above, as muted `.labelMedium` links joined by `/` (an underline on hover). The trail is short, one or two items (`src/data/breadcrumbs.ts`, then a category, a course or a partner from the CMS). The same trail gives the `BreadcrumbList` JSON-LD.
-  - At the right, the actions on the page (MarkdownActions, neutral variant), hidden on phones.
-  - The band sticks to the top, below the header while the header shows. When it sticks, the trail ends with `/` and the name of the page in the text colour: they fade in, come 8px from the left and get sharp from a 4px blur (320ms, `cubic-bezier(0.23, 1, 0.32, 1)`; with reduced motion, only the fade). When the band stops to stick, the name goes at once.
-  - One line always: the last item that shows truncates with an ellipsis.
-  - Other sticky elements add `--sticky-offset` (the header offset, plus 64px when the band is on the page) to their top.
+- **Header:** 82px, on the surface of the page or of the hero band, with no line at the bottom: it runs into the hero. It sticks to the top, slides out of view when the visitor scrolls down, and comes back on a scroll up. After a scroll of more than its height it is 64px tall and on the page ground, with a hairline at the bottom. Its dropdown cards are a field of the deep of the page theme, as the footer, with no border. All the rules: `src/components/SiteHeader/AGENTS.md`.
+- **Sticky offsets:** while the header shows, `--header-offset` is its height (82px or 64px), else 0. Each sticky element adds it to its top, or uses `--sticky-offset`, which contains it and the breadcrumb band.
+- **Breadcrumb:** each detail page that has an index (a post, a plugin, a partner, a chapter) has a sticky band of 64px directly below its hero, with the trail of the pages above: `src/components/Breadcrumb/AGENTS.md`.
 - **Footer:** on `--surface-inverse-deep` of the page theme: a little darker than the page closer above it. It has a `.headline` closing line with a text face, five columns of links in the on-inverse colours (seven to nine links each; below 1152 the groups flow in balanced text columns), a status line with a dot, and a last bar with the logo, the legal links and the company line. On touch, each link is a row of 44px.
 
 ### Heading anchors
 
-- **HeadingAnchor** (`src/components/HeadingAnchor/`): the link to a heading, on the reference surfaces that visitors quote: docs, glossary, academy, READMEs and blog. Marketing pages have none: their chapters come from the navigation. The mark is the Lucide `Link` icon, muted, 0.7em, in a box of 24px or more. It never goes alone on a new line: `text-wrap: balance` gives it a word next to it, and a heading that is one long token is a row (the error codes of the docs). It shows when the pointer is on the heading, on keyboard focus, and always on a screen with no hover. A click copies the full URL and follows the link; for one second the icon is the Lucide `Check`. The target stops below the sticky bands (`--sticky-offset`, or `--anchor-offset` in the docs) and gets an accent ring that fades. Each `h1`–`h6` with an id has this offset, also with no anchor (legal, security). A heading from Markdown gets the same markup from `autolinkHeadings`.
+The link to a heading, on the reference surfaces that visitors quote: docs, glossary, academy, READMEs and blog. Marketing pages have none: their chapters come from the navigation. The rules: `src/components/HeadingAnchor/AGENTS.md`.
 
 ### Code card (signature)
 
@@ -540,11 +497,8 @@ The product UI drawn in code (`@datocms/product-scenes`) inside a frame cut by t
 
 The human, playful moment of each page: a hand that waves, a thumbs-up, a dancer, drawn as big flat squares in the colours of the theme. Real footage (or an animated emoji), keyed and reduced to three tones of cells. It is never a photo or an `.mp4`.
 
-- **Where:** in the page closer: the closing call to action, then the video band (494px tall at most, `min(494px, 75vw)`), then the "Questions? Ask away [••]" band. The band is part of the footer and has its deeper surface. One theme, never a grid. The theme is the theme of the page, the same as the footer; the ground is in "Page themes". The one exception is the demo field of the Product menu (see Navigation): a small clip with larger cells and no lens, which mounts when the menu opens.
-- **Cells:** every video has the same square size on screen. Hands are 80 cells tall, full bodies 120. Each cell is one square with a thin stroke; no blur, no anti-aliasing, no tone curve on the footage.
-- **Colour:** a palette gives the full look, always from the theme tokens, never a colour of its own. Three layers (dark, midtone, highlight) take the inverse, the accent and the paper tones. The usual palettes are `tonal` (on the inverse), `onAccent` (dark squares on the accent) and `silhouette` (a dark figure on the accent, for dark subjects). A video that needs a different look gets a new palette, not a setting.
-- **Edges:** the ground of the palette fills the band beyond the video. A subject that the frame cuts (an arm from the right) stays on that edge of the band.
-- **Interaction:** a lens under the pointer that magnifies and reshapes the squares (the same lens, in cells, for every video).
+- **Where:** in the page closer: the closing call to action, then the video band (494px tall at most, `min(494px, 75vw)`), then the "Questions? Ask away [••]" band. The band is part of the footer and has its deeper surface. One theme, never a grid. The theme is the theme of the page, the same as the footer; the ground is in "Page themes". The one exception is the demo field of the Product menu (`src/components/SiteHeader/AGENTS.md`): a small clip with larger cells and no lens, which mounts when the menu opens.
+- **Look:** big flat squares in three tones, from a palette of the theme tokens, with a lens under the pointer. A video never has colours of its own. The cells, the palettes and the files: `src/lib/pixel-video/AGENTS.md`.
 
 ### Pixel images
 
@@ -552,20 +506,17 @@ The same language on photos: the image of a card (a post card, a media card) sho
 
 ### OG card
 
-The page of the site at the scale of a social feed: a PNG of 1200×700 (`src/pages/og-card/`, drawn with satori and sharp), on the paper of the theme of the page (the hue of its area). The top row holds the wordmark and the kicker of the page, as the header holds the logo and the path. The headline is in two tones: the title in the ink, then the excerpt in the quiet run; when the two go over the length of a hero headline, the excerpt is the intro below the title. The chips of the page are at the bottom, with a `+N` chip for the rest. The card is a split: the text on the paper at the left, the picture on the full height at the right. A mark is never drawn as cells: the logos must stay as their owners drew them. The card of a partner shows its logo as the original file, in its own colours, on a white half (`--surface-raised`, as the plate of the partner hero), with a hairline (`--border-default`) against the paper; logos get the same area, not the same width, so a wide logo and a square logo look the same size. Every other card has a band of the accent with the DatoCMS wordmark in the text colour of the accent, and then the top row has only the kicker. A kicker that starts with "DatoCMS" loses the name, and stays on one line. The intro below the title has the line height of long body (1.5). The sizes are the sizes of the site at 1320px, times two. The colours come from `tokens.css` through `_resources/palette.ts`, which a test keeps equal to the tokens. No face: the text is from the CMS.
+The page of the site at the scale of a social feed: a PNG of 1200×700, on the paper of the theme of the page. The card is a split: the two-tone headline at the left, the picture on the full height at the right. No face: the text is from the CMS. The rules: `src/pages/og-card/_resources/AGENTS.md`.
 
 ### Diagrams (signature)
 
 A picture of what DatoCMS does when the subject is not a screen of the cms: the real-time stream, the wall of cached pages, the media pipeline, the integrity of the schema. All diagrams speak one grammar, so the eye learns it once: **a pill does the work, a pulse is data that moves, a ring is what changed.**
 
-- **Surface:** the inverse sheet of the band, inside a `whole` frame (no frame drawn, nothing cut), 960px at most, top-down on phones. A diagram in a fragment sits on the surface of the page, in the scheme of the page (`data-diagram-surface="page"`, and the ground `surfacePage` on the `fill` fragment): light in the light scheme, dark in the dark scheme.
-- **Pill:** the actor or the event. 28px tall, full radius, Geist Mono at `.codeSmall` size, the DatoCMS mark at 14px. Light on the inverse (`--text-on-inverse-strong`). An event pill shows one event and its time; the next one replaces it.
-- **Track:** a line, 1.5px, quiet (`--border-on-inverse-strong`) and always drawn. No arrows, no dashes.
-- **Pulse:** a short 2px dash of the accent that runs along the track once: data on the move.
-- **Panel:** a container, 8px radius, a surface darker than the inverse (the inverse mixed with 35% black), a 1px ring and a title in the `.monoCaps` role.
-- **Change:** the ring and the tint of the accent. One accent only (`--text-on-inverse`). Never red: a purge or a deletion is the product at work, not a failure.
-- **Motion:** two curves, a strong ease-out `cubic-bezier(0.23, 1, 0.32, 1)` for enter, exit and ping, and a strong ease-in-out `cubic-bezier(0.77, 0, 0.175, 1)` for travel and draw. Durations from 0.32s (fade) to 1s (travel, settle). Each step waits for the one before: the pill, then the lines, then the pulse, then the ring. Nothing appears in one frame. The still (the last step) is the markup.
+- **One accent.** No arrows, no dashes, and never red: a purge or a deletion is the product at work, not a failure.
+- **Each step waits for the one before:** the pill, then the lines, then the pulse, then the ring. The still (the last step) is the markup.
 - **Show the claim, not the mechanism.** A wall of pages that change beats a boxes-and-arrows chart of the CDN.
+
+The look of each part (pill, track, pulse, panel, ring) and the two curves: `src/scenes/AGENTS.md`, "Diagrams".
 
 ### Other pictures
 
@@ -577,30 +528,19 @@ Only a marketing hero types, and each marketing hero types (a reference page, an
 
 ## Do's and Don'ts
 
+The rules above are the list. These are the ones that have no section of their own, and the ones that agents break most.
+
 ### Do:
 
-- **Do** give each section one theme and one surface, full bleed, and change the theme only between bands.
-- **Do** give each page the theme of its area (a reference page) or of its first chapter (a marketing page), and let the header, the hero, the closer and the footer take it.
-- **Do** write headlines in two tones: the claim, then the muted aside.
-- **Do** use the split (accent half | inverse half) to put a claim next to its proof.
-- **Do** show the product as a code-rendered scene, cut by the edge of the band, with only its top-left corner rounded.
-- **Do** use only the semantic tokens and the `--space-*` and `--type-*` scales, and check every change in both schemes.
-- **Do** give the element that paints a band its ground class (`surfaceAccent`, `surfaceInverse`, `surfacePage`), and set `color` to a role of that ground in the same rule as the background.
+- **Do** check every change in both schemes.
 - **Do** keep motion short and in view only: 150 to 400ms, ease-out or cubic-bezier(0.3, 0, 0, 1), and the final state without JS. Diagrams use their own two curves and step one thing at a time.
-- **Do** draw a new diagram with the shared grammar (`src/scenes/diagram/`): pill, track, pulse, panel, ring, one accent.
+- **Do** give the element that paints a band its ground class (`surfaceAccent`, `surfaceInverse`, `surfacePage`), and set `color` to a role of that ground in the same rule as the background.
 - **Do** put a pixel video only in the page closer or in the demo field of the Product menu, with a palette from `src/lib/pixel-video/styles.ts`.
 
 ### Don't:
 
-- **Don't** use a shadow of any kind, also on popovers and product windows.
-- **Don't** use grey. Every neutral is the deep of the theme at an alpha.
+- **Don't** use a shadow, a grey, a gradient or a hex in a component.
 - **Don't** dim text with `opacity` or `color-mix()`. The quiet text is `--text-muted`; the quiet run of a headline is `--text-headline-muted`.
 - **Don't** round a band, a cell or a half, or float a coloured box with margins inside the column.
-- **Don't** put light text on a bright accent: all six accents take the deep text. (The one exception is the dark band of the docs: `surfaceAccent` does it.)
-- **Don't** add a third font weight, a bold, a tracked uppercase text outside the mono caps role or a second typeface for display.
 - **Don't** use screenshots, stock photos or AI imagery where a scene, pixel art or a real customer photo can go.
-- **Don't** mix two accents of different themes inside one section.
-- **Don't** give the header, the closer or the footer a theme that is not the theme of the page, and don't put a hero on the inverse.
-- **Don't** use arrows, dashed lines, red or a second accent in a diagram.
-- **Don't** give a pixel video colours of its own, a blur or a tone curve: a new look is a new palette.
 - **Don't** take a pattern from a page that is not in the reference list (see the comment at the top) without asking.

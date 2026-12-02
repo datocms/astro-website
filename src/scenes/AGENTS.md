@@ -73,7 +73,7 @@ Each page loads only the rules of the kit that its scenes use: about 15 KB gzipp
 
 ## Diagrams
 
-A diagram is a `whole` frame that is a picture of what DatoCMS does, not a screen (`RealTime/Stream`, `Delivery/Wall`, `MediaAi/Pipeline`). A diagram can also fill a fragment (`SchemaBuilder/Integrity`, in a `SceneFragment fit="fill"`). All the diagrams use one grammar, thus the eye learns the code one time: a pill does the work, a pulse is data that moves, a ring is what changed. The parts are the classes of `src/scenes/diagram/style.module.css`, imported as `diagram`; the loop is `src/lib/motion/diagramLoop.ts` (`startDiagramLoop`, `DIAGRAM_MS`, `replay`, `arrive`). The stylesheet of a diagram keeps only its layout; the states are data attributes that the script sets; the still is the markup. The look of each part (its sizes, its colours, the two curves and the order of the steps) is in `DESIGN.md`, "Diagrams".
+A diagram is a `whole` frame that is a picture of what DatoCMS does, not a screen (`RealTime/Stream`, `Delivery/Wall`, `MediaAi/Pipeline`). A diagram can also fill a fragment (`SchemaBuilder/Integrity`, in a `SceneFragment fit="fill"`). All the diagrams use one grammar, thus the eye learns the code one time: a pill does the work, a pulse is data that moves, a ring is what changed. The parts are the classes of `src/scenes/diagram/style.module.css`, imported as `diagram`; the loop is `src/lib/motion/diagramLoop.ts` (`startDiagramLoop`, `DIAGRAM_MS`, `replay`, `arrive`). The stylesheet of a diagram keeps only its layout; the states are data attributes that the script sets; the still is the markup. The look of each part is in "The look of the parts" below.
 
 - A **pill** for the actor, a **track** for a line, a **pulse** for data that moves, a **panel** for a container. No arrows, no dashes.
 - An event pill shows one event and its time; the next event takes its place; a history shows only in the panel.
@@ -82,6 +82,16 @@ A diagram is a `whole` frame that is a picture of what DatoCMS does, not a scree
 - The **ring** and the tint of the accent for a change. Never red: red is for a failure, and a purge is the product at work.
 - A **photo** or a video thumb has no class, no shadow and no ring (a ring made each photo look like a box).
 - 960px at most, and top-down on phones.
+
+### The look of the parts
+
+- **Surface:** the inverse sheet of the band, inside a `whole` frame (no frame drawn, nothing cut), 960px at most, top-down on phones. A diagram in a fragment sits on the surface of the page, in the scheme of the page (`data-diagram-surface="page"`, and the ground `surfacePage` on the `fill` fragment): light in the light scheme, dark in the dark scheme.
+- **Pill:** the actor or the event. 28px tall, full radius, Geist Mono at `.codeSmall` size, the DatoCMS mark at 14px. Light on the inverse (`--text-on-inverse-strong`). An event pill shows one event and its time; the next one replaces it.
+- **Track:** a line, 1.5px, quiet (`--border-on-inverse-strong`) and always drawn. No arrows, no dashes.
+- **Pulse:** a short 2px dash of the accent that runs along the track once: data on the move.
+- **Panel:** a container, 8px radius, a surface darker than the inverse (the inverse mixed with 35% black), a 1px ring and a title in the `.monoCaps` role.
+- **Change:** the ring and the tint of the accent. One accent only (`--text-on-inverse`). Never red: a purge or a deletion is the product at work, not a failure.
+- **Motion:** two curves, a strong ease-out `cubic-bezier(0.23, 1, 0.32, 1)` for enter, exit and ping, and a strong ease-in-out `cubic-bezier(0.77, 0, 0.175, 1)` for travel and draw. Durations from 0.32s (fade) to 1s (travel, settle). Each step waits for the one before: the pill, then the lines, then the pulse, then the ring. Nothing appears in one frame. The still (the last step) is the markup.
 
 ## The other visual languages
 

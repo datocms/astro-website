@@ -1,0 +1,3 @@
+# AGENTS.md: the contact card
+
+A button that reaches a person (`contact`: `sales`, `partners`, `support`) is a plain pill, with no photo. On hover and on keyboard focus, a card rises above it: the 40px portraits of the people who answer, their names and the role (muted), from the TeamMember records of the CMS (`src/components/ContactCard/contacts.ts`). The card is on the deep inverse surface of the footer (`--surface-inverse-deep`) on every ground, with an 8px radius and no shadow. Touch shows no card: the link goes straight to its page. Every sales, partner and support button has it; a button inside a link does not. The page closer band ("Questions? Ask away", to `/support`) has the support card too.

@@ -1,0 +1,14 @@
+# AGENTS.md: modals
+
+The search modal is the reference for each modal of the site. The short rule is in `DESIGN.md`, "Modals".
+
+A modal is a small page, not a box of boxes. The search (`src/components/docs/Search`) is the reference, and the dialog that compares the Free plan and the Professional plan (`src/pages/pricing/_sub/FreeLimitsDialog.astro`) follows it.
+
+- **Card:** below 768, a sheet that fills the screen. From 768, a card in the centre of the viewport, on the page ground (`--surface-default`), with the 8px radius and no shadow. The card is as tall as its content, and not taller than the viewport less 30px at the top and at the bottom: it never has empty space below its content. The page behind it is dimmed with `--scrim-modal`. In the dark scheme, a 1px ring in `--border-default` shows the edge of the card. The radius is the only one: nothing inside the card has a radius, except the controls (pills).
+- **Bands, not boxes:** the Full Bleed Rule applies inside the card. A coloured surface (a note, a warning, a row with a tint, the row under the pointer) goes from side to side of the card. A coloured box with a radius and a margin around it is not permitted. The card cuts the bands at its edges.
+- **Warning band:** a warning in a modal has the signs of a warning callout of the docs: the warning tint (`--surface-status-warning`), the triangle icon (`TriangleAlert`, 20px) and the title (500) in `--text-status-warning`, and the detail in `--text-soft`. The icon is at the inset, in the centre of the first line, and the text is a column at its right.
+- **One inset:** only the text has side padding: 20px on a sheet, 30px on a card. The title, the text of each band and the first and the last cell of a table start and stop on this line. The icon of the close button, not its circle, is on this line too.
+- **Top row:** the title (`.title`) at the left and the close button at the right (a 40px circle, a muted icon of 20px). When a band of colour follows, the row has no line at the bottom: the change of surface separates them. When content on the page ground follows (the results of the search), a hairline separates them.
+- **Scroll:** when the content is taller than the card, the top row and a band directly below it stay, and only the content below them scrolls. The bottom edge of the card ends the last row, with no padding and no line after it.
+- **Tables:** a table in a modal has a row for each record, with a hairline between the rows (values to compare across columns) and the faint tint (`--surface-accent-faint`) on each second row. A value and its note are on one line, the note muted, after a dot ("3 · €39/mo per extra project"). Below 768, the name of the row is on its own line, the values are in two columns below it, and the note is on its own line with no dot.
+- **Motion:** the card comes 10px from above and fades in (160ms, ease-out), and the scrim fades in. With reduced motion, they show at once.

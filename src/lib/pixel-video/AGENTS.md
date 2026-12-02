@@ -2,6 +2,15 @@
 
 `<pixel-video>` plays `.pxv` files (`src/lib/pixel-video/format.ts`), not `.mp4` files. The files are in `public/videos/` and shown by `PageCloser` (the footer). Each file gives all its look (see "The file gives the look" below): a page gives only its URL, `<PageCloser video="/videos/hand-ok.pxv" />`. The scripts of `scripts/pixel-videos/` make a `.pxv`: from green screen footage (below) or from a Lottie animation (see "Lottie animations"). `/dev/pxv-gallery` shows all the files. The commands are in `scripts/pixel-videos/README.md`.
 
+## The look
+
+Where a pixel video goes is in `DESIGN.md`, "Pixel videos".
+
+- **Cells:** every video has the same square size on screen. Hands are 80 cells tall, full bodies 120. Each cell is one square with a thin stroke; no blur, no anti-aliasing, no tone curve on the footage.
+- **Colour:** a palette gives the full look, always from the theme tokens, never a colour of its own. Three layers (dark, midtone, highlight) take the inverse, the accent and the paper tones. The usual palettes are `tonal` (on the inverse), `onAccent` (dark squares on the accent) and `silhouette` (a dark figure on the accent, for dark subjects). A video that needs a different look gets a new palette, not a setting.
+- **Edges:** the ground of the palette fills the band beyond the video. A subject that the frame cuts (an arm from the right) stays on that edge of the band.
+- **Interaction:** a lens under the pointer that magnifies and reshapes the squares (the same lens, in cells, for every video).
+
 ## Footage on a flat background (the pattern for hands and people)
 
 Source: green-screen footage of Green Screen Animation on YouTube. The files have green, blue or black backgrounds, and title cards between the takes.
