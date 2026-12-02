@@ -24,6 +24,14 @@ const ON_CALL_PROJECT = 33592490;
 const ON_CALL_CARD_TABLE = 6361603213;
 const TRIAGE_COLUMN = 6361603214;
 
+function escapeHtml(text: string) {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 /**
  * Finds a card of the On Call card table that names the record and that is
  * not done. The search skips the Done column and the Not now column: a card
@@ -98,7 +106,12 @@ export const POST: APIRoute = async ({ url, request }) => {
       return allFields.find((field) => field.id === id)!;
     }
 
-    const changesByFieldId: Record<string, { fieldPath: string; node: Node }[]> = {};
+    // `originalUrl` is the URL before the change: the card shows it, because
+    // a link that becomes an itemLink loses its URL.
+    const changesByFieldId: Record<
+      string,
+      { fieldPath: string; node: Node; originalUrl: string | undefined }[]
+    > = {};
 
     const errors: InternalLinkError[] = [];
 
@@ -214,10 +227,11 @@ export const POST: APIRoute = async ({ url, request }) => {
           }
         }
 
+        const originalUrl = isLink(node) ? node.url : undefined;
         const result = await run();
         if (result) {
           changesByFieldId[field.id] = changesByFieldId[field.id] || [];
-          changesByFieldId[field.id]!.push({ fieldPath, node });
+          changesByFieldId[field.id]!.push({ fieldPath, node, originalUrl });
         }
         return result;
       },
@@ -261,39 +275,81 @@ export const POST: APIRoute = async ({ url, request }) => {
         );
       }
 
+      // The card shows the names of the models, not their IDs.
+      const { data: itemTypes } = await client.itemTypes.rawList();
+      const modelName = (itemTypeId: string) =>
+        itemTypes.find((itemType) => itemType.id === itemTypeId)?.attributes.name ?? itemTypeId;
+
+      const recordModelName = modelName(item.relationships.item_type.data.id);
+      const recordUrl = `https://cms.datocms.com/editor/item_types/${item.relationships.item_type.data.id}/items/${item.id}/edit`;
+
+      const fieldList = Object.entries(impossibleChangesByFieldId)
+        .map(([fieldId, changes]) => {
+          const field = fieldById(fieldId);
+          const itemTypeId = field.relationships.item_type.data.id;
+          const fieldUrl = `https://cms.datocms.com/schema/item_types/${itemTypeId}#f${fieldId}`;
+
+          const linkList = changes
+            .map(
+              (change) =>
+                /* HTML */ `<li>
+                  "${escapeHtml(render(change.node) ?? '')}" →
+                  ${escapeHtml(change.originalUrl ?? '(empty URL)')}
+                </li>`,
+            )
+            .join('\n');
+
+          return /* HTML */ `<li>
+            <a href="${fieldUrl}"
+              >${escapeHtml(modelName(itemTypeId))} › ${escapeHtml(field.attributes.label)}</a
+            >
+            (<code>${escapeHtml(field.attributes.api_key)}</code>)
+            <ul>
+              ${linkList}
+            </ul>
+          </li>`;
+        })
+        .join('\n');
+
       const content = /* HTML */ `
         <p>
-          <a
-            href="https://cms.datocms.com/editor/item_types/${
-              item.relationships.item_type.data.id
-            }/items/${item.id}/edit"
-            >This record</a
+          <strong>Automatic card.</strong> The DatoCMS webhook "normalize structured text" (<code
+            >/api/normalize-structured-text</code
           >
-          contains some links that cannot be normalized/converted into records, as their structured
-          text field is not properly configured.
+          on the website) runs at each save of a record. It changes each link to a page of
+          www.datocms.com into a link to the record of that page, so that the link continues to work
+          when the slug changes.
+        </p>
+        <p>
+          <strong>What happened.</strong> Someone saved
+          <a href="${recordUrl}">a ${escapeHtml(recordModelName)} record</a>. The webhook did not
+          change its links, because these Structured Text fields do not accept links to records:
         </p>
         <ul>
-          ${Object.entries(impossibleChangesByFieldId)
-            .map(([fieldId, changes]) => {
-              const field = fieldById(fieldId);
-              const itemTypeId = field.relationships.item_type.data.id;
-
-              return /* HTML */ ` <li>
-                <a href="https://cms.datocms.com/schema/item_types/${itemTypeId}#f${fieldId}"
-                  >Field ${field.attributes.api_key} (item type ${itemTypeId})</a
-                >
-                <ul>
-                  ${changes
-                    .map(
-                      (change) =>
-                        /* HTML */ `<li>${change.fieldPath} ("${render(change.node)}")</li>`,
-                    )
-                    .join('\n')}
-                </ul>
-              </li>`;
-            })
-            .join('\n')}
+          ${fieldList}
         </ul>
+        <p>
+          <strong>How to fix it.</strong> Give the link of this card to Claude in the astro-website
+          repo. The steps for Claude:
+        </p>
+        <ol>
+          <li>
+            Write a migration in <code>migrations/</code> that adds to the link validator of each
+            field above the models of <code>user_guides_episode::content</code> (example:
+            <code>1796202000_allowLinksInUserGuidesChapterIntroduction.ts</code>). Test it on a
+            sandbox fork, then run it on primary.
+          </li>
+          <li>
+            On each branch that is deployed, make the query of the field ask for
+            <code>links</code> (<code>defaultLinkToRecordFragments</code> and
+            <code>defaultInlineRecordFragments</code>) and give
+            <code>linkToRecordComponents</code> and <code>inlineRecordComponents</code> to its
+            Structured Text. Deploy before the next save of the record, else the page breaks when
+            the links become record links.
+          </li>
+          <li>Save the record again with the CLI: the webhook changes the links.</li>
+        </ol>
+        <p>While this card is open, a new save of the same record does not open another card.</p>
       `;
 
       await basecamp.cardTableCards.create({
@@ -302,7 +358,7 @@ export const POST: APIRoute = async ({ url, request }) => {
           columnId: TRIAGE_COLUMN,
         },
         body: {
-          title: '[Website] Unable to link to records in some structured text fields',
+          title: `[Website] Links in a ${recordModelName} record cannot become record links`,
           content,
         },
       });
