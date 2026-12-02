@@ -305,7 +305,7 @@ export const contentSource: ContentSourceData = {
   },
   channels: [
     'Websites',
-    'Online shop',
+    'Online shops',
     'Intranets',
     'Translations',
     'Signage',
