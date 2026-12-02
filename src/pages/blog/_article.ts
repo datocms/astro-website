@@ -111,6 +111,7 @@ export const ArticlePostFragment = graphql(
           ...CopyPromptButtonFragment
           ...CtaButtonFragment
           ...DemoFragment
+          ...DocCalloutFragment
           ...ImageFragment
           ...ImageCarouselFragment
           ...InternalVideoFragment
@@ -153,7 +154,7 @@ export const ArticleChatFragment = graphql(
       people {
         name
       }
-      # A casual chat has no CopyPromptButton and no ImageCarousel blocks.
+      # A casual chat has no CopyPromptButton, DocCallout and ImageCarousel blocks.
       content {
         value
         links {

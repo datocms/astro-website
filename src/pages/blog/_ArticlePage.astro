@@ -18,7 +18,7 @@ import * as blog from '~/data/blog';
 import { indexes } from '~/data/breadcrumbs';
 import Layout from '~/layouts/Layout.astro';
 import { themeFromSlug } from '~/lib/theme';
-import { readFragment, type FragmentOf } from '~/lib/datocms/graphql';
+import { readFragment, type FragmentOf, type ResultOf } from '~/lib/datocms/graphql';
 import {
   extractFromSeoTags,
   overrideSeo,
@@ -42,6 +42,14 @@ interface Props {
 
 const { record, ogCard } = Astro.props;
 
+// The blocks and the records of the content of a post. The call of
+// ensureValidStructuredTextProps for a post takes them as explicit type
+// arguments: with the callout block, the inference of the types is too deep
+// for TypeScript (ts 2589).
+type PostContent = ResultOf<typeof ArticlePostFragment>['content'];
+type PostBlock = PostContent['blocks'][number];
+type PostRecord = PostContent['links'][number];
+
 // The parts that are different for a post and for a chat. Each branch calls
 // ensureValidStructuredTextProps with its own content type: TypeScript cannot
 // resolve the call on the union of the two types.
@@ -63,7 +71,7 @@ function articleData() {
         jsonLdType: 'BlogPosting' as const,
         tocTitle: 'In this article',
         relatedCopy: blog.related,
-        structuredText: ensureValidStructuredTextProps({
+        structuredText: ensureValidStructuredTextProps<PostBlock, PostRecord, PostRecord>({
           data: article.content,
           blockComponents: defaultBlockComponents,
           linkToRecordComponents: defaultLinkToRecordComponents,

@@ -1,6 +1,8 @@
 import { CodesandboxEmbedBlock, CodesandboxEmbedBlockFragment } from './CodesandboxEmbedBlock';
 import { CopyPromptButton, CopyPromptButtonFragment } from './CopyPromptButton';
 import { CtaButton, CtaButtonFragment } from './CtaButton';
+import { DocCallout } from '~/components/docs/blocks/DocCallout';
+import { DocCalloutFragment } from '~/components/docs/blocks/DocCallout/graphql';
 import { Demo, DemoFragment } from './Demo';
 import { Image, ImageFragment } from './Image';
 import { ImageCarousel, ImageCarouselFragment } from './ImageCarousel';
@@ -19,6 +21,7 @@ export const defaultBlockFragments = [
   CopyPromptButtonFragment,
   CtaButtonFragment,
   DemoFragment,
+  DocCalloutFragment,
   ImageFragment,
   ImageCarouselFragment,
   InternalVideoFragment,
@@ -36,6 +39,7 @@ export const defaultBlockComponents = {
   CopyPromptButtonBlockRecord: CopyPromptButton,
   CtaButtonRecord: CtaButton,
   DemoRecord: Demo,
+  DocCalloutRecord: DocCallout,
   ImageRecord: Image,
   ImageCarouselRecord: ImageCarousel,
   InternalVideoRecord: InternalVideo,

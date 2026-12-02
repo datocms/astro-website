@@ -206,7 +206,8 @@ export type BlogPost = ItemTypeDefinition<
         | Table
         | ImageCarousel
         | TabsBlock
-        | CopyPromptButtonBlock;
+        | CopyPromptButtonBlock
+        | DocCallout;
     };
     author: {
       type: 'links';
