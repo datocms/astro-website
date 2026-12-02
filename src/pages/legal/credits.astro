@@ -1,0 +1,81 @@
+---
+// The credits page. Each heading starts with a pixel emoji: it decorates,
+// thus the table of contents and the Markdown version do not show it.
+import { ArticleBody } from '~/components/ArticleBody';
+import { Hero } from '~/components/Hero';
+import { PixelEmoji } from '~/components/PixelEmoji';
+import { tableOfContentsItems } from '~/components/TableOfContents';
+import Layout from '~/layouts/Layout.astro';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
+import { heroCard } from '~/lib/ogCards';
+import styles from './_credits.module.css';
+
+const seo = overrideSeo(
+  [],
+  seoTitle('Credits'),
+  seoDescription(
+    'The work of other people that the DatoCMS website uses, and the tools it runs on.',
+  ),
+);
+
+// The body of each section is a constant of this file, thus set:html is safe.
+const sections = [
+  {
+    id: 'emoji',
+    emoji: '😎',
+    title: 'Emoji',
+    body: 'The pixel emojis are <a href="https://github.com/AmberWat/PixelTwemojiMC-9">PixelTwemoji 9×9</a> by AmberWat, drawn from <a href="https://github.com/jdecked/twemoji">Twemoji</a> by Twitter, Inc. and other contributors. Both are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We turn each drawing into an SVG and change nothing else.',
+  },
+  {
+    id: 'icons',
+    emoji: '📐',
+    title: 'Icons',
+    body: '<a href="https://phosphoricons.com">Phosphor Icons</a>, MIT License.',
+  },
+  {
+    id: 'type',
+    emoji: '✏️',
+    title: 'Type',
+    body: 'Text is set in <a href="https://abcdinamo.com/typefaces/oracle">ABC Oracle</a> by Dinamo, and code in <a href="https://vercel.com/font">Geist Mono</a> by Vercel, under the SIL Open Font License.',
+  },
+  {
+    id: 'built-with',
+    emoji: '🛠️',
+    title: 'Built with',
+    body: 'Most of the content of this site lives in DatoCMS. The rest lives in the code: we love a good CMS, but we’re not religious about it. The site is built with <a href="https://astro.build">Astro</a> and runs on <a href="https://workers.cloudflare.com">Cloudflare Workers</a>. Videos play with <a href="https://mux.com">Mux</a>, and code blocks are set with <a href="https://expressive-code.com">Expressive Code</a>.',
+  },
+  {
+    id: 'trademarks',
+    emoji: '🏷️',
+    title: 'Trademarks',
+    body: 'The names and logos of frameworks, products and customers on this site belong to their owners. They show what works with DatoCMS and who uses it, not an endorsement.',
+  },
+];
+
+const items = tableOfContentsItems(
+  sections.map(({ id, title }) => ({ id, text: title, level: 2 })),
+);
+---
+
+<Layout
+  ogCard={heroCard({ label: 'Legal', headline: 'Credits' }, 'purple')}
+  theme="purple"
+  seo={seo}
+  headerVariant="accent"
+>
+  <Hero variant="accent" label="Legal" headline="Credits" />
+  <ArticleBody items={items} tocTitle="On this page">
+    <p>The work of other people that this site uses, and the tools it runs on.</p>
+    {
+      sections.map(({ id, emoji, title, body }) => (
+        <>
+          <h2 id={id}>
+            <PixelEmoji emoji={emoji} class={styles.emoji} />
+            {title}
+          </h2>
+          <p set:html={body} />
+        </>
+      ))
+    }
+  </ArticleBody>
+</Layout>

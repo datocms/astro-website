@@ -6,6 +6,8 @@
 //
 // To use a newer version of the set, change COMMIT and run the script again.
 // The run replaces drawings.json: do not edit that file by hand.
+// A change of the set must also change the credits of the emojis in
+// src/pages/legal/credits.astro: the licence of the set requires them.
 //
 // The set is a resource pack of a Minecraft font. One PNG holds all the
 // drawings in cells of 9 by 9 pixels. The font file gives the character of

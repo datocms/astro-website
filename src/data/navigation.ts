@@ -255,6 +255,7 @@ export const legal: LegalData = {
     l('Cookie policy', '/legal/cookie-policy'),
     l('GDPR compliance', '/legal/gdpr'),
     l('Terms of service', '/legal/terms'),
+    l('Credits', '/legal/credits'),
   ],
 };
 
