@@ -43,20 +43,6 @@ enum AcademyChapterModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum AcademyChapterModelFieldsReferencingAcademyCourseModel {
-  academyChapter_content
-  academyChapter_content__tabsBlock_tabs__tabBlock_content
-  academyChapter_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-}
-
-"""Linking fields"""
-enum AcademyChapterModelFieldsReferencingCustomerStoryModel {
-  academyChapter_content
-  academyChapter_content__tabsBlock_tabs__tabBlock_content
-  academyChapter_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-}
-
-"""Linking fields"""
 enum AcademyChapterModelFieldsReferencingDocPageModel {
   academyChapter_content
   academyChapter_content__tabsBlock_tabs__tabBlock_content
@@ -72,13 +58,6 @@ enum AcademyChapterModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum AcademyChapterModelFieldsReferencingPluginModel {
-  academyChapter_content
-  academyChapter_content__tabsBlock_tabs__tabBlock_content
-  academyChapter_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-}
-
-"""Linking fields"""
-enum AcademyChapterModelFieldsReferencingShowcaseProjectModel {
   academyChapter_content
   academyChapter_content__tabsBlock_tabs__tabBlock_content
   academyChapter_content__tabsBlock_tabs__tabBlock_content__docCallout_text
@@ -681,6 +660,36 @@ type AcademyChapterRecord implements RecordInterface {
     locale: SiteLocale
     filter: TechPartnerModelFilter
   ): CollectionMetadata!
+  _allReferencingUserGuidesChapters(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndAcademyChapter
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+
+    """Skip the first results"""
+    skip: IntType
+
+    """Limit the number of results"""
+    first: IntType = 20
+    filter: UserGuidesChapterModelFilter
+    orderBy: [UserGuidesChapterModelOrderBy] = [position_ASC]
+  ): [UserGuidesChapterRecord!]!
+
+  """Returns meta information regarding a record collection"""
+  _allReferencingUserGuidesChaptersMeta(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndAcademyChapter
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+    filter: UserGuidesChapterModelFilter
+  ): CollectionMetadata!
   _allReferencingUserGuidesEpisodes(
     """Specifies how to filter linking records"""
     through: InverseRelationshipFilterBetweenUserGuidesEpisodeAndAcademyChapter
@@ -807,546 +816,6 @@ enum AcademyCourseModelOrderBy {
 
 """Record of type 🏫 Academy Course (academy_course)"""
 type AcademyCourseRecord implements RecordInterface {
-  _allReferencingAcademyChapters(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenAcademyChapterAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: AcademyChapterModelFilter
-    orderBy: [AcademyChapterModelOrderBy] = [_updatedAt_DESC]
-  ): [AcademyChapterRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingAcademyChaptersMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenAcademyChapterAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: AcademyChapterModelFilter
-  ): CollectionMetadata!
-  _allReferencingBlogPosts(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenBlogPostAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: BlogPostModelFilter
-    orderBy: [BlogPostModelOrderBy] = [_updatedAt_DESC]
-  ): [BlogPostRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingBlogPostsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenBlogPostAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: BlogPostModelFilter
-  ): CollectionMetadata!
-  _allReferencingChangelogEntries(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenChangelogEntryAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: ChangelogEntryModelFilter
-    orderBy: [ChangelogEntryModelOrderBy] = [_updatedAt_DESC]
-  ): [ChangelogEntryRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingChangelogEntriesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenChangelogEntryAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: ChangelogEntryModelFilter
-  ): CollectionMetadata!
-  _allReferencingCustomerStories(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenCustomerStoryAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: CustomerStoryModelFilter
-    orderBy: [CustomerStoryModelOrderBy] = [_updatedAt_DESC]
-  ): [CustomerStoryRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingCustomerStoriesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenCustomerStoryAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: CustomerStoryModelFilter
-  ): CollectionMetadata!
-  _allReferencingDocPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenDocPageAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: DocPageModelFilter
-    orderBy: [DocPageModelOrderBy] = [_updatedAt_DESC]
-  ): [DocPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingDocPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenDocPageAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: DocPageModelFilter
-  ): CollectionMetadata!
-  _allReferencingEnterpriseApps(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenEnterpriseAppAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: EnterpriseAppModelFilter
-    orderBy: [EnterpriseAppModelOrderBy] = [position_ASC]
-  ): [EnterpriseAppRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingEnterpriseAppsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenEnterpriseAppAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: EnterpriseAppModelFilter
-  ): CollectionMetadata!
-  _allReferencingFaqs(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenFaqAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: FaqModelFilter
-    orderBy: [FaqModelOrderBy] = [position_ASC]
-  ): [FaqRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingFaqsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenFaqAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: FaqModelFilter
-  ): CollectionMetadata!
-  _allReferencingHostingApps(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenHostingAppAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: HostingAppModelFilter
-    orderBy: [HostingAppModelOrderBy] = [position_ASC]
-  ): [HostingAppRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingHostingAppsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenHostingAppAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: HostingAppModelFilter
-  ): CollectionMetadata!
-  _allReferencingLandingPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: LandingPageModelFilter
-    orderBy: [LandingPageModelOrderBy] = [_updatedAt_DESC]
-  ): [LandingPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingLandingPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: LandingPageModelFilter
-  ): CollectionMetadata!
-  _allReferencingPartners(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenPartnerAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: PartnerModelFilter
-    orderBy: [PartnerModelOrderBy] = [_updatedAt_DESC]
-  ): [PartnerRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingPartnersMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenPartnerAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: PartnerModelFilter
-  ): CollectionMetadata!
-  _allReferencingProductComparisons(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenProductComparisonAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: ProductComparisonModelFilter
-    orderBy: [ProductComparisonModelOrderBy] = [_updatedAt_DESC]
-  ): [ProductComparisonRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingProductComparisonsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenProductComparisonAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: ProductComparisonModelFilter
-  ): CollectionMetadata!
-  _allReferencingRecipes(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenRecipeAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: RecipeModelFilter
-    orderBy: [RecipeModelOrderBy] = [position_ASC]
-  ): [RecipeRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingRecipesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenRecipeAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: RecipeModelFilter
-  ): CollectionMetadata!
-  _allReferencingResearchProgramPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenResearchProgramPageAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: ResearchProgramPageModelFilter
-    orderBy: [ResearchProgramPageModelOrderBy] = [_updatedAt_DESC]
-  ): [ResearchProgramPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingResearchProgramPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenResearchProgramPageAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: ResearchProgramPageModelFilter
-  ): CollectionMetadata!
-  _allReferencingShowcaseProjects(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenShowcaseProjectAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: ShowcaseProjectModelFilter
-    orderBy: [ShowcaseProjectModelOrderBy] = [_updatedAt_DESC]
-  ): [ShowcaseProjectRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingShowcaseProjectsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenShowcaseProjectAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: ShowcaseProjectModelFilter
-  ): CollectionMetadata!
-  _allReferencingSuccessStories(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenSuccessStoryAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: SuccessStoryModelFilter
-    orderBy: [SuccessStoryModelOrderBy] = [position_ASC]
-  ): [SuccessStoryRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingSuccessStoriesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenSuccessStoryAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: SuccessStoryModelFilter
-  ): CollectionMetadata!
-  _allReferencingSupportTopics(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenSupportTopicAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: SupportTopicModelFilter
-    orderBy: [SupportTopicModelOrderBy] = [position_ASC]
-  ): [SupportTopicRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingSupportTopicsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenSupportTopicAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: SupportTopicModelFilter
-  ): CollectionMetadata!
-  _allReferencingTechPartners(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenTechPartnerAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: TechPartnerModelFilter
-    orderBy: [TechPartnerModelOrderBy] = [_updatedAt_DESC]
-  ): [TechPartnerRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingTechPartnersMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenTechPartnerAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: TechPartnerModelFilter
-  ): CollectionMetadata!
-  _allReferencingUserGuidesEpisodes(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenUserGuidesEpisodeAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: UserGuidesEpisodeModelFilter
-    orderBy: [UserGuidesEpisodeModelOrderBy] = [_updatedAt_DESC]
-  ): [UserGuidesEpisodeRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingUserGuidesEpisodesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenUserGuidesEpisodeAndAcademyCourse
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: UserGuidesEpisodeModelFilter
-  ): CollectionMetadata!
   _createdAt: DateTime!
 
   """Editing URL"""
@@ -1500,36 +969,6 @@ enum AuthorModelOrderBy {
 
 """Record of type ✍️ Author (author)"""
 type AuthorRecord implements RecordInterface {
-  _allReferencingBlogPosts(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenBlogPostAndAuthor
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: BlogPostModelFilter
-    orderBy: [BlogPostModelOrderBy] = [_updatedAt_DESC]
-  ): [BlogPostRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingBlogPostsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenBlogPostAndAuthor
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: BlogPostModelFilter
-  ): CollectionMetadata!
   _createdAt: DateTime!
 
   """Editing URL"""
@@ -1796,31 +1235,6 @@ enum BlogPostModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum BlogPostModelFieldsReferencingAcademyCourseModel {
-  blogPost_content
-  blogPost_content__questionAnswer_answer
-  blogPost_content__questionAnswer_question
-  blogPost_content__tabsBlock_tabs__tabBlock_content
-  blogPost_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-  blogPost_excerpt
-}
-
-"""Linking fields"""
-enum BlogPostModelFieldsReferencingAuthorModel {
-  blogPost_author
-}
-
-"""Linking fields"""
-enum BlogPostModelFieldsReferencingCustomerStoryModel {
-  blogPost_content
-  blogPost_content__questionAnswer_answer
-  blogPost_content__questionAnswer_question
-  blogPost_content__tabsBlock_tabs__tabBlock_content
-  blogPost_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-  blogPost_excerpt
-}
-
-"""Linking fields"""
 enum BlogPostModelFieldsReferencingDocPageModel {
   blogPost_content
   blogPost_content__questionAnswer_answer
@@ -1845,17 +1259,6 @@ enum BlogPostModelFieldsReferencingPluginModel {
   blogPost_content
   blogPost_content__questionAnswer_answer
   blogPost_content__questionAnswer_question
-  blogPost_content__tabsBlock_tabs__tabBlock_content
-  blogPost_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-  blogPost_excerpt
-}
-
-"""Linking fields"""
-enum BlogPostModelFieldsReferencingShowcaseProjectModel {
-  blogPost_content
-  blogPost_content__questionAnswer_answer
-  blogPost_content__questionAnswer_question
-  blogPost_content__showcaseProjectBlock_showcaseProjects
   blogPost_content__tabsBlock_tabs__tabBlock_content
   blogPost_content__tabsBlock_tabs__tabBlock_content__docCallout_text
   blogPost_excerpt
@@ -1890,11 +1293,12 @@ input BlogPostModelFilter {
   content: BlogPostModelContentFieldFilter
   coverImage: FileFilter
   excerpt: StructuredTextFilter
+  pixelCover: FileFilter
   seoH1: StringFilter
   seoSettings: SeoFilter
   slug: SlugFilter
+  theme: StringFilter
   title: StringFilter
-  topics: LinksFilter
   yoastAnalysis: JsonFilter
   OR: [BlogPostModelFilter]
   AND: [BlogPostModelFilter]
@@ -1927,6 +1331,8 @@ enum BlogPostModelOrderBy {
   canonicalUrl_DESC
   seoH1_ASC
   seoH1_DESC
+  theme_ASC
+  theme_DESC
   title_ASC
   title_DESC
 }
@@ -1959,89 +1365,14 @@ type BlogPostRecord implements RecordInterface {
   createdAt: DateTime!
   excerpt: BlogPostModelExcerptField!
   id: ItemId!
+  pixelCover: FileField
   seoH1: String
   seoSettings: SeoField
   slug: String!
+  theme: String
   title: String!
-  topics: [BlogPostTopicRecord!]!
   updatedAt: DateTime!
   yoastAnalysis: JsonField
-}
-
-input BlogPostTopicModelFilter {
-  _createdAt: CreatedAtFilter
-  createdAt: CreatedAtFilter
-  id: ItemIdFilter
-  _firstPublishedAt: PublishedAtFilter
-  position: PositionFilter
-  _publicationScheduledAt: PublishedAtFilter
-  _unpublishingScheduledAt: PublishedAtFilter
-  _publishedAt: PublishedAtFilter
-  _status: StatusFilter
-  _updatedAt: UpdatedAtFilter
-  updatedAt: UpdatedAtFilter
-  _isValid: BooleanFilter
-  name: StringFilter
-  slug: SlugFilter
-  OR: [BlogPostTopicModelFilter]
-  AND: [BlogPostTopicModelFilter]
-}
-
-enum BlogPostTopicModelOrderBy {
-  _createdAt_ASC
-  _createdAt_DESC
-  createdAt_ASC
-  createdAt_DESC
-  id_ASC
-  id_DESC
-  _firstPublishedAt_ASC
-  _firstPublishedAt_DESC
-  position_ASC
-  position_DESC
-  _publicationScheduledAt_ASC
-  _publicationScheduledAt_DESC
-  _unpublishingScheduledAt_ASC
-  _unpublishingScheduledAt_DESC
-  _publishedAt_ASC
-  _publishedAt_DESC
-  _status_ASC
-  _status_DESC
-  _updatedAt_ASC
-  _updatedAt_DESC
-  updatedAt_ASC
-  updatedAt_DESC
-  _isValid_ASC
-  _isValid_DESC
-  name_ASC
-  name_DESC
-}
-
-"""Record of type 🏷️ Blog topic (blog_post_topic)"""
-type BlogPostTopicRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  createdAt: DateTime!
-  id: ItemId!
-  name: String!
-  position: IntType
-  slug: String!
-  updatedAt: DateTime!
 }
 
 """Record of type 📰 Blog Home (blog)"""
@@ -2174,20 +1505,6 @@ enum ChangelogEntryModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum ChangelogEntryModelFieldsReferencingAcademyCourseModel {
-  changelogEntry_content
-  changelogEntry_content__tabsBlock_tabs__tabBlock_content
-  changelogEntry_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-}
-
-"""Linking fields"""
-enum ChangelogEntryModelFieldsReferencingCustomerStoryModel {
-  changelogEntry_content
-  changelogEntry_content__tabsBlock_tabs__tabBlock_content
-  changelogEntry_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-}
-
-"""Linking fields"""
 enum ChangelogEntryModelFieldsReferencingDocPageModel {
   changelogEntry_content
   changelogEntry_content__tabsBlock_tabs__tabBlock_content
@@ -2203,13 +1520,6 @@ enum ChangelogEntryModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum ChangelogEntryModelFieldsReferencingPluginModel {
-  changelogEntry_content
-  changelogEntry_content__tabsBlock_tabs__tabBlock_content
-  changelogEntry_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-}
-
-"""Linking fields"""
-enum ChangelogEntryModelFieldsReferencingShowcaseProjectModel {
   changelogEntry_content
   changelogEntry_content__tabsBlock_tabs__tabBlock_content
   changelogEntry_content__tabsBlock_tabs__tabBlock_content__docCallout_text
@@ -2539,36 +1849,6 @@ enum ContinentModelOrderBy {
 
 """Record of type 🌍 Continent (continent)"""
 type ContinentRecord implements RecordInterface {
-  _allReferencingCountries(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenCountryAndContinent
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: CountryModelFilter
-    orderBy: [CountryModelOrderBy] = [_updatedAt_DESC]
-  ): [CountryRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingCountriesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenCountryAndContinent
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: CountryModelFilter
-  ): CollectionMetadata!
   _createdAt: DateTime!
 
   """Editing URL"""
@@ -2628,11 +1908,6 @@ type CopyPromptButtonBlockRecord implements RecordInterface {
     markdown: Boolean
   ): String!
   updatedAt: DateTime!
-}
-
-"""Linking fields"""
-enum CountryModelFieldsReferencingContinentModel {
-  country_continent
 }
 
 input CountryModelFilter {
@@ -2989,24 +2264,6 @@ enum CustomerStoryModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum CustomerStoryModelFieldsReferencingAcademyCourseModel {
-  customerStory_content
-  customerStory_content__questionAnswer_answer
-  customerStory_content__questionAnswer_question
-  customerStory_content__tabsBlock_tabs__tabBlock_content
-  customerStory_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-}
-
-"""Linking fields"""
-enum CustomerStoryModelFieldsReferencingCustomerStoryModel {
-  customerStory_content
-  customerStory_content__questionAnswer_answer
-  customerStory_content__questionAnswer_question
-  customerStory_content__tabsBlock_tabs__tabBlock_content
-  customerStory_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-}
-
-"""Linking fields"""
 enum CustomerStoryModelFieldsReferencingDocPageModel {
   customerStory_content
   customerStory_content__questionAnswer_answer
@@ -3031,16 +2288,6 @@ enum CustomerStoryModelFieldsReferencingPluginModel {
   customerStory_content
   customerStory_content__questionAnswer_answer
   customerStory_content__questionAnswer_question
-  customerStory_content__tabsBlock_tabs__tabBlock_content
-  customerStory_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-}
-
-"""Linking fields"""
-enum CustomerStoryModelFieldsReferencingShowcaseProjectModel {
-  customerStory_content
-  customerStory_content__questionAnswer_answer
-  customerStory_content__questionAnswer_question
-  customerStory_content__showcaseProjectBlock_showcaseProjects
   customerStory_content__tabsBlock_tabs__tabBlock_content
   customerStory_content__tabsBlock_tabs__tabBlock_content__docCallout_text
 }
@@ -3116,606 +2363,6 @@ enum CustomerStoryModelOrderBy {
 
 """Record of type 💁 Customer Story (customer_story)"""
 type CustomerStoryRecord implements RecordInterface {
-  _allReferencingAcademyChapters(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenAcademyChapterAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: AcademyChapterModelFilter
-    orderBy: [AcademyChapterModelOrderBy] = [_updatedAt_DESC]
-  ): [AcademyChapterRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingAcademyChaptersMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenAcademyChapterAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: AcademyChapterModelFilter
-  ): CollectionMetadata!
-  _allReferencingBlogPosts(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenBlogPostAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: BlogPostModelFilter
-    orderBy: [BlogPostModelOrderBy] = [_updatedAt_DESC]
-  ): [BlogPostRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingBlogPostsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenBlogPostAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: BlogPostModelFilter
-  ): CollectionMetadata!
-  _allReferencingChangelogEntries(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenChangelogEntryAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: ChangelogEntryModelFilter
-    orderBy: [ChangelogEntryModelOrderBy] = [_updatedAt_DESC]
-  ): [ChangelogEntryRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingChangelogEntriesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenChangelogEntryAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: ChangelogEntryModelFilter
-  ): CollectionMetadata!
-  _allReferencingCustomerStories(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenCustomerStoryAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: CustomerStoryModelFilter
-    orderBy: [CustomerStoryModelOrderBy] = [_updatedAt_DESC]
-  ): [CustomerStoryRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingCustomerStoriesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenCustomerStoryAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: CustomerStoryModelFilter
-  ): CollectionMetadata!
-  _allReferencingDocPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenDocPageAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: DocPageModelFilter
-    orderBy: [DocPageModelOrderBy] = [_updatedAt_DESC]
-  ): [DocPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingDocPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenDocPageAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: DocPageModelFilter
-  ): CollectionMetadata!
-  _allReferencingEnterpriseApps(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenEnterpriseAppAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: EnterpriseAppModelFilter
-    orderBy: [EnterpriseAppModelOrderBy] = [position_ASC]
-  ): [EnterpriseAppRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingEnterpriseAppsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenEnterpriseAppAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: EnterpriseAppModelFilter
-  ): CollectionMetadata!
-  _allReferencingFaqs(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenFaqAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: FaqModelFilter
-    orderBy: [FaqModelOrderBy] = [position_ASC]
-  ): [FaqRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingFaqsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenFaqAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: FaqModelFilter
-  ): CollectionMetadata!
-  _allReferencingHostingApps(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenHostingAppAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: HostingAppModelFilter
-    orderBy: [HostingAppModelOrderBy] = [position_ASC]
-  ): [HostingAppRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingHostingAppsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenHostingAppAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: HostingAppModelFilter
-  ): CollectionMetadata!
-  _allReferencingLandingPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: LandingPageModelFilter
-    orderBy: [LandingPageModelOrderBy] = [_updatedAt_DESC]
-  ): [LandingPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingLandingPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: LandingPageModelFilter
-  ): CollectionMetadata!
-  _allReferencingNavigationBars(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenNavigationBarAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: NavigationBarModelFilter
-    orderBy: [NavigationBarModelOrderBy] = [_updatedAt_DESC]
-  ): [NavigationBarRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingNavigationBarsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenNavigationBarAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: NavigationBarModelFilter
-  ): CollectionMetadata!
-  _allReferencingPartners(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenPartnerAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: PartnerModelFilter
-    orderBy: [PartnerModelOrderBy] = [_updatedAt_DESC]
-  ): [PartnerRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingPartnersMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenPartnerAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: PartnerModelFilter
-  ): CollectionMetadata!
-  _allReferencingProductComparisons(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenProductComparisonAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: ProductComparisonModelFilter
-    orderBy: [ProductComparisonModelOrderBy] = [_updatedAt_DESC]
-  ): [ProductComparisonRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingProductComparisonsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenProductComparisonAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: ProductComparisonModelFilter
-  ): CollectionMetadata!
-  _allReferencingRecipes(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenRecipeAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: RecipeModelFilter
-    orderBy: [RecipeModelOrderBy] = [position_ASC]
-  ): [RecipeRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingRecipesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenRecipeAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: RecipeModelFilter
-  ): CollectionMetadata!
-  _allReferencingResearchProgramPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenResearchProgramPageAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: ResearchProgramPageModelFilter
-    orderBy: [ResearchProgramPageModelOrderBy] = [_updatedAt_DESC]
-  ): [ResearchProgramPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingResearchProgramPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenResearchProgramPageAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: ResearchProgramPageModelFilter
-  ): CollectionMetadata!
-  _allReferencingShowcaseProjects(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenShowcaseProjectAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: ShowcaseProjectModelFilter
-    orderBy: [ShowcaseProjectModelOrderBy] = [_updatedAt_DESC]
-  ): [ShowcaseProjectRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingShowcaseProjectsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenShowcaseProjectAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: ShowcaseProjectModelFilter
-  ): CollectionMetadata!
-  _allReferencingSuccessStories(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenSuccessStoryAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: SuccessStoryModelFilter
-    orderBy: [SuccessStoryModelOrderBy] = [position_ASC]
-  ): [SuccessStoryRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingSuccessStoriesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenSuccessStoryAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: SuccessStoryModelFilter
-  ): CollectionMetadata!
-  _allReferencingSupportTopics(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenSupportTopicAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: SupportTopicModelFilter
-    orderBy: [SupportTopicModelOrderBy] = [position_ASC]
-  ): [SupportTopicRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingSupportTopicsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenSupportTopicAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: SupportTopicModelFilter
-  ): CollectionMetadata!
-  _allReferencingTechPartners(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenTechPartnerAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: TechPartnerModelFilter
-    orderBy: [TechPartnerModelOrderBy] = [_updatedAt_DESC]
-  ): [TechPartnerRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingTechPartnersMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenTechPartnerAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: TechPartnerModelFilter
-  ): CollectionMetadata!
-  _allReferencingUseCasePages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenUseCasePageAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: UseCasePageModelFilter
-    orderBy: [UseCasePageModelOrderBy] = [_updatedAt_DESC]
-  ): [UseCasePageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingUseCasePagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenUseCasePageAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: UseCasePageModelFilter
-  ): CollectionMetadata!
-  _allReferencingUserGuidesEpisodes(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenUserGuidesEpisodeAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: UserGuidesEpisodeModelFilter
-    orderBy: [UserGuidesEpisodeModelOrderBy] = [_updatedAt_DESC]
-  ): [UserGuidesEpisodeRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingUserGuidesEpisodesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenUserGuidesEpisodeAndCustomerStory
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: UserGuidesEpisodeModelFilter
-  ): CollectionMetadata!
   _createdAt: DateTime!
 
   """Editing URL"""
@@ -3822,6 +2469,86 @@ type DemoRecord implements RecordInterface {
   createdAt: DateTime!
   demo: TemplateDemoRecord!
   id: ItemId!
+  updatedAt: DateTime!
+}
+
+input DepartmentModelFilter {
+  _createdAt: CreatedAtFilter
+  createdAt: CreatedAtFilter
+  id: ItemIdFilter
+  _firstPublishedAt: PublishedAtFilter
+  _publicationScheduledAt: PublishedAtFilter
+  _unpublishingScheduledAt: PublishedAtFilter
+  _publishedAt: PublishedAtFilter
+  _status: StatusFilter
+  _updatedAt: UpdatedAtFilter
+  updatedAt: UpdatedAtFilter
+  _isValid: BooleanFilter
+  formText: StringFilter
+  formTitle: StringFilter
+  name: StringFilter
+  slug: SlugFilter
+  OR: [DepartmentModelFilter]
+  AND: [DepartmentModelFilter]
+}
+
+enum DepartmentModelOrderBy {
+  _createdAt_ASC
+  _createdAt_DESC
+  createdAt_ASC
+  createdAt_DESC
+  id_ASC
+  id_DESC
+  _firstPublishedAt_ASC
+  _firstPublishedAt_DESC
+  _publicationScheduledAt_ASC
+  _publicationScheduledAt_DESC
+  _unpublishingScheduledAt_ASC
+  _unpublishingScheduledAt_DESC
+  _publishedAt_ASC
+  _publishedAt_DESC
+  _status_ASC
+  _status_DESC
+  _updatedAt_ASC
+  _updatedAt_DESC
+  updatedAt_ASC
+  updatedAt_DESC
+  _isValid_ASC
+  _isValid_DESC
+  formText_ASC
+  formText_DESC
+  formTitle_ASC
+  formTitle_DESC
+  name_ASC
+  name_DESC
+}
+
+"""Record of type 🏢 Department (department)"""
+type DepartmentRecord implements RecordInterface {
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  createdAt: DateTime!
+  formText: String!
+  formTitle: String!
+  id: ItemId!
+  name: String!
+  slug: String!
   updatedAt: DateTime!
 }
 
@@ -4192,22 +2919,6 @@ enum DocPageModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum DocPageModelFieldsReferencingAcademyCourseModel {
-  docPage_content
-  docPage_content__docCallout_text
-  docPage_content__tabsBlock_tabs__tabBlock_content
-  docPage_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-}
-
-"""Linking fields"""
-enum DocPageModelFieldsReferencingCustomerStoryModel {
-  docPage_content
-  docPage_content__docCallout_text
-  docPage_content__tabsBlock_tabs__tabBlock_content
-  docPage_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-}
-
-"""Linking fields"""
 enum DocPageModelFieldsReferencingDocPageModel {
   docPage_content
   docPage_content__docCallout_text
@@ -4225,14 +2936,6 @@ enum DocPageModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum DocPageModelFieldsReferencingPluginModel {
-  docPage_content
-  docPage_content__docCallout_text
-  docPage_content__tabsBlock_tabs__tabBlock_content
-  docPage_content__tabsBlock_tabs__tabBlock_content__docCallout_text
-}
-
-"""Linking fields"""
-enum DocPageModelFieldsReferencingShowcaseProjectModel {
   docPage_content
   docPage_content__docCallout_text
   docPage_content__tabsBlock_tabs__tabBlock_content
@@ -4927,6 +3630,36 @@ type DocPageRecord implements RecordInterface {
     locale: SiteLocale
     filter: TechPartnerModelFilter
   ): CollectionMetadata!
+  _allReferencingUserGuidesChapters(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndDocPage
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+
+    """Skip the first results"""
+    skip: IntType
+
+    """Limit the number of results"""
+    first: IntType = 20
+    filter: UserGuidesChapterModelFilter
+    orderBy: [UserGuidesChapterModelOrderBy] = [position_ASC]
+  ): [UserGuidesChapterRecord!]!
+
+  """Returns meta information regarding a record collection"""
+  _allReferencingUserGuidesChaptersMeta(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndDocPage
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+    filter: UserGuidesChapterModelFilter
+  ): CollectionMetadata!
   _allReferencingUserGuidesEpisodes(
     """Specifies how to filter linking records"""
     through: InverseRelationshipFilterBetweenUserGuidesEpisodeAndDocPage
@@ -5169,16 +3902,6 @@ enum EnterpriseAppModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum EnterpriseAppModelFieldsReferencingAcademyCourseModel {
-  enterpriseApp_content
-}
-
-"""Linking fields"""
-enum EnterpriseAppModelFieldsReferencingCustomerStoryModel {
-  enterpriseApp_content
-}
-
-"""Linking fields"""
 enum EnterpriseAppModelFieldsReferencingDocPageModel {
   enterpriseApp_content
 }
@@ -5190,11 +3913,6 @@ enum EnterpriseAppModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum EnterpriseAppModelFieldsReferencingPluginModel {
-  enterpriseApp_content
-}
-
-"""Linking fields"""
-enum EnterpriseAppModelFieldsReferencingShowcaseProjectModel {
   enterpriseApp_content
 }
 
@@ -5382,16 +4100,6 @@ enum FaqModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum FaqModelFieldsReferencingAcademyCourseModel {
-  faq_answer
-}
-
-"""Linking fields"""
-enum FaqModelFieldsReferencingCustomerStoryModel {
-  faq_answer
-}
-
-"""Linking fields"""
 enum FaqModelFieldsReferencingDocPageModel {
   faq_answer
 }
@@ -5403,11 +4111,6 @@ enum FaqModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum FaqModelFieldsReferencingPluginModel {
-  faq_answer
-}
-
-"""Linking fields"""
-enum FaqModelFieldsReferencingShowcaseProjectModel {
   faq_answer
 }
 
@@ -5539,7 +4242,6 @@ input FeatureModelFilter {
   _updatedAt: UpdatedAtFilter
   updatedAt: UpdatedAtFilter
   _isValid: BooleanFilter
-  githubUrl: StringFilter
   quote: LinkFilter
   quote2: LinkFilter
   seo: SeoFilter
@@ -5576,8 +4278,6 @@ enum FeatureModelOrderBy {
   updatedAt_DESC
   _isValid_ASC
   _isValid_DESC
-  githubUrl_ASC
-  githubUrl_DESC
   seoH1_ASC
   seoH1_DESC
 }
@@ -5607,7 +4307,6 @@ type FeatureRecord implements RecordInterface {
   _unpublishingScheduledAt: DateTime
   _updatedAt: DateTime!
   createdAt: DateTime!
-  githubUrl: String
   id: ItemId!
   quote: FeatureModelQuoteField
   quote2: FeatureModelQuote2Field
@@ -6356,16 +5055,6 @@ enum HostingAppModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum HostingAppModelFieldsReferencingAcademyCourseModel {
-  hostingApp_content
-}
-
-"""Linking fields"""
-enum HostingAppModelFieldsReferencingCustomerStoryModel {
-  hostingApp_content
-}
-
-"""Linking fields"""
 enum HostingAppModelFieldsReferencingDocPageModel {
   hostingApp_content
 }
@@ -6377,11 +5066,6 @@ enum HostingAppModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum HostingAppModelFieldsReferencingPluginModel {
-  hostingApp_content
-}
-
-"""Linking fields"""
-enum HostingAppModelFieldsReferencingShowcaseProjectModel {
   hostingApp_content
 }
 
@@ -6646,6 +5330,7 @@ input ImageModelFilter {
   id: ItemIdFilter
   frameless: BooleanFilter
   image: FileFilter
+  imageNext: FileFilter
   OR: [ImageModelFilter]
   AND: [ImageModelFilter]
 }
@@ -6674,6 +5359,7 @@ type ImageRecord implements RecordInterface {
   frameless: BooleanType!
   id: ItemId!
   image: FileField!
+  imageNext: FileField
   updatedAt: DateTime!
 }
 
@@ -9070,13 +7756,10 @@ input IntegrationModelFilter {
   _updatedAt: UpdatedAtFilter
   updatedAt: UpdatedAtFilter
   _isValid: BooleanFilter
-  documentationUrl: StringFilter
   integrationType: LinkFilter
-  landingUrl: StringFilter
   logo: FileFilter
   logoDark: FileFilter
   name: StringFilter
-  pluginUrl: StringFilter
   projectUrl: StringFilter
   slug: SlugFilter
   squareLogo: FileFilter
@@ -9111,14 +7794,8 @@ enum IntegrationModelOrderBy {
   updatedAt_DESC
   _isValid_ASC
   _isValid_DESC
-  documentationUrl_ASC
-  documentationUrl_DESC
-  landingUrl_ASC
-  landingUrl_DESC
   name_ASC
   name_DESC
-  pluginUrl_ASC
-  pluginUrl_DESC
   projectUrl_ASC
   projectUrl_DESC
 }
@@ -9324,14 +8001,11 @@ type IntegrationRecord implements RecordInterface {
   _unpublishingScheduledAt: DateTime
   _updatedAt: DateTime!
   createdAt: DateTime!
-  documentationUrl: String
   id: ItemId!
   integrationType: IntegrationTypeRecord!
-  landingUrl: String
   logo: FileField!
   logoDark: FileField
   name: String!
-  pluginUrl: String
   position: IntType
   projectUrl: String
   slug: String
@@ -9499,6 +8173,7 @@ type IntegrationsPageRecord implements RecordInterface {
 input InternalVideoModelFilter {
   id: ItemIdFilter
   video: FileFilter
+  videoNext: FileFilter
   OR: [InternalVideoModelFilter]
   AND: [InternalVideoModelFilter]
 }
@@ -9527,6 +8202,7 @@ type InternalVideoRecord implements RecordInterface {
   id: ItemId!
   updatedAt: DateTime!
   video: VideoFileField!
+  videoNext: VideoFileField
 }
 
 """Specifies how to filter by linking fields"""
@@ -9540,32 +8216,6 @@ input InverseRelationshipFieldFilterBetweenAcademyChapterAndAcademyChapter {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [AcademyChapterModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenAcademyChapterAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [AcademyChapterModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [AcademyChapterModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenAcademyChapterAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [AcademyChapterModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [AcademyChapterModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -9608,19 +8258,6 @@ input InverseRelationshipFieldFilterBetweenAcademyChapterAndPlugin {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenAcademyChapterAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [AcademyChapterModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [AcademyChapterModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenAcademyChapterAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -9657,45 +8294,6 @@ input InverseRelationshipFieldFilterBetweenBlogPostAndAcademyChapter {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [BlogPostModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenBlogPostAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [BlogPostModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [BlogPostModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenBlogPostAndAuthor {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [BlogPostModelFieldsReferencingAuthorModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [BlogPostModelFieldsReferencingAuthorModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenBlogPostAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [BlogPostModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [BlogPostModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -9738,19 +8336,6 @@ input InverseRelationshipFieldFilterBetweenBlogPostAndPlugin {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenBlogPostAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [BlogPostModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [BlogPostModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenBlogPostAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -9774,32 +8359,6 @@ input InverseRelationshipFieldFilterBetweenChangelogEntryAndAcademyChapter {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [ChangelogEntryModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenChangelogEntryAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [ChangelogEntryModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [ChangelogEntryModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenChangelogEntryAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [ChangelogEntryModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [ChangelogEntryModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -9842,19 +8401,6 @@ input InverseRelationshipFieldFilterBetweenChangelogEntryAndPlugin {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenChangelogEntryAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [ChangelogEntryModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [ChangelogEntryModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenChangelogEntryAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -9868,19 +8414,6 @@ input InverseRelationshipFieldFilterBetweenChangelogEntryAndUserGuidesEpisode {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenCountryAndContinent {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [CountryModelFieldsReferencingContinentModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [CountryModelFieldsReferencingContinentModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenCustomerStoryAndAcademyChapter {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -9891,32 +8424,6 @@ input InverseRelationshipFieldFilterBetweenCustomerStoryAndAcademyChapter {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [CustomerStoryModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenCustomerStoryAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [CustomerStoryModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [CustomerStoryModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenCustomerStoryAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [CustomerStoryModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [CustomerStoryModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -9959,19 +8466,6 @@ input InverseRelationshipFieldFilterBetweenCustomerStoryAndPlugin {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenCustomerStoryAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [CustomerStoryModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [CustomerStoryModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenCustomerStoryAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -10008,32 +8502,6 @@ input InverseRelationshipFieldFilterBetweenDocPageAndAcademyChapter {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [DocPageModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenDocPageAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [DocPageModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [DocPageModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenDocPageAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [DocPageModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [DocPageModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -10076,19 +8544,6 @@ input InverseRelationshipFieldFilterBetweenDocPageAndPlugin {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenDocPageAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [DocPageModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [DocPageModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenDocPageAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -10125,32 +8580,6 @@ input InverseRelationshipFieldFilterBetweenEnterpriseAppAndAcademyChapter {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [EnterpriseAppModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenEnterpriseAppAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [EnterpriseAppModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [EnterpriseAppModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenEnterpriseAppAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [EnterpriseAppModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [EnterpriseAppModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -10193,19 +8622,6 @@ input InverseRelationshipFieldFilterBetweenEnterpriseAppAndPlugin {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenEnterpriseAppAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [EnterpriseAppModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [EnterpriseAppModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenEnterpriseAppAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -10229,32 +8645,6 @@ input InverseRelationshipFieldFilterBetweenFaqAndAcademyChapter {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [FaqModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenFaqAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [FaqModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [FaqModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenFaqAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [FaqModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [FaqModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -10294,19 +8684,6 @@ input InverseRelationshipFieldFilterBetweenFaqAndPlugin {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [FaqModelFieldsReferencingPluginModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenFaqAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [FaqModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [FaqModelFieldsReferencingShowcaseProjectModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -10375,32 +8752,6 @@ input InverseRelationshipFieldFilterBetweenHostingAppAndAcademyChapter {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenHostingAppAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [HostingAppModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [HostingAppModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenHostingAppAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [HostingAppModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [HostingAppModelFieldsReferencingCustomerStoryModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenHostingAppAndDocPage {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -10440,19 +8791,6 @@ input InverseRelationshipFieldFilterBetweenHostingAppAndPlugin {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenHostingAppAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [HostingAppModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [HostingAppModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenHostingAppAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -10489,32 +8827,6 @@ input InverseRelationshipFieldFilterBetweenLandingPageAndAcademyChapter {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [LandingPageModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenLandingPageAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [LandingPageModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [LandingPageModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenLandingPageAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [LandingPageModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [LandingPageModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -10570,19 +8882,6 @@ input InverseRelationshipFieldFilterBetweenLandingPageAndPlugin {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenLandingPageAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [LandingPageModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [LandingPageModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenLandingPageAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -10596,32 +8895,6 @@ input InverseRelationshipFieldFilterBetweenLandingPageAndUserGuidesEpisode {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenNavigationBarAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [NavigationBarModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [NavigationBarModelFieldsReferencingCustomerStoryModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenNavigationBarAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [NavigationBarModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [NavigationBarModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenPartnerAndAcademyChapter {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -10632,32 +8905,6 @@ input InverseRelationshipFieldFilterBetweenPartnerAndAcademyChapter {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [PartnerModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenPartnerAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [PartnerModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [PartnerModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenPartnerAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [PartnerModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [PartnerModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -10710,19 +8957,6 @@ input InverseRelationshipFieldFilterBetweenPartnerAndPlugin {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [PartnerModelFieldsReferencingPluginModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenPartnerAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [PartnerModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [PartnerModelFieldsReferencingShowcaseProjectModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -10804,32 +9038,6 @@ input InverseRelationshipFieldFilterBetweenProductComparisonAndAcademyChapter {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenProductComparisonAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [ProductComparisonModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [ProductComparisonModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenProductComparisonAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [ProductComparisonModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [ProductComparisonModelFieldsReferencingCustomerStoryModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenProductComparisonAndDocPage {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -10866,19 +9074,6 @@ input InverseRelationshipFieldFilterBetweenProductComparisonAndPlugin {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [ProductComparisonModelFieldsReferencingPluginModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenProductComparisonAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [ProductComparisonModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [ProductComparisonModelFieldsReferencingShowcaseProjectModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -10921,32 +9116,6 @@ input InverseRelationshipFieldFilterBetweenRecipeAndAcademyChapter {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenRecipeAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [RecipeModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [RecipeModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenRecipeAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [RecipeModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [RecipeModelFieldsReferencingCustomerStoryModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenRecipeAndDocPage {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -10986,19 +9155,6 @@ input InverseRelationshipFieldFilterBetweenRecipeAndPlugin {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenRecipeAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [RecipeModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [RecipeModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenRecipeAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -11022,32 +9178,6 @@ input InverseRelationshipFieldFilterBetweenResearchProgramPageAndAcademyChapter 
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [ResearchProgramPageModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenResearchProgramPageAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [ResearchProgramPageModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [ResearchProgramPageModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenResearchProgramPageAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [ResearchProgramPageModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [ResearchProgramPageModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -11090,19 +9220,6 @@ input InverseRelationshipFieldFilterBetweenResearchProgramPageAndPlugin {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenResearchProgramPageAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [ResearchProgramPageModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [ResearchProgramPageModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenResearchProgramPageAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -11126,32 +9243,6 @@ input InverseRelationshipFieldFilterBetweenShowcaseProjectAndAcademyChapter {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [ShowcaseProjectModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenShowcaseProjectAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [ShowcaseProjectModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [ShowcaseProjectModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenShowcaseProjectAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [ShowcaseProjectModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [ShowcaseProjectModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -11207,19 +9298,6 @@ input InverseRelationshipFieldFilterBetweenShowcaseProjectAndPlugin {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenShowcaseProjectAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [ShowcaseProjectModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [ShowcaseProjectModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenShowcaseProjectAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -11243,32 +9321,6 @@ input InverseRelationshipFieldFilterBetweenSuccessStoryAndAcademyChapter {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [SuccessStoryModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenSuccessStoryAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [SuccessStoryModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [SuccessStoryModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenSuccessStoryAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [SuccessStoryModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [SuccessStoryModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -11311,19 +9363,6 @@ input InverseRelationshipFieldFilterBetweenSuccessStoryAndPlugin {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenSuccessStoryAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [SuccessStoryModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [SuccessStoryModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenSuccessStoryAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -11347,32 +9386,6 @@ input InverseRelationshipFieldFilterBetweenSupportTopicAndAcademyChapter {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [SupportTopicModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenSupportTopicAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [SupportTopicModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [SupportTopicModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenSupportTopicAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [SupportTopicModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [SupportTopicModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -11415,19 +9428,6 @@ input InverseRelationshipFieldFilterBetweenSupportTopicAndPlugin {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenSupportTopicAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [SupportTopicModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [SupportTopicModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenSupportTopicAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -11451,32 +9451,6 @@ input InverseRelationshipFieldFilterBetweenTechPartnerAndAcademyChapter {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [TechPartnerModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenTechPartnerAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [TechPartnerModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [TechPartnerModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenTechPartnerAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [TechPartnerModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [TechPartnerModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -11532,19 +9506,6 @@ input InverseRelationshipFieldFilterBetweenTechPartnerAndPlugin {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenTechPartnerAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [TechPartnerModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [TechPartnerModelFieldsReferencingShowcaseProjectModel!]
-}
-
-"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenTechPartnerAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -11571,29 +9532,55 @@ input InverseRelationshipFieldFilterBetweenTemplateDemoAndIntegration {
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenUseCasePageAndCustomerStory {
+input InverseRelationshipFieldFilterBetweenUserGuidesChapterAndAcademyChapter {
   """
   Filter linking records that reference current record in at least one of the specified fields
   """
-  anyIn: [UseCasePageModelFieldsReferencingCustomerStoryModel!]
+  anyIn: [UserGuidesChapterModelFieldsReferencingAcademyChapterModel!]
 
   """
   Filter linking records that do not reference current record in any of the specified fields
   """
-  notIn: [UseCasePageModelFieldsReferencingCustomerStoryModel!]
+  notIn: [UserGuidesChapterModelFieldsReferencingAcademyChapterModel!]
 }
 
 """Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenUseCasePageAndShowcaseProject {
+input InverseRelationshipFieldFilterBetweenUserGuidesChapterAndDocPage {
   """
   Filter linking records that reference current record in at least one of the specified fields
   """
-  anyIn: [UseCasePageModelFieldsReferencingShowcaseProjectModel!]
+  anyIn: [UserGuidesChapterModelFieldsReferencingDocPageModel!]
 
   """
   Filter linking records that do not reference current record in any of the specified fields
   """
-  notIn: [UseCasePageModelFieldsReferencingShowcaseProjectModel!]
+  notIn: [UserGuidesChapterModelFieldsReferencingDocPageModel!]
+}
+
+"""Specifies how to filter by linking fields"""
+input InverseRelationshipFieldFilterBetweenUserGuidesChapterAndPartner {
+  """
+  Filter linking records that reference current record in at least one of the specified fields
+  """
+  anyIn: [UserGuidesChapterModelFieldsReferencingPartnerModel!]
+
+  """
+  Filter linking records that do not reference current record in any of the specified fields
+  """
+  notIn: [UserGuidesChapterModelFieldsReferencingPartnerModel!]
+}
+
+"""Specifies how to filter by linking fields"""
+input InverseRelationshipFieldFilterBetweenUserGuidesChapterAndPlugin {
+  """
+  Filter linking records that reference current record in at least one of the specified fields
+  """
+  anyIn: [UserGuidesChapterModelFieldsReferencingPluginModel!]
+
+  """
+  Filter linking records that do not reference current record in any of the specified fields
+  """
+  notIn: [UserGuidesChapterModelFieldsReferencingPluginModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -11620,32 +9607,6 @@ input InverseRelationshipFieldFilterBetweenUserGuidesEpisodeAndAcademyChapter {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [UserGuidesEpisodeModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenUserGuidesEpisodeAndAcademyCourse {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [UserGuidesEpisodeModelFieldsReferencingAcademyCourseModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [UserGuidesEpisodeModelFieldsReferencingAcademyCourseModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenUserGuidesEpisodeAndCustomerStory {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [UserGuidesEpisodeModelFieldsReferencingCustomerStoryModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [UserGuidesEpisodeModelFieldsReferencingCustomerStoryModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -11685,19 +9646,6 @@ input InverseRelationshipFieldFilterBetweenUserGuidesEpisodeAndPlugin {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [UserGuidesEpisodeModelFieldsReferencingPluginModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenUserGuidesEpisodeAndShowcaseProject {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [UserGuidesEpisodeModelFieldsReferencingShowcaseProjectModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [UserGuidesEpisodeModelFieldsReferencingShowcaseProjectModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -11749,24 +9697,6 @@ input InverseRelationshipFilterBetweenAcademyChapterAndAcademyChapter {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenAcademyChapterAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenAcademyChapterAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenAcademyChapterAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenAcademyChapterAndCustomerStory
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenAcademyChapterAndDocPage {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenAcademyChapterAndDocPage
@@ -11788,15 +9718,6 @@ input InverseRelationshipFilterBetweenAcademyChapterAndPartner {
 input InverseRelationshipFilterBetweenAcademyChapterAndPlugin {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenAcademyChapterAndPlugin
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenAcademyChapterAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenAcademyChapterAndShowcaseProject
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -11830,33 +9751,6 @@ input InverseRelationshipFilterBetweenBlogPostAndAcademyChapter {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenBlogPostAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenBlogPostAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenBlogPostAndAuthor {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenBlogPostAndAuthor
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenBlogPostAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenBlogPostAndCustomerStory
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenBlogPostAndDocPage {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenBlogPostAndDocPage
@@ -11884,15 +9778,6 @@ input InverseRelationshipFilterBetweenBlogPostAndPlugin {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenBlogPostAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenBlogPostAndShowcaseProject
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenBlogPostAndUserGuidesEpisode {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenBlogPostAndUserGuidesEpisode
@@ -11905,24 +9790,6 @@ input InverseRelationshipFilterBetweenBlogPostAndUserGuidesEpisode {
 input InverseRelationshipFilterBetweenChangelogEntryAndAcademyChapter {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenChangelogEntryAndAcademyChapter
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenChangelogEntryAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenChangelogEntryAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenChangelogEntryAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenChangelogEntryAndCustomerStory
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -11956,15 +9823,6 @@ input InverseRelationshipFilterBetweenChangelogEntryAndPlugin {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenChangelogEntryAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenChangelogEntryAndShowcaseProject
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenChangelogEntryAndUserGuidesEpisode {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenChangelogEntryAndUserGuidesEpisode
@@ -11974,36 +9832,9 @@ input InverseRelationshipFilterBetweenChangelogEntryAndUserGuidesEpisode {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenCountryAndContinent {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenCountryAndContinent
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenCustomerStoryAndAcademyChapter {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenCustomerStoryAndAcademyChapter
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenCustomerStoryAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenCustomerStoryAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenCustomerStoryAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenCustomerStoryAndCustomerStory
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -12037,15 +9868,6 @@ input InverseRelationshipFilterBetweenCustomerStoryAndPlugin {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenCustomerStoryAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenCustomerStoryAndShowcaseProject
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenCustomerStoryAndUserGuidesEpisode {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenCustomerStoryAndUserGuidesEpisode
@@ -12067,24 +9889,6 @@ input InverseRelationshipFilterBetweenDocGroupAndDocPage {
 input InverseRelationshipFilterBetweenDocPageAndAcademyChapter {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenDocPageAndAcademyChapter
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenDocPageAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenDocPageAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenDocPageAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenDocPageAndCustomerStory
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -12118,15 +9922,6 @@ input InverseRelationshipFilterBetweenDocPageAndPlugin {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenDocPageAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenDocPageAndShowcaseProject
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenDocPageAndUserGuidesEpisode {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenDocPageAndUserGuidesEpisode
@@ -12148,24 +9943,6 @@ input InverseRelationshipFilterBetweenDocsPageAndDocPage {
 input InverseRelationshipFilterBetweenEnterpriseAppAndAcademyChapter {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenEnterpriseAppAndAcademyChapter
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenEnterpriseAppAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenEnterpriseAppAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenEnterpriseAppAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenEnterpriseAppAndCustomerStory
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -12199,15 +9976,6 @@ input InverseRelationshipFilterBetweenEnterpriseAppAndPlugin {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenEnterpriseAppAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenEnterpriseAppAndShowcaseProject
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenEnterpriseAppAndUserGuidesEpisode {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenEnterpriseAppAndUserGuidesEpisode
@@ -12220,24 +9988,6 @@ input InverseRelationshipFilterBetweenEnterpriseAppAndUserGuidesEpisode {
 input InverseRelationshipFilterBetweenFaqAndAcademyChapter {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenFaqAndAcademyChapter
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenFaqAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenFaqAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenFaqAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenFaqAndCustomerStory
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -12265,15 +10015,6 @@ input InverseRelationshipFilterBetweenFaqAndPartner {
 input InverseRelationshipFilterBetweenFaqAndPlugin {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenFaqAndPlugin
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenFaqAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenFaqAndShowcaseProject
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -12325,24 +10066,6 @@ input InverseRelationshipFilterBetweenHostingAppAndAcademyChapter {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenHostingAppAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenHostingAppAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenHostingAppAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenHostingAppAndCustomerStory
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenHostingAppAndDocPage {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenHostingAppAndDocPage
@@ -12370,15 +10093,6 @@ input InverseRelationshipFilterBetweenHostingAppAndPlugin {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenHostingAppAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenHostingAppAndShowcaseProject
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenHostingAppAndUserGuidesEpisode {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenHostingAppAndUserGuidesEpisode
@@ -12400,24 +10114,6 @@ input InverseRelationshipFilterBetweenIntegrationsPageAndPlugin {
 input InverseRelationshipFilterBetweenLandingPageAndAcademyChapter {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenLandingPageAndAcademyChapter
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenLandingPageAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenLandingPageAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenLandingPageAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenLandingPageAndCustomerStory
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -12460,15 +10156,6 @@ input InverseRelationshipFilterBetweenLandingPageAndPlugin {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenLandingPageAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenLandingPageAndShowcaseProject
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenLandingPageAndUserGuidesEpisode {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenLandingPageAndUserGuidesEpisode
@@ -12478,45 +10165,9 @@ input InverseRelationshipFilterBetweenLandingPageAndUserGuidesEpisode {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenNavigationBarAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenNavigationBarAndCustomerStory
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenNavigationBarAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenNavigationBarAndShowcaseProject
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenPartnerAndAcademyChapter {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenPartnerAndAcademyChapter
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenPartnerAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenPartnerAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenPartnerAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenPartnerAndCustomerStory
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -12553,15 +10204,6 @@ input InverseRelationshipFilterBetweenPartnerAndPartner {
 input InverseRelationshipFilterBetweenPartnerAndPlugin {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenPartnerAndPlugin
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenPartnerAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenPartnerAndShowcaseProject
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -12622,24 +10264,6 @@ input InverseRelationshipFilterBetweenProductComparisonAndAcademyChapter {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenProductComparisonAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenProductComparisonAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenProductComparisonAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenProductComparisonAndCustomerStory
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenProductComparisonAndDocPage {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenProductComparisonAndDocPage
@@ -12661,15 +10285,6 @@ input InverseRelationshipFilterBetweenProductComparisonAndPartner {
 input InverseRelationshipFilterBetweenProductComparisonAndPlugin {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenProductComparisonAndPlugin
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenProductComparisonAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenProductComparisonAndShowcaseProject
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -12703,24 +10318,6 @@ input InverseRelationshipFilterBetweenRecipeAndAcademyChapter {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenRecipeAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenRecipeAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenRecipeAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenRecipeAndCustomerStory
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenRecipeAndDocPage {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenRecipeAndDocPage
@@ -12748,15 +10345,6 @@ input InverseRelationshipFilterBetweenRecipeAndPlugin {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenRecipeAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenRecipeAndShowcaseProject
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenRecipeAndUserGuidesEpisode {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenRecipeAndUserGuidesEpisode
@@ -12769,24 +10357,6 @@ input InverseRelationshipFilterBetweenRecipeAndUserGuidesEpisode {
 input InverseRelationshipFilterBetweenResearchProgramPageAndAcademyChapter {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenResearchProgramPageAndAcademyChapter
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenResearchProgramPageAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenResearchProgramPageAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenResearchProgramPageAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenResearchProgramPageAndCustomerStory
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -12820,15 +10390,6 @@ input InverseRelationshipFilterBetweenResearchProgramPageAndPlugin {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenResearchProgramPageAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenResearchProgramPageAndShowcaseProject
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenResearchProgramPageAndUserGuidesEpisode {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenResearchProgramPageAndUserGuidesEpisode
@@ -12841,24 +10402,6 @@ input InverseRelationshipFilterBetweenResearchProgramPageAndUserGuidesEpisode {
 input InverseRelationshipFilterBetweenShowcaseProjectAndAcademyChapter {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenShowcaseProjectAndAcademyChapter
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenShowcaseProjectAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenShowcaseProjectAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenShowcaseProjectAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenShowcaseProjectAndCustomerStory
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -12901,15 +10444,6 @@ input InverseRelationshipFilterBetweenShowcaseProjectAndPlugin {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenShowcaseProjectAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenShowcaseProjectAndShowcaseProject
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenShowcaseProjectAndUserGuidesEpisode {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenShowcaseProjectAndUserGuidesEpisode
@@ -12922,24 +10456,6 @@ input InverseRelationshipFilterBetweenShowcaseProjectAndUserGuidesEpisode {
 input InverseRelationshipFilterBetweenSuccessStoryAndAcademyChapter {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenSuccessStoryAndAcademyChapter
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenSuccessStoryAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenSuccessStoryAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenSuccessStoryAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenSuccessStoryAndCustomerStory
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -12973,15 +10489,6 @@ input InverseRelationshipFilterBetweenSuccessStoryAndPlugin {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenSuccessStoryAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenSuccessStoryAndShowcaseProject
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenSuccessStoryAndUserGuidesEpisode {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenSuccessStoryAndUserGuidesEpisode
@@ -12994,24 +10501,6 @@ input InverseRelationshipFilterBetweenSuccessStoryAndUserGuidesEpisode {
 input InverseRelationshipFilterBetweenSupportTopicAndAcademyChapter {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenSupportTopicAndAcademyChapter
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenSupportTopicAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenSupportTopicAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenSupportTopicAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenSupportTopicAndCustomerStory
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -13045,15 +10534,6 @@ input InverseRelationshipFilterBetweenSupportTopicAndPlugin {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenSupportTopicAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenSupportTopicAndShowcaseProject
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenSupportTopicAndUserGuidesEpisode {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenSupportTopicAndUserGuidesEpisode
@@ -13066,24 +10546,6 @@ input InverseRelationshipFilterBetweenSupportTopicAndUserGuidesEpisode {
 input InverseRelationshipFilterBetweenTechPartnerAndAcademyChapter {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenTechPartnerAndAcademyChapter
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenTechPartnerAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenTechPartnerAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenTechPartnerAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenTechPartnerAndCustomerStory
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -13126,15 +10588,6 @@ input InverseRelationshipFilterBetweenTechPartnerAndPlugin {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenTechPartnerAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenTechPartnerAndShowcaseProject
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenTechPartnerAndUserGuidesEpisode {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenTechPartnerAndUserGuidesEpisode
@@ -13153,18 +10606,36 @@ input InverseRelationshipFilterBetweenTemplateDemoAndIntegration {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenUseCasePageAndCustomerStory {
+input InverseRelationshipFilterBetweenUserGuidesChapterAndAcademyChapter {
   """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenUseCasePageAndCustomerStory
+  fields: InverseRelationshipFieldFilterBetweenUserGuidesChapterAndAcademyChapter
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenUseCasePageAndShowcaseProject {
+input InverseRelationshipFilterBetweenUserGuidesChapterAndDocPage {
   """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenUseCasePageAndShowcaseProject
+  fields: InverseRelationshipFieldFilterBetweenUserGuidesChapterAndDocPage
+
+  """Specifies how to filter by linking locales"""
+  locales: LinkingLocalesFilter
+}
+
+"""Specifies how to filter linking records"""
+input InverseRelationshipFilterBetweenUserGuidesChapterAndPartner {
+  """Specifies how to filter by linking fields"""
+  fields: InverseRelationshipFieldFilterBetweenUserGuidesChapterAndPartner
+
+  """Specifies how to filter by linking locales"""
+  locales: LinkingLocalesFilter
+}
+
+"""Specifies how to filter linking records"""
+input InverseRelationshipFilterBetweenUserGuidesChapterAndPlugin {
+  """Specifies how to filter by linking fields"""
+  fields: InverseRelationshipFieldFilterBetweenUserGuidesChapterAndPlugin
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -13183,24 +10654,6 @@ input InverseRelationshipFilterBetweenUserGuidesChapterAndUserGuidesEpisode {
 input InverseRelationshipFilterBetweenUserGuidesEpisodeAndAcademyChapter {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenUserGuidesEpisodeAndAcademyChapter
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenUserGuidesEpisodeAndAcademyCourse {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenUserGuidesEpisodeAndAcademyCourse
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenUserGuidesEpisodeAndCustomerStory {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenUserGuidesEpisodeAndCustomerStory
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -13228,15 +10681,6 @@ input InverseRelationshipFilterBetweenUserGuidesEpisodeAndPartner {
 input InverseRelationshipFilterBetweenUserGuidesEpisodeAndPlugin {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenUserGuidesEpisodeAndPlugin
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenUserGuidesEpisodeAndShowcaseProject {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenUserGuidesEpisodeAndShowcaseProject
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -13400,18 +10844,6 @@ enum LandingPageModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum LandingPageModelFieldsReferencingAcademyCourseModel {
-  landingPage_content
-  landingPage_content__tryDemoBlock_content
-}
-
-"""Linking fields"""
-enum LandingPageModelFieldsReferencingCustomerStoryModel {
-  landingPage_content
-  landingPage_content__tryDemoBlock_content
-}
-
-"""Linking fields"""
 enum LandingPageModelFieldsReferencingDocPageModel {
   landingPage_content
   landingPage_content__tryDemoBlock_content
@@ -13430,12 +10862,6 @@ enum LandingPageModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum LandingPageModelFieldsReferencingPluginModel {
-  landingPage_content
-  landingPage_content__tryDemoBlock_content
-}
-
-"""Linking fields"""
-enum LandingPageModelFieldsReferencingShowcaseProjectModel {
   landingPage_content
   landingPage_content__tryDemoBlock_content
 }
@@ -13964,67 +11390,6 @@ type NavigationBarGroupCtaRecord implements RecordInterface {
   url: String!
 }
 
-"""Linking fields"""
-enum NavigationBarModelFieldsReferencingCustomerStoryModel {
-  navigationBar_customerChats
-}
-
-"""Linking fields"""
-enum NavigationBarModelFieldsReferencingShowcaseProjectModel {
-  navigationBar_partnerProjects
-}
-
-input NavigationBarModelFilter {
-  _createdAt: CreatedAtFilter
-  createdAt: CreatedAtFilter
-  id: ItemIdFilter
-  _firstPublishedAt: PublishedAtFilter
-  _publicationScheduledAt: PublishedAtFilter
-  _unpublishingScheduledAt: PublishedAtFilter
-  _publishedAt: PublishedAtFilter
-  _status: StatusFilter
-  _updatedAt: UpdatedAtFilter
-  updatedAt: UpdatedAtFilter
-  _isValid: BooleanFilter
-  customerChats: LinksFilter
-  docPages: LinksFilter
-  enterpriseStories: LinksFilter
-  partnerProjects: LinksFilter
-  partnersDescription: StringFilter
-  useCases: LinksFilter
-  videoGuides: LinksFilter
-  wallOfLoveQuote: LinkFilter
-  OR: [NavigationBarModelFilter]
-  AND: [NavigationBarModelFilter]
-}
-
-enum NavigationBarModelOrderBy {
-  _createdAt_ASC
-  _createdAt_DESC
-  createdAt_ASC
-  createdAt_DESC
-  id_ASC
-  id_DESC
-  _firstPublishedAt_ASC
-  _firstPublishedAt_DESC
-  _publicationScheduledAt_ASC
-  _publicationScheduledAt_DESC
-  _unpublishingScheduledAt_ASC
-  _unpublishingScheduledAt_DESC
-  _publishedAt_ASC
-  _publishedAt_DESC
-  _status_ASC
-  _status_DESC
-  _updatedAt_ASC
-  _updatedAt_DESC
-  updatedAt_ASC
-  updatedAt_DESC
-  _isValid_ASC
-  _isValid_DESC
-  partnersDescription_ASC
-  partnersDescription_DESC
-}
-
 union NavigationBarModelWallOfLoveQuoteField = PartnerTestimonialRecord | ReviewRecord
 
 """Record of type 🍔 Navigation bar (navigation_bar)"""
@@ -14271,16 +11636,6 @@ enum PartnerModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum PartnerModelFieldsReferencingAcademyCourseModel {
-  partner_description
-}
-
-"""Linking fields"""
-enum PartnerModelFieldsReferencingCustomerStoryModel {
-  partner_description
-}
-
-"""Linking fields"""
 enum PartnerModelFieldsReferencingDocPageModel {
   partner_description
 }
@@ -14298,12 +11653,6 @@ enum PartnerModelFieldsReferencingPartnerModel {
 """Linking fields"""
 enum PartnerModelFieldsReferencingPluginModel {
   partner_description
-}
-
-"""Linking fields"""
-enum PartnerModelFieldsReferencingShowcaseProjectModel {
-  partner_description
-  partner_featuredProjects
 }
 
 """Linking fields"""
@@ -14950,6 +12299,36 @@ type PartnerRecord implements RecordInterface {
     locale: SiteLocale
     filter: TechPartnerModelFilter
   ): CollectionMetadata!
+  _allReferencingUserGuidesChapters(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndPartner
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+
+    """Skip the first results"""
+    skip: IntType
+
+    """Limit the number of results"""
+    first: IntType = 20
+    filter: UserGuidesChapterModelFilter
+    orderBy: [UserGuidesChapterModelOrderBy] = [position_ASC]
+  ): [UserGuidesChapterRecord!]!
+
+  """Returns meta information regarding a record collection"""
+  _allReferencingUserGuidesChaptersMeta(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndPartner
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+    filter: UserGuidesChapterModelFilter
+  ): CollectionMetadata!
   _allReferencingUserGuidesEpisodes(
     """Specifies how to filter linking records"""
     through: InverseRelationshipFilterBetweenUserGuidesEpisodeAndPartner
@@ -15064,7 +12443,6 @@ input PartnerTestimonialModelFilter {
   updatedAt: UpdatedAtFilter
   _isValid: BooleanFilter
   _stage: AgencyProgramWorkflowStageFilter
-  excerpt: StringFilter
   featured: BooleanFilter
   image: FileFilter
   name: StringFilter
@@ -15098,8 +12476,6 @@ enum PartnerTestimonialModelOrderBy {
   updatedAt_DESC
   _isValid_ASC
   _isValid_DESC
-  excerpt_ASC
-  excerpt_DESC
   featured_ASC
   featured_DESC
   name_ASC
@@ -15137,7 +12513,6 @@ type PartnerTestimonialRecord implements RecordInterface {
   _unpublishingScheduledAt: DateTime
   _updatedAt: DateTime!
   createdAt: DateTime!
-  excerpt: String
   featured: BooleanType!
   id: ItemId!
   image: ImageFileField!
@@ -15566,7 +12941,6 @@ input PluginCollectionModelFilter {
   _updatedAt: UpdatedAtFilter
   updatedAt: UpdatedAtFilter
   _isValid: BooleanFilter
-  description: TextFilter
   plugins: LinksFilter
   slug: SlugFilter
   title: StringFilter
@@ -15624,10 +12998,6 @@ type PluginCollectionRecord implements RecordInterface {
   _unpublishingScheduledAt: DateTime
   _updatedAt: DateTime!
   createdAt: DateTime!
-  description(
-    """Process content as markdown"""
-    markdown: Boolean
-  ): String
   id: ItemId!
   plugins: [PluginRecord!]!
   position: IntType
@@ -16428,6 +13798,36 @@ type PluginRecord implements RecordInterface {
     locale: SiteLocale
     filter: TechPartnerModelFilter
   ): CollectionMetadata!
+  _allReferencingUserGuidesChapters(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndPlugin
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+
+    """Skip the first results"""
+    skip: IntType
+
+    """Limit the number of results"""
+    first: IntType = 20
+    filter: UserGuidesChapterModelFilter
+    orderBy: [UserGuidesChapterModelOrderBy] = [position_ASC]
+  ): [UserGuidesChapterRecord!]!
+
+  """Returns meta information regarding a record collection"""
+  _allReferencingUserGuidesChaptersMeta(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndPlugin
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+    filter: UserGuidesChapterModelFilter
+  ): CollectionMetadata!
   _allReferencingUserGuidesEpisodes(
     """Specifies how to filter linking records"""
     through: InverseRelationshipFilterBetweenUserGuidesEpisodeAndPlugin
@@ -16807,7 +14207,6 @@ input PricingHintModelFilter {
   _isValid: BooleanFilter
   apiId: SlugFilter
   description: StringFilter
-  documentationUrl: StringFilter
   name: StringFilter
   OR: [PricingHintModelFilter]
   AND: [PricingHintModelFilter]
@@ -16840,8 +14239,6 @@ enum PricingHintModelOrderBy {
   _isValid_DESC
   description_ASC
   description_DESC
-  documentationUrl_ASC
-  documentationUrl_DESC
   name_ASC
   name_DESC
 }
@@ -16869,7 +14266,6 @@ type PricingHintRecord implements RecordInterface {
   apiId: String
   createdAt: DateTime!
   description: String
-  documentationUrl: String
   id: ItemId!
   name: String
   position: IntType
@@ -17048,22 +14444,6 @@ enum ProductComparisonModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum ProductComparisonModelFieldsReferencingAcademyCourseModel {
-  productComparison_reasons
-  productComparison_reasons__reasonToConsider_content
-  productComparison_topics
-  productComparison_topics__differencesOnTopic_differences__productDifference_datocmsTake
-}
-
-"""Linking fields"""
-enum ProductComparisonModelFieldsReferencingCustomerStoryModel {
-  productComparison_reasons
-  productComparison_reasons__reasonToConsider_content
-  productComparison_topics
-  productComparison_topics__differencesOnTopic_differences__productDifference_datocmsTake
-}
-
-"""Linking fields"""
 enum ProductComparisonModelFieldsReferencingDocPageModel {
   productComparison_reasons
   productComparison_reasons__reasonToConsider_content
@@ -17081,14 +14461,6 @@ enum ProductComparisonModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum ProductComparisonModelFieldsReferencingPluginModel {
-  productComparison_reasons
-  productComparison_reasons__reasonToConsider_content
-  productComparison_topics
-  productComparison_topics__differencesOnTopic_differences__productDifference_datocmsTake
-}
-
-"""Linking fields"""
-enum ProductComparisonModelFieldsReferencingShowcaseProjectModel {
   productComparison_reasons
   productComparison_reasons__reasonToConsider_content
   productComparison_topics
@@ -17121,6 +14493,8 @@ input ProductComparisonModelFilter {
   seoSocial: SeoFilter
   slug: SlugFilter
   testimonials: LinksFilter
+  whenToChooseCompetitor: StructuredTextFilter
+  whenToChooseDatocms: StructuredTextFilter
   OR: [ProductComparisonModelFilter]
   AND: [ProductComparisonModelFilter]
 }
@@ -17154,6 +14528,20 @@ enum ProductComparisonModelOrderBy {
 
 union ProductComparisonModelTestimonialsField = PartnerTestimonialRecord | ReviewRecord
 
+type ProductComparisonModelWhenToChooseCompetitorField {
+  blocks: [String!]!
+  inlineBlocks: [String!]!
+  links: [String!]!
+  value: JsonField!
+}
+
+type ProductComparisonModelWhenToChooseDatocmsField {
+  blocks: [String!]!
+  inlineBlocks: [String!]!
+  links: [String!]!
+  value: JsonField!
+}
+
 """Record of type 📊 Product Comparison (product_comparison)"""
 type ProductComparisonRecord implements RecordInterface {
   _createdAt: DateTime!
@@ -17186,6 +14574,8 @@ type ProductComparisonRecord implements RecordInterface {
   testimonials: [ProductComparisonModelTestimonialsField!]!
   topics: [DifferencesOnTopicRecord!]!
   updatedAt: DateTime!
+  whenToChooseCompetitor: ProductComparisonModelWhenToChooseCompetitorField!
+  whenToChooseDatocms: ProductComparisonModelWhenToChooseDatocmsField!
 }
 
 type ProductDifferenceModelCompetitorTakeField {
@@ -17407,13 +14797,6 @@ type Query {
   ): CollectionMetadata!
 
   """Returns meta information regarding a record collection"""
-  _allBlogPostTopicsMeta(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: BlogPostTopicModelFilter
-  ): CollectionMetadata!
-
-  """Returns meta information regarding a record collection"""
   _allBlogPostsMeta(
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
@@ -17460,6 +14843,13 @@ type Query {
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
     filter: CustomerModelFilter
+  ): CollectionMetadata!
+
+  """Returns meta information regarding a record collection"""
+  _allDepartmentsMeta(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+    filter: DepartmentModelFilter
   ): CollectionMetadata!
 
   """Returns meta information regarding a record collection"""
@@ -17735,13 +15125,6 @@ type Query {
     filter: TryTutorialModelFilter
   ): CollectionMetadata!
 
-  """Returns meta information regarding a record collection"""
-  _allTutorialsMeta(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: TutorialModelFilter
-  ): CollectionMetadata!
-
   """Returns meta information regarding an assets collection"""
   _allUploadsMeta(
     """The locale to use to fetch the field's content"""
@@ -17939,25 +15322,6 @@ type Query {
   ): [BlogPostCategoryRecord!]!
 
   """Returns a collection of records"""
-  allBlogPostTopics(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: BlogPostTopicModelFilter
-    orderBy: [BlogPostTopicModelOrderBy] = [position_ASC]
-  ): [BlogPostTopicRecord!]!
-
-  """Returns a collection of records"""
   allBlogPosts(
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
@@ -18089,6 +15453,25 @@ type Query {
     filter: CustomerModelFilter
     orderBy: [CustomerModelOrderBy] = [position_ASC]
   ): [CustomerRecord!]!
+
+  """Returns a collection of records"""
+  allDepartments(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+
+    """Skip the first results"""
+    skip: IntType
+
+    """Limit the number of results"""
+    first: IntType = 20
+    filter: DepartmentModelFilter
+    orderBy: [DepartmentModelOrderBy] = [_updatedAt_DESC]
+  ): [DepartmentRecord!]!
 
   """Returns a collection of records"""
   allDocGroups(
@@ -18831,25 +16214,6 @@ type Query {
     orderBy: [TryTutorialModelOrderBy] = [position_ASC]
   ): [TryTutorialRecord!]!
 
-  """Returns a collection of records"""
-  allTutorials(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: TutorialModelFilter
-    orderBy: [TutorialModelOrderBy] = [position_ASC]
-  ): [TutorialRecord!]!
-
   """Returns a collection of assets"""
   allUploads(
     """The locale to use to fetch the field's content"""
@@ -19038,19 +16402,6 @@ type Query {
     orderBy: [BlogPostCategoryModelOrderBy] = [position_ASC]
   ): BlogPostCategoryRecord
 
-  """Returns a specific record"""
-  blogPostTopic(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-    filter: BlogPostTopicModelFilter
-    orderBy: [BlogPostTopicModelOrderBy] = [position_ASC]
-  ): BlogPostTopicRecord
-
   """Returns the single instance record"""
   changelog(
     """The locale to use to fetch the field's content"""
@@ -19150,6 +16501,19 @@ type Query {
     filter: CustomerStoryModelFilter
     orderBy: [CustomerStoryModelOrderBy] = [_updatedAt_DESC]
   ): CustomerStoryRecord
+
+  """Returns a specific record"""
+  department(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+    filter: DepartmentModelFilter
+    orderBy: [DepartmentModelOrderBy] = [_updatedAt_DESC]
+  ): DepartmentRecord
 
   """Returns a specific record"""
   docGroup(
@@ -19637,17 +17001,6 @@ type Query {
   ): RecipeRecord
 
   """Returns the single instance record"""
-  recipesPage(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-  ): RecipesPageRecord
-
-  """Returns the single instance record"""
   researchProgramPage(
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
@@ -19823,19 +17176,6 @@ type Query {
     orderBy: [TryTutorialModelOrderBy] = [position_ASC]
   ): TryTutorialRecord
 
-  """Returns a specific record"""
-  tutorial(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-    filter: TutorialModelFilter
-    orderBy: [TutorialModelOrderBy] = [position_ASC]
-  ): TutorialRecord
-
   """Returns a specific asset"""
   upload(
     """The locale to use to fetch the field's content"""
@@ -19861,17 +17201,6 @@ type Query {
     filter: UseCasePageModelFilter
     orderBy: [UseCasePageModelOrderBy] = [_updatedAt_DESC]
   ): UseCasePageRecord
-
-  """Returns the single instance record"""
-  useCasesPage(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-  ): UseCasesPageRecord
 
   """Returns a specific record"""
   userGuidesChapter(
@@ -20109,16 +17438,6 @@ enum RecipeModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum RecipeModelFieldsReferencingAcademyCourseModel {
-  recipe_content
-}
-
-"""Linking fields"""
-enum RecipeModelFieldsReferencingCustomerStoryModel {
-  recipe_content
-}
-
-"""Linking fields"""
 enum RecipeModelFieldsReferencingDocPageModel {
   recipe_content
 }
@@ -20130,11 +17449,6 @@ enum RecipeModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum RecipeModelFieldsReferencingPluginModel {
-  recipe_content
-}
-
-"""Linking fields"""
-enum RecipeModelFieldsReferencingShowcaseProjectModel {
   recipe_content
 }
 
@@ -20233,32 +17547,6 @@ type RecipeRecord implements RecordInterface {
   updatedAt: DateTime!
 }
 
-"""Record of type 🍰 Recipes Page (recipes_page)"""
-type RecipesPageRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  createdAt: DateTime!
-  id: ItemId!
-  seo: SeoField
-  updatedAt: DateTime!
-}
-
 interface RecordInterface {
   _createdAt: DateTime!
 
@@ -20289,20 +17577,6 @@ enum ResearchProgramPageModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum ResearchProgramPageModelFieldsReferencingAcademyCourseModel {
-  researchProgramPage_faqs
-  researchProgramPage_faqs__questionAnswer_answer
-  researchProgramPage_faqs__questionAnswer_question
-}
-
-"""Linking fields"""
-enum ResearchProgramPageModelFieldsReferencingCustomerStoryModel {
-  researchProgramPage_faqs
-  researchProgramPage_faqs__questionAnswer_answer
-  researchProgramPage_faqs__questionAnswer_question
-}
-
-"""Linking fields"""
 enum ResearchProgramPageModelFieldsReferencingDocPageModel {
   researchProgramPage_faqs
   researchProgramPage_faqs__questionAnswer_answer
@@ -20318,13 +17592,6 @@ enum ResearchProgramPageModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum ResearchProgramPageModelFieldsReferencingPluginModel {
-  researchProgramPage_faqs
-  researchProgramPage_faqs__questionAnswer_answer
-  researchProgramPage_faqs__questionAnswer_question
-}
-
-"""Linking fields"""
-enum ResearchProgramPageModelFieldsReferencingShowcaseProjectModel {
   researchProgramPage_faqs
   researchProgramPage_faqs__questionAnswer_answer
   researchProgramPage_faqs__questionAnswer_question
@@ -20469,7 +17736,6 @@ input ReviewModelFilter {
   updatedAt: UpdatedAtFilter
   _isValid: BooleanFilter
   company: StringFilter
-  excerpt: StringFilter
   featured: BooleanFilter
   image: FileFilter
   name: StringFilter
@@ -20508,8 +17774,6 @@ enum ReviewModelOrderBy {
   _isValid_DESC
   company_ASC
   company_DESC
-  excerpt_ASC
-  excerpt_DESC
   featured_ASC
   featured_DESC
   name_ASC
@@ -20551,7 +17815,6 @@ type ReviewRecord implements RecordInterface {
   _updatedAt: DateTime!
   company: String
   createdAt: DateTime!
-  excerpt: String
   featured: BooleanType!
   id: ItemId!
   image: ImageFileField!
@@ -20722,16 +17985,6 @@ enum ShowcaseProjectModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum ShowcaseProjectModelFieldsReferencingAcademyCourseModel {
-  showcaseProject_inDepthExplanation
-}
-
-"""Linking fields"""
-enum ShowcaseProjectModelFieldsReferencingCustomerStoryModel {
-  showcaseProject_inDepthExplanation
-}
-
-"""Linking fields"""
 enum ShowcaseProjectModelFieldsReferencingDocPageModel {
   showcaseProject_inDepthExplanation
 }
@@ -20749,11 +18002,6 @@ enum ShowcaseProjectModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum ShowcaseProjectModelFieldsReferencingPluginModel {
-  showcaseProject_inDepthExplanation
-}
-
-"""Linking fields"""
-enum ShowcaseProjectModelFieldsReferencingShowcaseProjectModel {
   showcaseProject_inDepthExplanation
 }
 
@@ -20838,606 +18086,6 @@ enum ShowcaseProjectModelOrderBy {
 
 """Record of type 💻 Partner Project (showcase_project)"""
 type ShowcaseProjectRecord implements RecordInterface {
-  _allReferencingAcademyChapters(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenAcademyChapterAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: AcademyChapterModelFilter
-    orderBy: [AcademyChapterModelOrderBy] = [_updatedAt_DESC]
-  ): [AcademyChapterRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingAcademyChaptersMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenAcademyChapterAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: AcademyChapterModelFilter
-  ): CollectionMetadata!
-  _allReferencingBlogPosts(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenBlogPostAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: BlogPostModelFilter
-    orderBy: [BlogPostModelOrderBy] = [_updatedAt_DESC]
-  ): [BlogPostRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingBlogPostsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenBlogPostAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: BlogPostModelFilter
-  ): CollectionMetadata!
-  _allReferencingChangelogEntries(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenChangelogEntryAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: ChangelogEntryModelFilter
-    orderBy: [ChangelogEntryModelOrderBy] = [_updatedAt_DESC]
-  ): [ChangelogEntryRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingChangelogEntriesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenChangelogEntryAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: ChangelogEntryModelFilter
-  ): CollectionMetadata!
-  _allReferencingCustomerStories(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenCustomerStoryAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: CustomerStoryModelFilter
-    orderBy: [CustomerStoryModelOrderBy] = [_updatedAt_DESC]
-  ): [CustomerStoryRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingCustomerStoriesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenCustomerStoryAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: CustomerStoryModelFilter
-  ): CollectionMetadata!
-  _allReferencingDocPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenDocPageAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: DocPageModelFilter
-    orderBy: [DocPageModelOrderBy] = [_updatedAt_DESC]
-  ): [DocPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingDocPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenDocPageAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: DocPageModelFilter
-  ): CollectionMetadata!
-  _allReferencingEnterpriseApps(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenEnterpriseAppAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: EnterpriseAppModelFilter
-    orderBy: [EnterpriseAppModelOrderBy] = [position_ASC]
-  ): [EnterpriseAppRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingEnterpriseAppsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenEnterpriseAppAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: EnterpriseAppModelFilter
-  ): CollectionMetadata!
-  _allReferencingFaqs(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenFaqAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: FaqModelFilter
-    orderBy: [FaqModelOrderBy] = [position_ASC]
-  ): [FaqRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingFaqsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenFaqAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: FaqModelFilter
-  ): CollectionMetadata!
-  _allReferencingHostingApps(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenHostingAppAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: HostingAppModelFilter
-    orderBy: [HostingAppModelOrderBy] = [position_ASC]
-  ): [HostingAppRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingHostingAppsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenHostingAppAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: HostingAppModelFilter
-  ): CollectionMetadata!
-  _allReferencingLandingPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: LandingPageModelFilter
-    orderBy: [LandingPageModelOrderBy] = [_updatedAt_DESC]
-  ): [LandingPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingLandingPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: LandingPageModelFilter
-  ): CollectionMetadata!
-  _allReferencingNavigationBars(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenNavigationBarAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: NavigationBarModelFilter
-    orderBy: [NavigationBarModelOrderBy] = [_updatedAt_DESC]
-  ): [NavigationBarRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingNavigationBarsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenNavigationBarAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: NavigationBarModelFilter
-  ): CollectionMetadata!
-  _allReferencingPartners(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenPartnerAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: PartnerModelFilter
-    orderBy: [PartnerModelOrderBy] = [_updatedAt_DESC]
-  ): [PartnerRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingPartnersMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenPartnerAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: PartnerModelFilter
-  ): CollectionMetadata!
-  _allReferencingProductComparisons(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenProductComparisonAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: ProductComparisonModelFilter
-    orderBy: [ProductComparisonModelOrderBy] = [_updatedAt_DESC]
-  ): [ProductComparisonRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingProductComparisonsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenProductComparisonAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: ProductComparisonModelFilter
-  ): CollectionMetadata!
-  _allReferencingRecipes(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenRecipeAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: RecipeModelFilter
-    orderBy: [RecipeModelOrderBy] = [position_ASC]
-  ): [RecipeRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingRecipesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenRecipeAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: RecipeModelFilter
-  ): CollectionMetadata!
-  _allReferencingResearchProgramPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenResearchProgramPageAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: ResearchProgramPageModelFilter
-    orderBy: [ResearchProgramPageModelOrderBy] = [_updatedAt_DESC]
-  ): [ResearchProgramPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingResearchProgramPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenResearchProgramPageAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: ResearchProgramPageModelFilter
-  ): CollectionMetadata!
-  _allReferencingShowcaseProjects(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenShowcaseProjectAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: ShowcaseProjectModelFilter
-    orderBy: [ShowcaseProjectModelOrderBy] = [_updatedAt_DESC]
-  ): [ShowcaseProjectRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingShowcaseProjectsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenShowcaseProjectAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: ShowcaseProjectModelFilter
-  ): CollectionMetadata!
-  _allReferencingSuccessStories(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenSuccessStoryAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: SuccessStoryModelFilter
-    orderBy: [SuccessStoryModelOrderBy] = [position_ASC]
-  ): [SuccessStoryRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingSuccessStoriesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenSuccessStoryAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: SuccessStoryModelFilter
-  ): CollectionMetadata!
-  _allReferencingSupportTopics(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenSupportTopicAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: SupportTopicModelFilter
-    orderBy: [SupportTopicModelOrderBy] = [position_ASC]
-  ): [SupportTopicRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingSupportTopicsMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenSupportTopicAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: SupportTopicModelFilter
-  ): CollectionMetadata!
-  _allReferencingTechPartners(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenTechPartnerAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: TechPartnerModelFilter
-    orderBy: [TechPartnerModelOrderBy] = [_updatedAt_DESC]
-  ): [TechPartnerRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingTechPartnersMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenTechPartnerAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: TechPartnerModelFilter
-  ): CollectionMetadata!
-  _allReferencingUseCasePages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenUseCasePageAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: UseCasePageModelFilter
-    orderBy: [UseCasePageModelOrderBy] = [_updatedAt_DESC]
-  ): [UseCasePageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingUseCasePagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenUseCasePageAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: UseCasePageModelFilter
-  ): CollectionMetadata!
-  _allReferencingUserGuidesEpisodes(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenUserGuidesEpisodeAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: UserGuidesEpisodeModelFilter
-    orderBy: [UserGuidesEpisodeModelOrderBy] = [_updatedAt_DESC]
-  ): [UserGuidesEpisodeRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingUserGuidesEpisodesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenUserGuidesEpisodeAndShowcaseProject
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: UserGuidesEpisodeModelFilter
-  ): CollectionMetadata!
   _createdAt: DateTime!
 
   """Editing URL"""
@@ -21683,16 +18331,6 @@ enum SuccessStoryModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum SuccessStoryModelFieldsReferencingAcademyCourseModel {
-  successStory_content
-}
-
-"""Linking fields"""
-enum SuccessStoryModelFieldsReferencingCustomerStoryModel {
-  successStory_content
-}
-
-"""Linking fields"""
 enum SuccessStoryModelFieldsReferencingDocPageModel {
   successStory_content
 }
@@ -21705,11 +18343,6 @@ enum SuccessStoryModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum SuccessStoryModelFieldsReferencingPluginModel {
-  successStory_content
-}
-
-"""Linking fields"""
-enum SuccessStoryModelFieldsReferencingShowcaseProjectModel {
   successStory_content
 }
 
@@ -22001,16 +18634,6 @@ enum SupportTopicModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum SupportTopicModelFieldsReferencingAcademyCourseModel {
-  supportTopic_description
-}
-
-"""Linking fields"""
-enum SupportTopicModelFieldsReferencingCustomerStoryModel {
-  supportTopic_description
-}
-
-"""Linking fields"""
 enum SupportTopicModelFieldsReferencingDocPageModel {
   supportTopic_description
 }
@@ -22022,11 +18645,6 @@ enum SupportTopicModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum SupportTopicModelFieldsReferencingPluginModel {
-  supportTopic_description
-}
-
-"""Linking fields"""
-enum SupportTopicModelFieldsReferencingShowcaseProjectModel {
   supportTopic_description
 }
 
@@ -22051,6 +18669,7 @@ input SupportTopicModelFilter {
   _isValid: BooleanFilter
   autoResponderType: StringFilter
   contactFormType: StringFilter
+  departments: LinksFilter
   description: StructuredTextFilter
   disableContactForm: BooleanFilter
   slug: SlugFilter
@@ -22122,6 +18741,7 @@ type SupportTopicRecord implements RecordInterface {
   commonQuestions: [PageLinkRecord!]!
   contactFormType: String!
   createdAt: DateTime!
+  departments: [DepartmentRecord!]!
   description: SupportTopicModelDescriptionField
   disableContactForm: BooleanType!
   id: ItemId!
@@ -22256,7 +18876,7 @@ input TeamMemberModelFilter {
   updatedAt: UpdatedAtFilter
   _isValid: BooleanFilter
   avatar: FileFilter
-  legacyAvatar: FileFilter
+  departments: LinksFilter
   name: StringFilter
   role: StringFilter
   OR: [TeamMemberModelFilter]
@@ -22316,8 +18936,8 @@ type TeamMemberRecord implements RecordInterface {
   _updatedAt: DateTime!
   avatar: ImageFileField!
   createdAt: DateTime!
+  departments: [DepartmentRecord!]!
   id: ItemId!
-  legacyAvatar: ImageFileField!
   name: String!
   position: IntType
   role: String!
@@ -22415,16 +19035,6 @@ enum TechPartnerModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum TechPartnerModelFieldsReferencingAcademyCourseModel {
-  techPartner_description
-}
-
-"""Linking fields"""
-enum TechPartnerModelFieldsReferencingCustomerStoryModel {
-  techPartner_description
-}
-
-"""Linking fields"""
 enum TechPartnerModelFieldsReferencingDocPageModel {
   techPartner_description
 }
@@ -22441,11 +19051,6 @@ enum TechPartnerModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum TechPartnerModelFieldsReferencingPluginModel {
-  techPartner_description
-}
-
-"""Linking fields"""
-enum TechPartnerModelFieldsReferencingShowcaseProjectModel {
   techPartner_description
 }
 
@@ -22471,7 +19076,6 @@ input TechPartnerModelFilter {
   locations: LinksFilter
   logo: FileFilter
   name: StringFilter
-  npmUser: LinkFilter
   publicContactEmail: StringFilter
   shortDescription: StructuredTextFilter
   slug: SlugFilter
@@ -22546,7 +19150,6 @@ type TechPartnerRecord implements RecordInterface {
   locations: [CountryRecord!]!
   logo: FileField!
   name: String!
-  npmUser: PluginAuthorRecord
   publicContactEmail: String
   shortDescription: TechPartnerModelShortDescriptionField!
   slug: String!
@@ -22882,93 +19485,6 @@ type TryTutorialRecord implements RecordInterface {
   title: String!
   updatedAt: DateTime!
   video: VideoFileField!
-}
-
-type TutorialModelExcerptField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-input TutorialModelFilter {
-  _createdAt: CreatedAtFilter
-  createdAt: CreatedAtFilter
-  id: ItemIdFilter
-  _firstPublishedAt: PublishedAtFilter
-  position: PositionFilter
-  _publicationScheduledAt: PublishedAtFilter
-  _unpublishingScheduledAt: PublishedAtFilter
-  _publishedAt: PublishedAtFilter
-  _status: StatusFilter
-  _updatedAt: UpdatedAtFilter
-  updatedAt: UpdatedAtFilter
-  _isValid: BooleanFilter
-  excerpt: StructuredTextFilter
-  title: StringFilter
-  url: StringFilter
-  OR: [TutorialModelFilter]
-  AND: [TutorialModelFilter]
-}
-
-enum TutorialModelOrderBy {
-  _createdAt_ASC
-  _createdAt_DESC
-  createdAt_ASC
-  createdAt_DESC
-  id_ASC
-  id_DESC
-  _firstPublishedAt_ASC
-  _firstPublishedAt_DESC
-  position_ASC
-  position_DESC
-  _publicationScheduledAt_ASC
-  _publicationScheduledAt_DESC
-  _unpublishingScheduledAt_ASC
-  _unpublishingScheduledAt_DESC
-  _publishedAt_ASC
-  _publishedAt_DESC
-  _status_ASC
-  _status_DESC
-  _updatedAt_ASC
-  _updatedAt_DESC
-  updatedAt_ASC
-  updatedAt_DESC
-  _isValid_ASC
-  _isValid_DESC
-  title_ASC
-  title_DESC
-  url_ASC
-  url_DESC
-}
-
-"""Record of type 🔧 Tutorial (tutorial)"""
-type TutorialRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  createdAt: DateTime!
-  excerpt: TutorialModelExcerptField
-  id: ItemId!
-  position: IntType
-  title: String!
-  updatedAt: DateTime!
-  url: String!
 }
 
 input TutorialVideoModelFilter {
@@ -23640,16 +20156,6 @@ type UseCasePageModelDescriptionField {
   value: JsonField!
 }
 
-"""Linking fields"""
-enum UseCasePageModelFieldsReferencingCustomerStoryModel {
-  useCasePage_caseStudy
-}
-
-"""Linking fields"""
-enum UseCasePageModelFieldsReferencingShowcaseProjectModel {
-  useCasePage_caseStudy
-}
-
 input UseCasePageModelFilter {
   _createdAt: CreatedAtFilter
   createdAt: CreatedAtFilter
@@ -23836,35 +20342,29 @@ type UseCasePageRecord implements RecordInterface {
   updatedAt: DateTime!
 }
 
-"""Record of type 🌟 Success Stories Page (use_cases_page)"""
-type UseCasesPageRecord implements RecordInterface {
-  _createdAt: DateTime!
+"""Linking fields"""
+enum UserGuidesChapterModelFieldsReferencingAcademyChapterModel {
+  userGuidesChapter_introduction
+}
 
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
+"""Linking fields"""
+enum UserGuidesChapterModelFieldsReferencingDocPageModel {
+  userGuidesChapter_introduction
+}
 
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  createdAt: DateTime!
-  id: ItemId!
-  seo: SeoField
-  title: String
-  updatedAt: DateTime!
+"""Linking fields"""
+enum UserGuidesChapterModelFieldsReferencingPartnerModel {
+  userGuidesChapter_introduction
+}
+
+"""Linking fields"""
+enum UserGuidesChapterModelFieldsReferencingPluginModel {
+  userGuidesChapter_introduction
 }
 
 """Linking fields"""
 enum UserGuidesChapterModelFieldsReferencingUserGuidesEpisodeModel {
+  userGuidesChapter_introduction
   userGuidesChapter_videos
 }
 
@@ -23892,9 +20392,11 @@ input UserGuidesChapterModelFilter {
 type UserGuidesChapterModelIntroductionField {
   blocks: [String!]!
   inlineBlocks: [String!]!
-  links: [String!]!
+  links: [UserGuidesChapterModelIntroductionLinksField!]!
   value: JsonField!
 }
+
+union UserGuidesChapterModelIntroductionLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | EnterpriseAppRecord | FeatureRecord | HostingAppRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | RecipeRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 enum UserGuidesChapterModelOrderBy {
   _createdAt_ASC
@@ -23970,16 +20472,6 @@ enum UserGuidesEpisodeModelFieldsReferencingAcademyChapterModel {
 }
 
 """Linking fields"""
-enum UserGuidesEpisodeModelFieldsReferencingAcademyCourseModel {
-  userGuidesEpisode_content
-}
-
-"""Linking fields"""
-enum UserGuidesEpisodeModelFieldsReferencingCustomerStoryModel {
-  userGuidesEpisode_content
-}
-
-"""Linking fields"""
 enum UserGuidesEpisodeModelFieldsReferencingDocPageModel {
   userGuidesEpisode_content
 }
@@ -23991,11 +20483,6 @@ enum UserGuidesEpisodeModelFieldsReferencingPartnerModel {
 
 """Linking fields"""
 enum UserGuidesEpisodeModelFieldsReferencingPluginModel {
-  userGuidesEpisode_content
-}
-
-"""Linking fields"""
-enum UserGuidesEpisodeModelFieldsReferencingShowcaseProjectModel {
   userGuidesEpisode_content
 }
 
@@ -24876,7 +21363,6 @@ input VideoTutorialModelFilter {
   _updatedAt: UpdatedAtFilter
   updatedAt: UpdatedAtFilter
   _isValid: BooleanFilter
-  showInDocsHomepage: BooleanFilter
   title: StringFilter
   OR: [VideoTutorialModelFilter]
   AND: [VideoTutorialModelFilter]
@@ -24905,8 +21391,6 @@ enum VideoTutorialModelOrderBy {
   updatedAt_DESC
   _isValid_ASC
   _isValid_DESC
-  showInDocsHomepage_ASC
-  showInDocsHomepage_DESC
   title_ASC
   title_DESC
 }
@@ -24935,7 +21419,6 @@ type VideoTutorialRecord implements RecordInterface {
   _updatedAt: DateTime!
   createdAt: DateTime!
   id: ItemId!
-  showInDocsHomepage: BooleanType!
   title: String!
   updatedAt: DateTime!
   videoTutorialResource: VideoTutorialModelVideoTutorialResourceField!

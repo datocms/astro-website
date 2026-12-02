@@ -10,6 +10,8 @@ import VideoCard from './_VideoCard.astro';
 import { Carousel } from '~/components/Carousel';
 import { ensureValidStructuredTextProps } from '@datocms/astro';
 import { Text } from '~/components/structuredText/Text';
+import { defaultInlineRecordComponents } from '~/components/inlineRecords';
+import { defaultLinkToRecordComponents } from '~/components/linkToRecords';
 
 type Props = {
   chapter: FragmentOf<typeof ChapterFragment>;
@@ -41,7 +43,13 @@ const allVideosDurations = sum(
     </div>
     <h2 class={s.chapterIntroHeading}>{chapter.title}</h2>
     <div class={s.chapterIntroDescription}>
-      <Text {...ensureValidStructuredTextProps({ data: chapter.introduction })} />
+      <Text
+        {...ensureValidStructuredTextProps({
+          data: chapter.introduction,
+          linkToRecordComponents: defaultLinkToRecordComponents,
+          inlineRecordComponents: defaultInlineRecordComponents,
+        })}
+      />
     </div>
   </div>
   <section class={s.chapterVideosWrapper}>

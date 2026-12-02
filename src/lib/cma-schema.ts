@@ -166,20 +166,26 @@ export type BlogPost = ItemTypeDefinition<
     seo_h1: {
       type: 'string';
     };
+    pixel_cover: {
+      type: 'file';
+    };
     seo_settings: {
       type: 'seo';
     };
-    title: {
+    theme: {
       type: 'string';
-    };
-    slug: {
-      type: 'slug';
     };
     yoast_analysis: {
       type: 'json';
     };
     canonical_url: {
       type: 'string';
+    };
+    title: {
+      type: 'string';
+    };
+    slug: {
+      type: 'slug';
     };
     excerpt: {
       type: 'structured_text';
@@ -205,11 +211,34 @@ export type BlogPost = ItemTypeDefinition<
     author: {
       type: 'links';
     };
+    category: {
+      type: 'link';
+    };
   }
 >;
 export const BlogPost = {
   ID: '810907',
   REF: { type: 'item_type', id: '810907' },
+} as const;
+
+export type BlogPostCategory = ItemTypeDefinition<
+  EnvironmentSettings,
+  'A4pCmYEGQJuva0IMyyMK6A',
+  {
+    name: {
+      type: 'string';
+    };
+    slug: {
+      type: 'slug';
+    };
+    position: {
+      type: 'integer';
+    };
+  }
+>;
+export const BlogPostCategory = {
+  ID: 'A4pCmYEGQJuva0IMyyMK6A',
+  REF: { type: 'item_type', id: 'A4pCmYEGQJuva0IMyyMK6A' },
 } as const;
 
 export type Changelog = ItemTypeDefinition<
@@ -527,6 +556,29 @@ export type Demo = ItemTypeDefinition<
 export const Demo = {
   ID: '810890',
   REF: { type: 'item_type', id: '810890' },
+} as const;
+
+export type Department = ItemTypeDefinition<
+  EnvironmentSettings,
+  'aXonkM6xSUGiBSBh33ybvA',
+  {
+    name: {
+      type: 'string';
+    };
+    slug: {
+      type: 'slug';
+    };
+    form_title: {
+      type: 'string';
+    };
+    form_text: {
+      type: 'string';
+    };
+  }
+>;
+export const Department = {
+  ID: 'aXonkM6xSUGiBSBh33ybvA',
+  REF: { type: 'item_type', id: 'aXonkM6xSUGiBSBh33ybvA' },
 } as const;
 
 export type DeployButtonForm = ItemTypeDefinition<
@@ -878,9 +930,6 @@ export type Feature = ItemTypeDefinition<
     yoast_analysis: {
       type: 'json';
     };
-    github_url: {
-      type: 'string';
-    };
   }
 >;
 export const Feature = {
@@ -1160,6 +1209,9 @@ export type Image = ItemTypeDefinition<
     image: {
       type: 'file';
     };
+    image_next: {
+      type: 'file';
+    };
     frameless: {
       type: 'boolean';
     };
@@ -1303,15 +1355,6 @@ export type Integration = ItemTypeDefinition<
     square_logo_dark: {
       type: 'file';
     };
-    landing_url: {
-      type: 'string';
-    };
-    documentation_url: {
-      type: 'string';
-    };
-    plugin_url: {
-      type: 'string';
-    };
     slug: {
       type: 'slug';
     };
@@ -1378,6 +1421,9 @@ export type InternalVideo = ItemTypeDefinition<
     video: {
       type: 'file';
     };
+    video_next: {
+      type: 'file';
+    };
   }
 >;
 export const InternalVideo = {
@@ -1406,8 +1452,8 @@ export type LandingPage = ItemTypeDefinition<
   EnvironmentSettings,
   '810906',
   {
-    demo: {
-      type: 'link';
+    docs_url: {
+      type: 'string';
     };
     name: {
       type: 'string';
@@ -1415,23 +1461,23 @@ export type LandingPage = ItemTypeDefinition<
     seo_h1: {
       type: 'string';
     };
-    docs_url: {
-      type: 'string';
-    };
-    integration: {
+    demo: {
       type: 'link';
     };
     slug: {
       type: 'slug';
+    };
+    subtitle: {
+      type: 'text';
+    };
+    integration: {
+      type: 'link';
     };
     seo: {
       type: 'seo';
     };
     title: {
       type: 'structured_text';
-    };
-    subtitle: {
-      type: 'text';
     };
     yoast_analysis: {
       type: 'json';
@@ -1874,6 +1920,9 @@ export type PartnerTestimonial = ItemTypeDefinition<
     role: {
       type: 'string';
     };
+    featured: {
+      type: 'boolean';
+    };
     image: {
       type: 'file';
     };
@@ -1995,6 +2044,9 @@ export type Plugin = ItemTypeDefinition<
     preview_image: {
       type: 'file';
     };
+    internal_notes: {
+      type: 'text';
+    };
     plugin_type: {
       type: 'link';
     };
@@ -2076,9 +2128,6 @@ export type PluginCollection = ItemTypeDefinition<
   {
     title: {
       type: 'string';
-    };
-    description: {
-      type: 'text';
     };
     slug: {
       type: 'slug';
@@ -2188,9 +2237,6 @@ export type PricingHint = ItemTypeDefinition<
     description: {
       type: 'string';
     };
-    documentation_url: {
-      type: 'string';
-    };
     position: {
       type: 'integer';
     };
@@ -2286,6 +2332,9 @@ export type ProductComparison = ItemTypeDefinition<
       type: 'rich_text';
       blocks: DifferencesOnTopic;
     };
+    when_to_choose_datocms: {
+      type: 'structured_text';
+    };
     competitor_characterization: {
       type: 'structured_text';
     };
@@ -2294,6 +2343,9 @@ export type ProductComparison = ItemTypeDefinition<
     };
     seo_social: {
       type: 'seo';
+    };
+    when_to_choose_competitor: {
+      type: 'structured_text';
     };
   }
 >;
@@ -2454,20 +2506,6 @@ export const Recipe = {
   REF: { type: 'item_type', id: 'KqL8W3bSSSCZIZJgUEWPqQ' },
 } as const;
 
-export type RecipesPage = ItemTypeDefinition<
-  EnvironmentSettings,
-  'Ye9qbJIORQuaI3oHPNuuwQ',
-  {
-    seo: {
-      type: 'seo';
-    };
-  }
->;
-export const RecipesPage = {
-  ID: 'Ye9qbJIORQuaI3oHPNuuwQ',
-  REF: { type: 'item_type', id: 'Ye9qbJIORQuaI3oHPNuuwQ' },
-} as const;
-
 export type ResearchProgramPage = ItemTypeDefinition<
   EnvironmentSettings,
   'Fty0JKs5Ql2Bvy-EjndP-Q',
@@ -2512,6 +2550,9 @@ export type Review = ItemTypeDefinition<
     role: {
       type: 'string';
     };
+    company: {
+      type: 'string';
+    };
     quote: {
       type: 'structured_text';
     };
@@ -2519,6 +2560,9 @@ export type Review = ItemTypeDefinition<
       type: 'string';
     };
     use_in_dashboard: {
+      type: 'boolean';
+    };
+    featured: {
       type: 'boolean';
     };
     position: {
@@ -2797,6 +2841,9 @@ export type SupportTopic = ItemTypeDefinition<
     slug: {
       type: 'slug';
     };
+    departments: {
+      type: 'links';
+    };
     position: {
       type: 'integer';
     };
@@ -2861,9 +2908,6 @@ export type TeamMember = ItemTypeDefinition<
   EnvironmentSettings,
   '810917',
   {
-    legacy_avatar: {
-      type: 'file';
-    };
     avatar: {
       type: 'file';
     };
@@ -2872,6 +2916,9 @@ export type TeamMember = ItemTypeDefinition<
     };
     role: {
       type: 'string';
+    };
+    departments: {
+      type: 'links';
     };
     position: {
       type: 'integer';
@@ -2918,9 +2965,6 @@ export type TechPartner = ItemTypeDefinition<
     };
     slug: {
       type: 'slug';
-    };
-    npm_user: {
-      type: 'link';
     };
     public_contact_email: {
       type: 'string';
@@ -3080,29 +3124,6 @@ export const TryTutorial = {
   REF: { type: 'item_type', id: 'IRlMog2vQN2RnipE9NZCTw' },
 } as const;
 
-export type Tutorial = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810923',
-  {
-    title: {
-      type: 'string';
-    };
-    excerpt: {
-      type: 'structured_text';
-    };
-    url: {
-      type: 'string';
-    };
-    position: {
-      type: 'integer';
-    };
-  }
->;
-export const Tutorial = {
-  ID: '810923',
-  REF: { type: 'item_type', id: '810923' },
-} as const;
-
 export type TutorialVideo = ItemTypeDefinition<
   EnvironmentSettings,
   '1989853',
@@ -3248,23 +3269,6 @@ export const UseCasePage = {
   REF: { type: 'item_type', id: 'AEpdxu11TLq_NGCUWlqJcA' },
 } as const;
 
-export type UseCasesPage = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810903',
-  {
-    title: {
-      type: 'string';
-    };
-    seo: {
-      type: 'seo';
-    };
-  }
->;
-export const UseCasesPage = {
-  ID: '810903',
-  REF: { type: 'item_type', id: '810903' },
-} as const;
-
 export type UserGuidesChapter = ItemTypeDefinition<
   EnvironmentSettings,
   'd5_WObmoRb-vKEv8wUTznA',
@@ -3356,9 +3360,6 @@ export type VideoTutorial = ItemTypeDefinition<
     video_tutorial_resource: {
       type: 'single_block';
       blocks: YoutubeVideoResource | OtherVideoResource;
-    };
-    show_in_docs_homepage: {
-      type: 'boolean';
     };
   }
 >;
@@ -3480,6 +3481,7 @@ export type AnyModel =
   | Badge
   | Blog
   | BlogPost
+  | BlogPostCategory
   | Changelog
   | ChangelogCategory
   | ChangelogEntry
@@ -3488,6 +3490,7 @@ export type AnyModel =
   | Customer
   | CustomerStoriesIndex
   | CustomerStory
+  | Department
   | DocGroup
   | DocPage
   | DocsPage
@@ -3527,7 +3530,6 @@ export type AnyModel =
   | ProductComparison
   | ProductOverview
   | Recipe
-  | RecipesPage
   | ResearchProgramPage
   | Review
   | SchemaMigration
@@ -3542,9 +3544,7 @@ export type AnyModel =
   | TechPartnersPage
   | TemplateDemo
   | TryTutorial
-  | Tutorial
   | UseCasePage
-  | UseCasesPage
   | UserGuidesChapter
   | UserGuidesEpisode
   | UserGuidesHome
