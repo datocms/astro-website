@@ -14,10 +14,16 @@ interface Props {
 const { question, answer } = readFragment(QuestionAnswerFragment, Astro.props.block);
 ---
 
+{
+  /*
+  The question and the answer are two fields of the block. Each is a group
+  of Content Link: a click opens its own field, not the article.
+*/
+}
 <div class={styles.qa}>
   {
     question && (
-      <div class={styles.question}>
+      <div class={styles.question} data-datocms-content-link-group>
         <StructuredText
           {...ensureValidStructuredTextProps({
             data: question,
@@ -30,7 +36,7 @@ const { question, answer } = readFragment(QuestionAnswerFragment, Astro.props.bl
   }
   {
     answer && (
-      <div class={styles.answer}>
+      <div class={styles.answer} data-datocms-content-link-group>
         <StructuredText
           {...ensureValidStructuredTextProps({
             data: answer,

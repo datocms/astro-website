@@ -23,12 +23,16 @@ const zoomUrl = asset.width && asset.width > 1500 ? asset.lightboxImageUrl : nul
   image opens in a dialog. A framed image has a border. An image that is
   narrower than the figure is in the centre of the figure: it does not
   grow past its width.
+  The figure is a group of Content Link. Its target comes from the alt of
+  the image (stega in draft mode). A GIF is a video with no alt attribute:
+  then the figure takes the alt as its source.
 */
 }
 <figure
   class:list={[styles.figure, !frameless && styles.framed]}
   style={asset.width ? `--image-width: ${asset.width}px` : undefined}
   data-datocms-content-link-group
+  data-datocms-content-link-source={asset.format === 'gif' ? (asset.alt ?? undefined) : undefined}
 >
   {
     asset.format === 'gif' ? (

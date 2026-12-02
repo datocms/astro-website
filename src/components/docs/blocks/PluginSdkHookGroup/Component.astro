@@ -1,4 +1,5 @@
 ---
+import { stripStega } from '@datocms/astro';
 import { fetchPluginSdkManifest, sortRelatedHooks } from './utils';
 import Hook from './Hook/index.astro';
 import { PluginSdkHookGroupFragment } from './graphql';
@@ -11,7 +12,9 @@ interface Props {
 
 const { block } = Astro.props;
 
-const { groupName } = readFragment(PluginSdkHookGroupFragment, block);
+// The group name is a key: it finds the hooks of the group. In draft mode it
+// has stega, thus the comparison uses the name without it.
+const groupName = stripStega(readFragment(PluginSdkHookGroupFragment, block).groupName);
 
 const manifest = await fetchPluginSdkManifest(Astro);
 

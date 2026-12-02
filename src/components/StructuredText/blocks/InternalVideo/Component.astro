@@ -16,9 +16,12 @@ const video = block.nextVideo ?? block.video;
   A video of the DatoCMS Media Area, in the Mux player. The player has its
   own design, thus it is in an island. The title of the video is the
   caption.
+  The player shows no text of the block. Thus the figure takes the alt of
+  the video (in draft mode, it has the stega of the block) as the source of
+  its overlay: a click on the video opens the block, not the article.
 */
 }
-<figure data-datocms-content-link-boundary>
+<figure data-datocms-content-link-group data-datocms-content-link-source={video.alt ?? undefined}>
   <prose-island>
     <VideoPlayer data={video} />
   </prose-island>

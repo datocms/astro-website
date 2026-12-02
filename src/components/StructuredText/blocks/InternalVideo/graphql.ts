@@ -8,10 +8,14 @@ export const InternalVideoFragment = graphql(
     fragment InternalVideoFragment on InternalVideoRecord {
       video {
         title
+        # In draft mode the alt has the stega of the block: the figure uses
+        # it as the source of the overlay (Content Link).
+        alt
         ...VideoPlayerFragment
       }
       nextVideo: videoNext {
         title
+        alt
         ...VideoPlayerFragment
       }
     }
