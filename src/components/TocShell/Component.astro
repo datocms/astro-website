@@ -22,6 +22,8 @@ const { title, note, class: className } = Astro.props;
   Below 1320, the box is a closed row that the visitor opens. From 1320,
   the box is always open, it floats in the column at the left of the
   text, and it stays in the middle of the viewport while the text scrolls.
+  A list that is taller than the viewport scrolls in the box, with no
+  scrollbar: an edge fades while more links are past it.
 
   The script finds the heading that the visitor reads, and marks its link
   with aria-current="location". A bar on the line at the left of the list
@@ -87,14 +89,28 @@ const { title, note, class: className } = Astro.props;
         // if the list has one (the chapter of a course).
         const pageLink = this.querySelector<HTMLAnchorElement>('a[aria-current="page"]');
 
+        // When the list is taller than the box, an edge of the box fades
+        // while more links are past it (the box shows no scrollbar).
+        const syncMore = () => {
+          body.toggleAttribute('data-more-above', body.scrollTop > 1);
+          body.toggleAttribute(
+            'data-more-below',
+            body.scrollTop + body.clientHeight < body.scrollHeight - 1,
+          );
+        };
+
         const syncBox = () => {
           box.open = wide.matches;
           summary.tabIndex = wide.matches ? -1 : 0;
           this.#place(marker);
           this.#measure();
+          // The link of the page is in view in the box when the page opens.
+          if (wide.matches && pageLink) revealInList(pageLink, body);
+          syncMore();
         };
 
         syncBox();
+        this.on(body, 'scroll', syncMore);
         spyHeadings({
           links: this.$$<HTMLAnchorElement>('a[href^="#"]'),
           fallback: pageLink,
@@ -116,6 +132,7 @@ const { title, note, class: className } = Astro.props;
         new ResizeObserver(() => {
           this.#measure();
           this.#place(marker);
+          syncMore();
         }).observe(body);
 
         this.on(box, 'toggle', () => {
