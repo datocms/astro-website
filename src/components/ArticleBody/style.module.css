@@ -75,4 +75,15 @@
     grid-row: 1;
     grid-column: 3;
   }
+
+  /*
+   * A wide block keeps 100px of free space from the table at its left. The
+   * free space at each side of the text is S = (100cqi - column) / 2. The
+   * table (200px) is in the middle of the first grid column (S - 80), thus
+   * its right edge is S / 2 + 60 from the edge of the viewport, and S / 2 - 60
+   * from the text. The bleed is that space minus 100px, from 0 to 80.
+   */
+  .content:has(> .toc) .text {
+    --bleed: clamp(0px, (100cqi - var(--column-width)) / 4 - 160px, var(--bleed-max));
+  }
 }
