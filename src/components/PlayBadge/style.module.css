@@ -1,0 +1,42 @@
+/* @layer blocks */
+
+/*
+ * The large play button of the Mux player: a black disc in the centre of
+ * the box, a white triangle and a soft shadow. The proportions are those
+ * of the player: a disc of 90px with a triangle of 42px, which moves 3px
+ * to the right to look centred. A hover on the link around the badge
+ * (the card) gives the disc the accent.
+ */
+.badge {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  filter: var(--filter-video-play);
+}
+
+.badge::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: var(--play-badge-size, 56px);
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background: var(--surface-video-play);
+  transition: background-color 400ms;
+}
+
+.icon {
+  grid-area: 1 / 1;
+  width: calc(var(--play-badge-size, 56px) * 42 / 90);
+  translate: 7% 0;
+  fill: var(--icon-on-video-play);
+}
+
+@media (hover: hover) {
+  :global(a:any-link:hover) .badge::before {
+    background: var(--surface-accent);
+    /* The disc holds no text: the role is only the pair of the ground. */
+    color: var(--text-on-accent);
+  }
+}

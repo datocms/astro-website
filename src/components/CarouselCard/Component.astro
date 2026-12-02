@@ -1,4 +1,5 @@
 ---
+import { PlayBadge } from '~/components/PlayBadge';
 import styles from './style.module.css';
 
 interface Props {
@@ -11,9 +12,11 @@ interface Props {
   external?: boolean;
   /** The ratio of the image, as "16 / 9". The default is 3 / 2: the image is cropped to it. */
   imageRatio?: string;
+  /** The card opens a video: the image shows a play button. */
+  video?: boolean;
 }
 
-const { href, title, label, logo, external = false, imageRatio } = Astro.props;
+const { href, title, label, logo, external = false, imageRatio, video = false } = Astro.props;
 ---
 
 {
@@ -30,7 +33,7 @@ const { href, title, label, logo, external = false, imageRatio } = Astro.props;
     rel={external ? 'noreferrer' : undefined}
   >
     <span class={styles.image} style={imageRatio ? { aspectRatio: imageRatio } : undefined}
-      ><slot name="image" /></span
+      ><slot name="image" />{video && <PlayBadge />}</span
     >
     <span class={styles.text}>
       {label && <span class:list={[styles.label, 'surfaceAccent', 'caption']}>{label}</span>}
