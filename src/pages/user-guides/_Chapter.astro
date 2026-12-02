@@ -18,6 +18,7 @@ import s from './_style.module.css';
 
 interface Props {
   chapter: FragmentOf<typeof ChapterFragment>;
+  /** The place of the chapter on the page, from 1. It gives the ground. */
   number: number;
 }
 
@@ -34,7 +35,7 @@ const totalDuration = sum(chapter.episodes.map((episode) => episode.asset.video.
 {
   /*
   A chapter: the title and the introduction, then one muted line with the
-  number, the count of the episodes and the total time, then the episodes
+  count of the episodes and the total time, then the episodes
   in a row of cards. The id is the slug of the chapter: the chapter nav and
   the breadcrumb of an episode link to it. The chapters alternate between
   the page ground and the faint tint of the accent: the change of ground
@@ -58,9 +59,7 @@ const totalDuration = sum(chapter.episodes.map((episode) => episode.asset.video.
       />
     </Prose>
     <p class:list={[s.meta, 'labelMedium']}>
-      Chapter {number} · {episodes.length === 1 ? '1 episode' : `${episodes.length} episodes`} ·{
-        ' '
-      }
+      {episodes.length === 1 ? '1 episode' : `${episodes.length} episodes`} ·{' '}
       {formatVideoDuration(totalDuration)}
     </p>
   </div>
