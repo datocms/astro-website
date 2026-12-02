@@ -18,6 +18,7 @@ import {
   BUTTON_PAIRS,
   PAGE_STRONG_TINTS,
   PAGE_TINTS,
+  PAGE_TINTS_WITHOUT_HEADLINE_MUTED,
   PAGE_TINTS_WITHOUT_MUTED,
   STATUS_PAIRS,
   type Ground,
@@ -179,16 +180,18 @@ export function audit(sheet: TokenSheet): Audit {
               pair(theme, scheme, context, box, role, surface, surfaceColor, AA_TEXT);
             }
             // A two-tone headline on a tinted section: large text.
-            pair(
-              theme,
-              scheme,
-              context,
-              box,
-              '--text-headline-muted',
-              surface,
-              surfaceColor,
-              AA_LARGE_TEXT,
-            );
+            if (!(PAGE_TINTS_WITHOUT_HEADLINE_MUTED as readonly string[]).includes(surface)) {
+              pair(
+                theme,
+                scheme,
+                context,
+                box,
+                '--text-headline-muted',
+                surface,
+                surfaceColor,
+                AA_LARGE_TEXT,
+              );
+            }
             for (const role of DERIVED_TEXT_ROLES) {
               // A theme of ACCENT_TEXT_ON_PAGE_ONLY: in light, its accent text is
               // only on the page surface.

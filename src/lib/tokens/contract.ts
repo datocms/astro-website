@@ -48,6 +48,13 @@ export const PAGE_STRONG_TINTS = ['--surface-accent-muted'] as const;
 export const PAGE_TINTS_WITHOUT_MUTED = ['--surface-accent-subtle'] as const;
 
 /**
+ * The tints of the page that never carry a two-tone headline. The info tint
+ * is the fill of a callout and of a demo: their text is the running text
+ * and a title, and no file of HEADLINE_MUTED_FILES puts a headline on it.
+ */
+export const PAGE_TINTS_WITHOUT_HEADLINE_MUTED = ['--surface-status-info'] as const;
+
+/**
  * The themes whose accent text the audit checks only on the page surface,
  * in the light scheme (--theme-text-accent). Do not put accent text on a
  * tint in these themes: a chip with accent text has the page surface and an

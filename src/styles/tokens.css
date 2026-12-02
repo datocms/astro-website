@@ -122,6 +122,20 @@
   --color-code-purple-soft: #d1c4fe;
   --color-code-purple-pale: #d7ccfe;
   --color-code-blue-soft: #7eddfc;
+
+  /*
+   * Shared: the info and tip callouts of every theme (the levels are in the
+   * docs theme). "tint" is the fill and "text" the title on it; "dark-" is
+   * the level of the dark scheme.
+   */
+  --color-status-info-tint: #ebf5ff;
+  --color-status-info-text: #005da1;
+  --color-status-info-dark-tint: #172d43;
+  --color-status-info-dark-text: #a8d2ff;
+  --color-status-tip-tint: #f5f1ff;
+  --color-status-tip-text: #68449c;
+  --color-status-tip-dark-tint: #2f2540;
+  --color-status-tip-dark-text: #d6c1ff;
 }
 
 :root {
@@ -575,12 +589,9 @@
    *   dark surface   the fill in the dark scheme: L 0.29, C 0.05
    *   dark text      the title on it: L 0.85, C 0.09 (8.8:1 or more)
    * A chroma out of sRGB is reduced until the colour fits. The dark scheme
-   * block of the docs gives the dark levels.
+   * block of the docs gives the dark levels. Info and tip have the same
+   * hues on every theme (see the rule after the dark docs block).
    */
-  --theme-status-info-surface: #ebf5ff;
-  --theme-status-info-text: #005da1;
-  --theme-status-tip-surface: #f5f1ff;
-  --theme-status-tip-text: #68449c;
   --theme-status-positive-surface: #e6fae9;
   --theme-status-positive-text: #016e30;
   --theme-status-warning-surface: #fff1e2;
@@ -644,12 +655,30 @@
   --theme-alpha-on-inverse-headline-muted: 60%;
 }
 
+/*
+ * The info and tip callouts on every theme: blue and violet, the levels of
+ * the docs (see the docs theme). The other themes have no hue for them, and
+ * a grey tint of the ink does not read as a callout next to the warning and
+ * the positive callouts.
+ */
+:root,
+[data-theme] {
+  --theme-status-info-surface: var(--color-status-info-tint);
+  --theme-status-info-text: var(--color-status-info-text);
+  --theme-status-tip-surface: var(--color-status-tip-tint);
+  --theme-status-tip-text: var(--color-status-tip-text);
+}
+
+:root[data-color-scheme='dark'],
+:root[data-color-scheme='dark'] [data-theme] {
+  --theme-status-info-surface: var(--color-status-info-dark-tint);
+  --theme-status-info-text: var(--color-status-info-dark-text);
+  --theme-status-tip-surface: var(--color-status-tip-dark-tint);
+  --theme-status-tip-text: var(--color-status-tip-dark-text);
+}
+
 /* The callouts of the docs in the dark scheme: the dark levels (see the docs theme). */
 :root[data-color-scheme='dark'] [data-theme='docs'] {
-  --theme-status-info-surface: #172d43;
-  --theme-status-info-text: #a8d2ff;
-  --theme-status-tip-surface: #2f2540;
-  --theme-status-tip-text: #d6c1ff;
   --theme-status-positive-surface: #17321e;
   --theme-status-positive-text: #a4dfaf;
   --theme-status-warning-surface: #3b260c;
@@ -849,14 +878,14 @@
   /*
    * A tint of a signal with a text of the same hue: a callout, a pill, a
    * warning. A theme can give each kind its own hue (--theme-status-*: the
-   * docs). Else "info" and "tip" are neutral, "danger" is the red of a
-   * deletion, and the warning text is a deeper tone of the accent than
-   * --text-accent: its tint is the accent itself.
+   * docs). "Info" and "tip" are blue and violet on every theme. Else
+   * "danger" is the red of a deletion, and the warning text is a deeper
+   * tone of the accent than --text-accent: its tint is the accent itself.
    */
-  --surface-status-info: var(--theme-status-info-surface, var(--surface-inverse-faint));
-  --text-status-info: var(--theme-status-info-text, var(--text-primary));
-  --surface-status-tip: var(--theme-status-tip-surface, var(--surface-inverse-faint));
-  --text-status-tip: var(--theme-status-tip-text, var(--text-primary));
+  --surface-status-info: var(--theme-status-info-surface);
+  --text-status-info: var(--theme-status-info-text);
+  --surface-status-tip: var(--theme-status-tip-surface);
+  --text-status-tip: var(--theme-status-tip-text);
   --surface-status-positive: var(
     --theme-status-positive-surface,
     color-mix(in srgb, var(--surface-positive) 18%, transparent)
@@ -1291,6 +1320,11 @@
   --surface-accent: var(--theme-accent);
   --surface-default: var(--theme-paper);
   --_ground-surface-inverse-faint: var(--theme-ink-faint);
+  /* The info and tip callouts have their levels of the light scheme. */
+  --surface-status-info: var(--color-status-info-tint);
+  --text-status-info: var(--color-status-info-text);
+  --surface-status-tip: var(--color-status-tip-tint);
+  --text-status-tip: var(--color-status-tip-text);
   --_ground-surface-accent-muted: var(--theme-accent-muted);
   --_ground-surface-accent-subtle: var(--theme-accent-subtle);
   --_ground-surface-accent-faint: var(--theme-accent-faint);
