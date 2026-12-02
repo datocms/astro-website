@@ -145,9 +145,12 @@ export function palettes({ accent, ink, paper, highlight }: ThemeColours) {
 
 export type Palettes = ReturnType<typeof palettes>;
 
-/** The palette of a column. */
-export const paletteOf = (pal: Palettes, column: number) =>
-  column < SEAM ? pal.accent : pal.inverse;
+/**
+ * The palette of a column. `shift` moves the seam by this number of columns
+ * to the right (the hover of a cover, see `drawCover`).
+ */
+export const paletteOf = (pal: Palettes, column: number, shift = 0) =>
+  column < SEAM + shift ? pal.accent : pal.inverse;
 
 // ---- The drawing.
 
@@ -225,6 +228,9 @@ const css = ([r, g, b]: Rgb) => `rgb(${r} ${g} ${b})`;
 /**
  * Draw a cover on a canvas of `width` × `height` device pixels: the two
  * grounds, then the cells. `ratio` is the device pixels in one CSS pixel.
+ * `shift` moves the seam of the grounds and of the palettes by this number
+ * of columns to the right. The cells do not move: the subject changes its
+ * colours where the seam crosses it.
  */
 export function drawCover(
   context: Context,
@@ -233,9 +239,12 @@ export function drawCover(
   width: number,
   height: number,
   ratio = 1,
+  shift = 0,
 ) {
   const pal = palettes(colours);
-  const { pitch, gap, left, top, seam } = layout(width, height, grid, ratio);
+  const layoutOfGrid = layout(width, height, grid, ratio);
+  const { pitch, gap, left, top } = layoutOfGrid;
+  const seam = layoutOfGrid.seam + shift * pitch;
   context.fillStyle = css(pal.accent.ground);
   context.fillRect(0, 0, seam, height);
   context.fillStyle = css(pal.inverse.ground);
@@ -244,7 +253,7 @@ export function drawCover(
     for (let x = 0; x < COLS; x++) {
       const tone = grid[y * COLS + x]!;
       if (tone < 0) continue;
-      context.fillStyle = css(paletteOf(pal, x).tones[tone]!);
+      context.fillStyle = css(paletteOf(pal, x, shift).tones[tone]!);
       context.fillRect(left + x * pitch, top + y * pitch, pitch - gap, pitch - gap);
     }
 }

@@ -104,10 +104,20 @@
 }
 
 /*
+ * A cell with a cover has no fill. On hover its title has an underline, and
+ * the cover has its own hover (PixelCover: the seam walks; ChatCover: the
+ * reply).
+ */
+@media (hover: hover) {
+  .withCover:hover .title {
+    text-decoration: underline;
+  }
+}
+
+/*
  * The hovered cell is the bright accent in the two schemes: one cell is a
  * small shape, not a band. A state cannot take a ground class, thus the
- * rule sets the text roles that the cell uses (tokens.css, rule 4). A cell
- * with a cover has no fill: the hover is on its cover.
+ * rule sets the text roles that the cell uses (tokens.css, rule 4).
  */
 @media (hover: hover) {
   .featured:not(.withCover):hover,
@@ -125,7 +135,26 @@
  * page ground. The cover has the hue of the post, thus the cell has no tint.
  */
 .withCover {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: var(--space-md);
+  align-content: start;
   padding: 0 0 var(--space-md);
+}
+
+/*
+ * The five rows (cover, label, title, excerpt, byline) are the rows of the
+ * parent grid. When the parent is a subgrid of the featured row, each row
+ * has the height of the tallest cell, thus the excerpts and the bylines of
+ * the row start on the same line. The gap of the rows gives the space, thus
+ * the excerpt and the byline have no auto margin and no padding here. Two
+ * classes: these rules must win over `.excerpt` and `.byline` above.
+ */
+.withCover .excerpt,
+.withCover .byline {
+  margin-top: 0;
+  padding-top: 0;
 }
 
 .cover {

@@ -481,7 +481,7 @@ There are few cards. Content sits in bands, cells and halves.
 - **Shadow Strategy:** none (see Elevation & Depth).
 - **Border:** none. Space separates two rows or two cells (see "The Space Before Line Rule").
 - **Internal Padding:** the band padding (`--section-padding-y` and `--section-padding-x`).
-- **Hover:** a cell or a row that is one link (a case study, a partner, a post, a product update) fills with the accent, instantly, and its text takes the roles of the accent. Never a tint: a tint next to a hairline is a pastel with an outline. The tints are for cells at rest, for controls (a field, a nav item) and for the docs. A cell with a cover has no fill: the hover is the pixel version of the cover.
+- **Hover:** a cell or a row that is one link (a case study, a partner, a post, a product update) fills with the accent, instantly, and its text takes the roles of the accent. Never a tint: a tint next to a hairline is a pastel with an outline. The tints are for cells at rest, for controls (a field, a nav item) and for the docs. A cell with a cover has no fill: its title takes an underline, and the cover has its own hover. On a blog cover the seam walks 8 columns to the right in 400ms, by whole columns on an ease-out curve, and walks back when the pointer leaves (no walk with reduced motion); on a chat cover the reply bubble moves.
 
 ### Modals
 
