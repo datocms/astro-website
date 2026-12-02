@@ -234,7 +234,7 @@ export const homeHero: HomeHeroData = {
     {
       ...c.wild,
       href: '/partners/rotate/showcase/wild',
-      description: 'Shopify and DatoCMS, for ecommerce',
+      description: 'Shopify and DatoCMS, for eCommerce',
     },
     {
       ...c.freitag,
