@@ -660,6 +660,36 @@ type AcademyChapterRecord implements RecordInterface {
     locale: SiteLocale
     filter: TechPartnerModelFilter
   ): CollectionMetadata!
+  _allReferencingUserGuidesChapters(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndAcademyChapter
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+
+    """Skip the first results"""
+    skip: IntType
+
+    """Limit the number of results"""
+    first: IntType = 20
+    filter: UserGuidesChapterModelFilter
+    orderBy: [UserGuidesChapterModelOrderBy] = [position_ASC]
+  ): [UserGuidesChapterRecord!]!
+
+  """Returns meta information regarding a record collection"""
+  _allReferencingUserGuidesChaptersMeta(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndAcademyChapter
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+    filter: UserGuidesChapterModelFilter
+  ): CollectionMetadata!
   _allReferencingUserGuidesEpisodes(
     """Specifies how to filter linking records"""
     through: InverseRelationshipFilterBetweenUserGuidesEpisodeAndAcademyChapter
@@ -3599,6 +3629,36 @@ type DocPageRecord implements RecordInterface {
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
     filter: TechPartnerModelFilter
+  ): CollectionMetadata!
+  _allReferencingUserGuidesChapters(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndDocPage
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+
+    """Skip the first results"""
+    skip: IntType
+
+    """Limit the number of results"""
+    first: IntType = 20
+    filter: UserGuidesChapterModelFilter
+    orderBy: [UserGuidesChapterModelOrderBy] = [position_ASC]
+  ): [UserGuidesChapterRecord!]!
+
+  """Returns meta information regarding a record collection"""
+  _allReferencingUserGuidesChaptersMeta(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndDocPage
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+    filter: UserGuidesChapterModelFilter
   ): CollectionMetadata!
   _allReferencingUserGuidesEpisodes(
     """Specifies how to filter linking records"""
@@ -9472,6 +9532,58 @@ input InverseRelationshipFieldFilterBetweenTemplateDemoAndIntegration {
 }
 
 """Specifies how to filter by linking fields"""
+input InverseRelationshipFieldFilterBetweenUserGuidesChapterAndAcademyChapter {
+  """
+  Filter linking records that reference current record in at least one of the specified fields
+  """
+  anyIn: [UserGuidesChapterModelFieldsReferencingAcademyChapterModel!]
+
+  """
+  Filter linking records that do not reference current record in any of the specified fields
+  """
+  notIn: [UserGuidesChapterModelFieldsReferencingAcademyChapterModel!]
+}
+
+"""Specifies how to filter by linking fields"""
+input InverseRelationshipFieldFilterBetweenUserGuidesChapterAndDocPage {
+  """
+  Filter linking records that reference current record in at least one of the specified fields
+  """
+  anyIn: [UserGuidesChapterModelFieldsReferencingDocPageModel!]
+
+  """
+  Filter linking records that do not reference current record in any of the specified fields
+  """
+  notIn: [UserGuidesChapterModelFieldsReferencingDocPageModel!]
+}
+
+"""Specifies how to filter by linking fields"""
+input InverseRelationshipFieldFilterBetweenUserGuidesChapterAndPartner {
+  """
+  Filter linking records that reference current record in at least one of the specified fields
+  """
+  anyIn: [UserGuidesChapterModelFieldsReferencingPartnerModel!]
+
+  """
+  Filter linking records that do not reference current record in any of the specified fields
+  """
+  notIn: [UserGuidesChapterModelFieldsReferencingPartnerModel!]
+}
+
+"""Specifies how to filter by linking fields"""
+input InverseRelationshipFieldFilterBetweenUserGuidesChapterAndPlugin {
+  """
+  Filter linking records that reference current record in at least one of the specified fields
+  """
+  anyIn: [UserGuidesChapterModelFieldsReferencingPluginModel!]
+
+  """
+  Filter linking records that do not reference current record in any of the specified fields
+  """
+  notIn: [UserGuidesChapterModelFieldsReferencingPluginModel!]
+}
+
+"""Specifies how to filter by linking fields"""
 input InverseRelationshipFieldFilterBetweenUserGuidesChapterAndUserGuidesEpisode {
   """
   Filter linking records that reference current record in at least one of the specified fields
@@ -10488,6 +10600,42 @@ input InverseRelationshipFilterBetweenTechPartnerAndUserGuidesEpisode {
 input InverseRelationshipFilterBetweenTemplateDemoAndIntegration {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenTemplateDemoAndIntegration
+
+  """Specifies how to filter by linking locales"""
+  locales: LinkingLocalesFilter
+}
+
+"""Specifies how to filter linking records"""
+input InverseRelationshipFilterBetweenUserGuidesChapterAndAcademyChapter {
+  """Specifies how to filter by linking fields"""
+  fields: InverseRelationshipFieldFilterBetweenUserGuidesChapterAndAcademyChapter
+
+  """Specifies how to filter by linking locales"""
+  locales: LinkingLocalesFilter
+}
+
+"""Specifies how to filter linking records"""
+input InverseRelationshipFilterBetweenUserGuidesChapterAndDocPage {
+  """Specifies how to filter by linking fields"""
+  fields: InverseRelationshipFieldFilterBetweenUserGuidesChapterAndDocPage
+
+  """Specifies how to filter by linking locales"""
+  locales: LinkingLocalesFilter
+}
+
+"""Specifies how to filter linking records"""
+input InverseRelationshipFilterBetweenUserGuidesChapterAndPartner {
+  """Specifies how to filter by linking fields"""
+  fields: InverseRelationshipFieldFilterBetweenUserGuidesChapterAndPartner
+
+  """Specifies how to filter by linking locales"""
+  locales: LinkingLocalesFilter
+}
+
+"""Specifies how to filter linking records"""
+input InverseRelationshipFilterBetweenUserGuidesChapterAndPlugin {
+  """Specifies how to filter by linking fields"""
+  fields: InverseRelationshipFieldFilterBetweenUserGuidesChapterAndPlugin
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -12151,6 +12299,36 @@ type PartnerRecord implements RecordInterface {
     locale: SiteLocale
     filter: TechPartnerModelFilter
   ): CollectionMetadata!
+  _allReferencingUserGuidesChapters(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndPartner
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+
+    """Skip the first results"""
+    skip: IntType
+
+    """Limit the number of results"""
+    first: IntType = 20
+    filter: UserGuidesChapterModelFilter
+    orderBy: [UserGuidesChapterModelOrderBy] = [position_ASC]
+  ): [UserGuidesChapterRecord!]!
+
+  """Returns meta information regarding a record collection"""
+  _allReferencingUserGuidesChaptersMeta(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndPartner
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+    filter: UserGuidesChapterModelFilter
+  ): CollectionMetadata!
   _allReferencingUserGuidesEpisodes(
     """Specifies how to filter linking records"""
     through: InverseRelationshipFilterBetweenUserGuidesEpisodeAndPartner
@@ -13619,6 +13797,36 @@ type PluginRecord implements RecordInterface {
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
     filter: TechPartnerModelFilter
+  ): CollectionMetadata!
+  _allReferencingUserGuidesChapters(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndPlugin
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+
+    """Skip the first results"""
+    skip: IntType
+
+    """Limit the number of results"""
+    first: IntType = 20
+    filter: UserGuidesChapterModelFilter
+    orderBy: [UserGuidesChapterModelOrderBy] = [position_ASC]
+  ): [UserGuidesChapterRecord!]!
+
+  """Returns meta information regarding a record collection"""
+  _allReferencingUserGuidesChaptersMeta(
+    """Specifies how to filter linking records"""
+    through: InverseRelationshipFilterBetweenUserGuidesChapterAndPlugin
+
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+    filter: UserGuidesChapterModelFilter
   ): CollectionMetadata!
   _allReferencingUserGuidesEpisodes(
     """Specifies how to filter linking records"""
@@ -20135,7 +20343,28 @@ type UseCasePageRecord implements RecordInterface {
 }
 
 """Linking fields"""
+enum UserGuidesChapterModelFieldsReferencingAcademyChapterModel {
+  userGuidesChapter_introduction
+}
+
+"""Linking fields"""
+enum UserGuidesChapterModelFieldsReferencingDocPageModel {
+  userGuidesChapter_introduction
+}
+
+"""Linking fields"""
+enum UserGuidesChapterModelFieldsReferencingPartnerModel {
+  userGuidesChapter_introduction
+}
+
+"""Linking fields"""
+enum UserGuidesChapterModelFieldsReferencingPluginModel {
+  userGuidesChapter_introduction
+}
+
+"""Linking fields"""
 enum UserGuidesChapterModelFieldsReferencingUserGuidesEpisodeModel {
+  userGuidesChapter_introduction
   userGuidesChapter_videos
 }
 
@@ -20163,9 +20392,11 @@ input UserGuidesChapterModelFilter {
 type UserGuidesChapterModelIntroductionField {
   blocks: [String!]!
   inlineBlocks: [String!]!
-  links: [String!]!
+  links: [UserGuidesChapterModelIntroductionLinksField!]!
   value: JsonField!
 }
+
+union UserGuidesChapterModelIntroductionLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | EnterpriseAppRecord | FeatureRecord | HostingAppRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | RecipeRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 enum UserGuidesChapterModelOrderBy {
   _createdAt_ASC
