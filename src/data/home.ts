@@ -297,24 +297,26 @@ export const contentSource: ContentSourceData = {
   headline: 'Give your content a long, healthy life',
   face: 'relaxed',
   paragraph:
-    'Website, chatbot, mobile, a car dashboard? One place for every role to manage content across every output.',
+    'Marketing websites, eCommerce storefronts, knowledge bases, or any custom frontend? One place for every role to manage content across all outputs.',
   button: {
     label: 'Get started',
     href: dashboardUrl('/signup'),
     variant: 'accent',
   },
   channels: [
-    'Kiosk',
-    'Watch',
-    'Alexa',
-    'Store',
-    'Chatbot',
-    'Website',
-    'App',
-    'Smart TV',
-    'Car Widget',
+    'Websites',
+    'eCommerce',
+    'Intranets',
+    'Translations',
+    'Signage',
+    'Multi-brand',
+    'Docs',
+    'Wiki',
+    'Streaming',
+    'Mobile',
+    'Any frontend',
   ],
-  activeChannel: 'Chatbot',
+  activeChannel: 'Websites',
 };
 
 // The four pillars, as in the Product menu. Each row links to its page and
