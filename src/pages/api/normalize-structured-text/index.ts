@@ -107,11 +107,15 @@ export const POST: APIRoute = async ({ url, request }) => {
     }
 
     // `originalUrl` is the URL before the change: the card shows it, because
-    // a link that becomes an itemLink loses its URL.
-    const changesByFieldId: Record<
-      string,
-      { fieldPath: string; node: Node; originalUrl: string | undefined }[]
-    > = {};
+    // a link that becomes an itemLink loses its URL. `targetItemId` is the
+    // record of an itemLink that the change made.
+    type Change = {
+      fieldPath: string;
+      node: Node;
+      originalUrl: string | undefined;
+      targetItemId: string | undefined;
+    };
+    const changesByFieldId: Record<string, Change[]> = {};
 
     const errors: InternalLinkError[] = [];
 
@@ -231,7 +235,8 @@ export const POST: APIRoute = async ({ url, request }) => {
         const result = await run();
         if (result) {
           changesByFieldId[field.id] = changesByFieldId[field.id] || [];
-          changesByFieldId[field.id]!.push({ fieldPath, node, originalUrl });
+          const targetItemId = node.type === 'itemLink' ? (node as ItemLink).item : undefined;
+          changesByFieldId[field.id]!.push({ fieldPath, node, originalUrl, targetItemId });
         }
         return result;
       },
@@ -245,21 +250,64 @@ export const POST: APIRoute = async ({ url, request }) => {
       return json({ result: 'No change needed' }, withCORS());
     }
 
-    const impossibleChangesByFieldId = Object.fromEntries(
-      Object.entries(changesByFieldId).filter(([fieldId]) => {
-        const field = fieldById(fieldId);
+    // Find the model of each record that a new itemLink points to.
+    const targetItemIds = [
+      ...new Set(
+        Object.values(changesByFieldId)
+          .flat()
+          .flatMap((change) => (change.targetItemId ? [change.targetItemId] : [])),
+      ),
+    ];
 
-        if (field.attributes.field_type !== 'structured_text') {
-          throw new Error();
-        }
+    const modelIdByItemId = new Map<string, string>();
 
-        const validator = field.attributes.validators.structured_text_links as {
-          item_types: string[];
+    if (targetItemIds.length > 0) {
+      const { data: targetItems } = await client.items.rawList({
+        filter: { ids: targetItemIds.join(',') },
+        version: 'current',
+        page: { limit: 500 },
+      });
+
+      for (const targetItem of targetItems) {
+        modelIdByItemId.set(targetItem.id, targetItem.relationships.item_type.data.id);
+      }
+    }
+
+    // A change is impossible when it makes an itemLink to a record of a model
+    // that the link validator of the field does not accept. The other changes
+    // (a URL that only changes its form) are always possible.
+    const impossibleChangesByFieldId: Record<
+      string,
+      { changes: Change[]; missingModelIds: string[] }
+    > = {};
+
+    for (const [fieldId, changes] of Object.entries(changesByFieldId)) {
+      const field = fieldById(fieldId);
+
+      if (field.attributes.field_type !== 'structured_text') {
+        throw new Error(`Field ${field.attributes.api_key} is not a Structured Text field`);
+      }
+
+      const acceptedModelIds = (
+        field.attributes.validators.structured_text_links as { item_types: string[] }
+      ).item_types;
+
+      const impossibleChanges = changes.filter((change) => {
+        const modelId = change.targetItemId && modelIdByItemId.get(change.targetItemId);
+        return modelId && !acceptedModelIds.includes(modelId);
+      });
+
+      if (impossibleChanges.length > 0) {
+        impossibleChangesByFieldId[fieldId] = {
+          changes: impossibleChanges,
+          missingModelIds: [
+            ...new Set(
+              impossibleChanges.map((change) => modelIdByItemId.get(change.targetItemId!)!),
+            ),
+          ],
         };
-
-        return validator.item_types.length < 20;
-      }),
-    );
+      }
+    }
 
     if (Object.keys(impossibleChangesByFieldId).length > 0) {
       const basecamp = await buildBasecampClient();
@@ -279,12 +327,14 @@ export const POST: APIRoute = async ({ url, request }) => {
       const { data: itemTypes } = await client.itemTypes.rawList();
       const modelName = (itemTypeId: string) =>
         itemTypes.find((itemType) => itemType.id === itemTypeId)?.attributes.name ?? itemTypeId;
+      const modelApiKey = (itemTypeId: string) =>
+        itemTypes.find((itemType) => itemType.id === itemTypeId)?.attributes.api_key ?? itemTypeId;
 
       const recordModelName = modelName(item.relationships.item_type.data.id);
       const recordUrl = `https://cms.datocms.com/editor/item_types/${item.relationships.item_type.data.id}/items/${item.id}/edit`;
 
       const fieldList = Object.entries(impossibleChangesByFieldId)
-        .map(([fieldId, changes]) => {
+        .map(([fieldId, { changes, missingModelIds }]) => {
           const field = fieldById(fieldId);
           const itemTypeId = field.relationships.item_type.data.id;
           const fieldUrl = `https://cms.datocms.com/schema/item_types/${itemTypeId}#f${fieldId}`;
@@ -307,6 +357,13 @@ export const POST: APIRoute = async ({ url, request }) => {
             <ul>
               ${linkList}
             </ul>
+            Models to add to the links of the field:
+            ${missingModelIds
+              .map(
+                (modelId) =>
+                  `${escapeHtml(modelName(modelId))} (<code>${escapeHtml(modelApiKey(modelId))}</code>)`,
+              )
+              .join(', ')}
           </li>`;
         })
         .join('\n');
@@ -334,8 +391,8 @@ export const POST: APIRoute = async ({ url, request }) => {
         </p>
         <ol>
           <li>
-            Write a migration in <code>migrations/</code> that adds to the link validator of each
-            field above the models of <code>user_guides_episode::content</code> (example:
+            Write a migration in <code>migrations/</code> that adds the models listed above to the
+            link validator of each field (example:
             <code>1796202000_allowLinksInUserGuidesChapterIntroduction.ts</code>). Test it on a
             sandbox fork, then run it on primary.
           </li>
