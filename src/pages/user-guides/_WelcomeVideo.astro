@@ -1,0 +1,41 @@
+---
+import { buildUrlForUserGuidesEpisode } from '~/lib/datocms/gqlUrlBuilder/userGuidesEpisode';
+import { readFragment, type FragmentOf } from '~/lib/datocms/graphql';
+import { formatVideoDuration } from '~/lib/formatters';
+import { PlayBadge } from '~/components/PlayBadge';
+import { muxThumbnailUrl } from '~/lib/muxThumbnailUrl';
+import { EpisodeFragment } from './[chapterSlug]/[episodeSlug]/_graphql';
+import s from './_style.module.css';
+
+interface Props {
+  episode: FragmentOf<typeof EpisodeFragment>;
+}
+
+const episode = readFragment(EpisodeFragment, Astro.props.episode);
+const { video } = episode.asset;
+---
+
+{
+  /*
+  The only episode of the first chapter, in the hero: the thumbnail, the
+  title and the duration. All of it is one link to the episode. From 1152
+  the column of the hero is approximately 520px wide: the thumbnail is
+  1040px wide for a 2x screen.
+*/
+}
+<a href={buildUrlForUserGuidesEpisode(episode)} class={s.welcome}>
+  <span class={s.welcomeImage}>
+    <img
+      src={muxThumbnailUrl(video.thumbnailUrl, { width: 1040 })}
+      alt=""
+      width={video.width ?? 16}
+      height={video.height ?? 9}
+      style={{ background: `center / cover url("${video.blurUpThumb}")` }}
+    />
+    <PlayBadge />
+  </span>
+  <span class={s.welcomeText}>
+    <span class:list={[s.welcomeTitle, 'bodyMedium']}>{episode.title}</span>
+    <span class:list={[s.meta, 'label']}>{formatVideoDuration(video.duration)}</span>
+  </span>
+</a>

@@ -1,12 +1,18 @@
 ---
+import { ensureValidStructuredTextProps } from '@datocms/astro';
 import { CategoryNav } from '~/components/CategoryNav';
 import { DraftModeQueryListener } from '~/components/DraftModeQueryListener';
 import { Hero } from '~/components/Hero';
+import { Prose } from '~/components/Prose';
+import { StructuredText } from '~/components/StructuredText';
+import { defaultInlineRecordComponents } from '~/components/StructuredText/inlineRecords';
+import { defaultLinkToRecordComponents } from '~/components/StructuredText/linkToRecords';
 import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
 import { readFragment } from '~/lib/datocms/graphql';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
 import Chapter from './_Chapter.astro';
+import WelcomeVideo from './_WelcomeVideo.astro';
 import { ChapterFragment, query } from './_graphql';
 import { heroCard } from '~/lib/ogCards';
 
@@ -16,6 +22,13 @@ if (!page) {
   avoidAstroTypeCheckBug(notFoundResponse);
   return notFoundResponse();
 }
+
+// A first chapter with one episode is the welcome of the series: the hero
+// shows its introduction and its video, and the numbers of the chapters
+// start after it.
+const first = chapters[0] && readFragment(ChapterFragment, chapters[0]);
+const welcome = first?.episodes.length === 1 ? first : undefined;
+const numbered = welcome ? chapters.slice(1) : chapters;
 ---
 
 <Layout
@@ -24,20 +37,40 @@ if (!page) {
   seo={page._seoMetaTags}
   headerVariant="accent"
 >
-  <Hero
-    variant="accent"
-    headline="User Guides"
-    intro="Editors and content creators, this one’s for you. Join along for a casual and non-technical walkthrough of DatoCMS focusing on content creation and the UI."
-  />
+  {
+    welcome ? (
+      <Hero variant="accent" headline="User Guides">
+        {/* The id is the slug of the chapter: the breadcrumb of the episode links to it. */}
+        <div slot="intro" id={welcome.slug}>
+          <Prose>
+            <StructuredText
+              {...ensureValidStructuredTextProps({
+                data: welcome.introduction,
+                linkToRecordComponents: defaultLinkToRecordComponents,
+                inlineRecordComponents: defaultInlineRecordComponents,
+              })}
+            />
+          </Prose>
+        </div>
+        <WelcomeVideo slot="visual" episode={welcome.episodes[0]!} />
+      </Hero>
+    ) : (
+      <Hero
+        variant="accent"
+        headline="User Guides"
+        intro="Editors and content creators, this one’s for you. Join along for a casual and non-technical walkthrough of DatoCMS focusing on content creation and the UI."
+      />
+    )
+  }
   {/* The chapters. Sticky; it takes the theme of the page, as the hero. */}
   <CategoryNav
     ariaLabel="Chapters"
-    items={chapters.map((chapter) => {
+    items={numbered.map((chapter) => {
       const { title, slug } = readFragment(ChapterFragment, chapter);
       return { label: title, href: `#${slug}` };
     })}
   />
-  {chapters.map((chapter, index) => <Chapter chapter={chapter} number={index + 1} />)}
+  {numbered.map((chapter, index) => <Chapter chapter={chapter} number={index + 1} />)}
 
   <DraftModeQueryListener query={query} />
 </Layout>
