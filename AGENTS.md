@@ -158,6 +158,7 @@ Many agents can work on this repo at the same time. Each agent must use its own 
 - One logical change for each commit. If the subject needs "and", make two
   commits.
 - No vague subjects ("Small change", "Formatting", "Fixes").
+- When the commit comes from a Basecamp card, put the link of the card as the last line of the body, after an empty line. If the message has trailers (`Co-Authored-By`), the link goes before them.
 - The hook `scripts/commit-msg.sh` refuses a subject of more than 72 characters and a line 2 that is not empty.
 
 ## Markdown versions of the pages
