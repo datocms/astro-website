@@ -59,7 +59,7 @@ const FLIGHT_MIN_MS = 2000;
 const FLIGHT_MAX_MS = 3400;
 // The ease of the legs is smootherstep: at the two ends, the speed and the
 // acceleration are zero, thus the camera leaves a hold and arrives at a
-// country with no jolt. It is not the strong ease-in-out of DESIGN.md: a
+// country with no jolt. It is not the strong ease-in-out of the diagrams: a
 // strong curve makes the middle of the flight too fast, and then the cells
 // of the pixel video flicker.
 const ease = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
