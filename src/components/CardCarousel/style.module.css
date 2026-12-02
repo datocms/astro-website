@@ -1,4 +1,11 @@
 /* @layer blocks */
+
+/* The custom element holds the buttons and the row. */
+.root {
+  display: block;
+  min-width: 0;
+}
+
 /*
  * The row bleeds to the edge of the column, thus the cards do not cut on the left.
  * The row is the containing block of the absolute children of the cards
@@ -30,27 +37,113 @@
 }
 
 /*
+ * The drag with a mouse (the script). During the drag and until the row
+ * comes to the nearest card, the row has no snap: the snap would pull the
+ * row back at each move of the pointer.
+ */
+@media (hover: hover) {
+  .root[data-overflow] .carousel {
+    cursor: grab;
+  }
+}
+
+.carousel[data-dragging],
+.carousel[data-settling] {
+  scroll-snap-type: none;
+}
+
+.carousel[data-dragging],
+.carousel[data-dragging] * {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/*
+ * The buttons, at the right above the row. Without JS they do nothing, thus
+ * they do not show. With JS the row of the buttons keeps its height also
+ * when the cards fit: the script knows that only after the layout, and the
+ * page must not move.
+ */
+.controls {
+  display: none;
+  justify-content: flex-end;
+  gap: var(--space-3xs);
+  margin-bottom: var(--space-xs);
+}
+
+@media (scripting: enabled) {
+  .controls {
+    display: flex;
+  }
+}
+
+.root:not([data-overflow]) .controls {
+  visibility: hidden;
+}
+
+/* A round button with the colours of the soft button of the ground. */
+.control {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--surface-button-soft);
+  color: var(--text-button-soft);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .control:hover {
+    background: var(--surface-button-soft-hover);
+    color: var(--text-button-soft-hover);
+  }
+}
+
+.control:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.control:disabled {
+  /* stylelint-disable-next-line datocms/text-roles -- An inactive control has no contrast requirement (WCAG 1.4.3). */
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/*
  * The row is as wide as the page. The padding puts the first card at the
  * edge of the centred column, and the scroll padding makes the cards snap
  * to that edge. At the end of the row, the last card stops at the edge of
  * the column on the right. The row has no scrollbar: the cards that the
- * edges of the page cut show that the row scrolls.
+ * edges of the page cut show that the row scrolls. The buttons end at the
+ * edge of the column on the right.
  */
-.bleed {
+.bleed .controls {
+  padding-inline: var(--content-inset);
+}
+
+.bleed .carousel {
   padding-inline: var(--content-inset);
   scroll-padding-inline: var(--content-inset);
   scrollbar-width: none;
 }
 
-.bleed::-webkit-scrollbar {
+.bleed .carousel::-webkit-scrollbar {
   display: none;
 }
 
+/* From 768 the cards of `wrap` form a grid: no scroll, no buttons. */
 @media (min-width: 768px) {
-  .wrap {
+  .wrap .carousel {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: var(--space-lg);
     overflow-x: visible;
+  }
+
+  .wrap .controls {
+    display: none;
   }
 }

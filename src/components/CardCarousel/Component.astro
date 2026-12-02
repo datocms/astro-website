@@ -1,4 +1,6 @@
 ---
+import { ChevronLeft, ChevronRight } from 'lucide';
+import { Icon } from '~/components/Icon';
 import styles from './style.module.css';
 
 interface Props {
@@ -11,6 +13,7 @@ interface Props {
    * padding (for example, a Section with `padding="none"`).
    */
   bleed?: boolean;
+  /** A class for the root: the buttons and the row. */
   class?: string;
 }
 
@@ -20,13 +23,161 @@ const { label, wrap = false, bleed = false, class: className } = Astro.props;
 {
   /*
   A row of cards (CarouselCard) that scrolls on the horizontal axis. The
-  cards snap to the start of the row. With `wrap`, the cards form a grid from 768. Only CSS: no buttons, no JS.
+  cards snap to the start of the row. With `wrap`, the cards form a grid
+  from 768.
+  Without JS, the row scrolls with a finger, a trackpad or the scrollbar.
+  The script adds the buttons above the row (one view back, one view
+  forward) and the drag with a mouse. The buttons show only when the
+  cards do not fit in the row.
 */
 }
-<div
-  class:list={[styles.carousel, wrap && styles.wrap, bleed && styles.bleed, className]}
-  role="list"
-  aria-label={label}
->
-  <slot />
-</div>
+<card-carousel class:list={[styles.root, wrap && styles.wrap, bleed && styles.bleed, className]}>
+  <div class={styles.controls} data-datocms-nomd>
+    <button
+      type="button"
+      class={styles.control}
+      data-previous
+      aria-label={label ? `Previous: ${label}` : 'Previous'}
+    >
+      <Icon icon={ChevronLeft} />
+    </button>
+    <button
+      type="button"
+      class={styles.control}
+      data-next
+      aria-label={label ? `Next: ${label}` : 'Next'}
+    >
+      <Icon icon={ChevronRight} />
+    </button>
+  </div>
+  <div class={styles.carousel} role="list" aria-label={label} data-row>
+    <slot />
+  </div>
+</card-carousel>
+
+<script>
+  import { prefersReducedMotion } from '~/lib/motion/inView';
+  import { WebComponent } from '~/lib/WebComponent';
+
+  // A move of the pointer larger than this (in CSS px) is a drag, not a click.
+  const DRAG_THRESHOLD = 5;
+
+  customElements.define(
+    'card-carousel',
+    class extends WebComponent {
+      parsedCallback() {
+        const row = this.$<HTMLElement>('[data-row]');
+        const previous = this.$<HTMLButtonElement>('[data-previous]');
+        const next = this.$<HTMLButtonElement>('[data-next]');
+        const behavior = (): ScrollBehavior => (prefersReducedMotion() ? 'instant' : 'smooth');
+
+        // The state of the buttons: the row overflows, and it is or is not
+        // at one of its ends.
+        let frame = 0;
+        const update = () => {
+          frame = 0;
+          const max = row.scrollWidth - row.clientWidth;
+          this.toggleAttribute('data-overflow', max > 1);
+          previous.disabled = row.scrollLeft <= 1;
+          next.disabled = row.scrollLeft >= max - 1;
+        };
+        const schedule = () => {
+          frame ||= requestAnimationFrame(update);
+        };
+        update();
+        this.on(row, 'scroll', schedule);
+        const resize = new ResizeObserver(schedule);
+        resize.observe(row);
+        this.eventListenerRemovers.push(() => {
+          resize.disconnect();
+          cancelAnimationFrame(frame);
+        });
+
+        // A button moves the row by one view: the width of the row less its
+        // side padding. The snap then puts a card at the start.
+        const page = () => {
+          const style = getComputedStyle(row);
+          return row.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        };
+        this.on(previous, 'click', () => row.scrollBy({ left: -page(), behavior: behavior() }));
+        this.on(next, 'click', () => row.scrollBy({ left: page(), behavior: behavior() }));
+
+        // The drag with a mouse. A touch or a pen scrolls the row natively.
+        // During the drag the row has no snap; at the end, the row moves to
+        // the nearest card and then gets its snap again.
+        let start: { x: number; scroll: number; id: number } | null = null;
+        let dragged = false;
+
+        this.on(row, 'pointerdown', (event: PointerEvent) => {
+          if (event.pointerType !== 'mouse' || event.button !== 0) return;
+          if (!this.hasAttribute('data-overflow')) return;
+          start = { x: event.clientX, scroll: row.scrollLeft, id: event.pointerId };
+          dragged = false;
+        });
+
+        this.on(row, 'pointermove', (event: PointerEvent) => {
+          if (!start || event.pointerId !== start.id) return;
+          const dx = event.clientX - start.x;
+          if (!dragged) {
+            if (Math.abs(dx) < DRAG_THRESHOLD) return;
+            dragged = true;
+            row.setPointerCapture(start.id);
+            row.setAttribute('data-dragging', '');
+          }
+          row.scrollLeft = start.scroll - dx;
+        });
+
+        const end = (event: PointerEvent) => {
+          if (!start || event.pointerId !== start.id) return;
+          start = null;
+          if (!dragged) return;
+          row.removeAttribute('data-dragging');
+          row.setAttribute('data-settling', '');
+          row.scrollTo({ left: nearestCard(row), behavior: behavior() });
+          const settle = () => row.removeAttribute('data-settling');
+          // `scrollend` does not come when the row does not move.
+          row.addEventListener('scrollend', settle, { once: true });
+          window.setTimeout(settle, 600);
+        };
+        this.on(row, 'pointerup', end);
+        this.on(row, 'pointercancel', end);
+
+        // After a drag, the click does not open the card or the image under
+        // the pointer. The listener is in the capture phase, thus it stops
+        // the click before the listeners of the cards (ImageZoom).
+        const stopClick = (event: MouseEvent) => {
+          if (!dragged) return;
+          dragged = false;
+          event.preventDefault();
+          event.stopPropagation();
+        };
+        row.addEventListener('click', stopClick, { capture: true });
+        this.eventListenerRemovers.push(() =>
+          row.removeEventListener('click', stopClick, { capture: true }),
+        );
+
+        // The browser does not drag the images and the links as files.
+        this.on(row, 'dragstart', (event: DragEvent) => event.preventDefault());
+      }
+    },
+  );
+
+  // The scroll position that puts the nearest card at the start of the row
+  // (after the scroll padding), as the snap does.
+  function nearestCard(row: HTMLElement) {
+    const max = row.scrollWidth - row.clientWidth;
+    const inset = parseFloat(getComputedStyle(row).scrollPaddingLeft) || 0;
+    const origin = row.getBoundingClientRect().left;
+    let best = row.scrollLeft;
+    let distance = Infinity;
+    for (const card of row.children) {
+      const left = card.getBoundingClientRect().left - origin - inset + row.scrollLeft;
+      const target = Math.min(max, Math.max(0, left));
+      if (Math.abs(target - row.scrollLeft) < distance) {
+        distance = Math.abs(target - row.scrollLeft);
+        best = target;
+      }
+    }
+    return best;
+  }
+</script>
