@@ -1,7 +1,7 @@
 import drawings from './drawings.json';
 
 /**
- * Gets the pixel drawing of an emoji, as the paths of an SVG with 10 by 10
+ * Gets the pixel drawing of an emoji, as the paths of an SVG with 9 by 9
  * cells. An emoji without a drawing gives undefined.
  */
 export function pixelEmojiDrawing(emoji: string): string | undefined {

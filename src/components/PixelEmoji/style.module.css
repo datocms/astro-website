@@ -1,18 +1,18 @@
 /* @layer blocks */
 /*
- * The art has 10 by 10 cells, and each cell must cover a whole number of
+ * The art has 9 by 9 cells, and each cell must cover a whole number of
  * screen pixels: if not, some cells are larger than others.
  * The API: --pixel-emoji-size (the side of the drawing) and
  * --pixel-emoji-margin-block (a length with a unit: 0px, not 0). The size can be relative to the text (1em):
  * the drawing takes the nearest size that gives whole cells.
  */
 .emoji {
-  /* The step of the size: 10px gives one more CSS pixel to each cell. */
-  --pixel-emoji-step: 10px;
+  /* The step of the size: 9px gives one more CSS pixel to each cell. */
+  --pixel-emoji-step: 9px;
 
   display: inline-block;
-  width: var(--pixel-emoji-size, 30px);
-  height: var(--pixel-emoji-size, 30px);
+  width: var(--pixel-emoji-size, 27px);
+  height: var(--pixel-emoji-size, 27px);
   /* The negative margins keep the drawing on the text and the line at its height. */
   margin-block: var(--pixel-emoji-margin-block, -0.2em);
 }
@@ -20,7 +20,7 @@
 /* With 2 device pixels in a CSS pixel, a cell of 1.5px is 3 whole pixels. */
 @media (resolution >= 2dppx) {
   .emoji {
-    --pixel-emoji-step: 5px;
+    --pixel-emoji-step: 4.5px;
   }
 }
 
@@ -32,7 +32,7 @@
   .emoji {
     --pixel-emoji-side: max(
       var(--pixel-emoji-step),
-      round(nearest, var(--pixel-emoji-size, 30px), var(--pixel-emoji-step))
+      round(nearest, var(--pixel-emoji-size, 27px), var(--pixel-emoji-step))
     );
 
     width: var(--pixel-emoji-side);
@@ -43,7 +43,7 @@
      */
     margin-block-start: calc(
       var(--pixel-emoji-margin-block, -0.2em) +
-        min(0px, var(--pixel-emoji-size, 30px) - var(--pixel-emoji-side))
+        min(0px, var(--pixel-emoji-size, 27px) - var(--pixel-emoji-side))
     );
   }
 }

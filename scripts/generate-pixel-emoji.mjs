@@ -1,94 +1,93 @@
 // @ts-check
 // Writes src/components/PixelEmoji/drawings.json, the pixel emojis of
-// SerenityOS as SVG paths, and the licence of the set next to it.
+// PixelTwemoji 9x9 (AmberWat/PixelTwemojiMC-9) as SVG paths, and the licence
+// of the set next to it.
 // Usage: npm run generate-pixel-emoji
 //
 // To use a newer version of the set, change COMMIT and run the script again.
 // The run replaces drawings.json: do not edit that file by hand.
+//
+// The set is a resource pack of a Minecraft font. One PNG holds all the
+// drawings in cells of 9 by 9 pixels. The font file gives the character of
+// each cell, row by row. Minecraft cannot show a sequence of characters, thus
+// the pack puts each sequence (a ZWJ sequence, a skin tone, a keycap) on a
+// private character, and a remapping file gives the sequence of each one.
+// The flags are in a different PNG, at two times the resolution: the script
+// does not use them.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
-const COMMIT = 'd2d78ed7156a9e2a4d7ba1678fde412e347ffa82';
-const API = 'https://api.github.com/repos/SerenityOS/serenity';
-const RAW = `https://raw.githubusercontent.com/SerenityOS/serenity/${COMMIT}`;
+const COMMIT = '7814e6b086f04ca6ced218b194521f3d5a6077d4';
+const RAW = `https://raw.githubusercontent.com/AmberWat/PixelTwemojiMC-9/${COMMIT}`;
+const ATLAS = 'twemoji:font/emoji.png';
 const OUT_DIR = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
   '../src/components/PixelEmoji',
 );
 
 /** The side of the drawing, in cells. The component uses the same value. */
-const GRID = 10;
-const CONCURRENCY = 16;
+const GRID = 9;
 
-/** @param {string} url */
-async function fetchOrThrow(url) {
+/** @param {string} file */
+async function fetchOrThrow(file) {
+  const url = `${RAW}/${file}`;
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${response.status} for ${url}`);
   return response;
 }
 
 /**
- * Gets the names of the PNG files of the set. The API of the directory
- * contents stops at 1000 files, thus this call reads the git tree.
- * @returns {Promise<string[]>}
+ * Gets the key of an emoji: its code points in hex, without the variation
+ * selector. 🧙‍♂️ gives 1f9d9-200d-2642. drawing.ts makes the same key.
+ * @param {string} emoji
  */
-async function listFiles() {
-  const contents = await fetchOrThrow(`${API}/contents/Base/res?ref=${COMMIT}`);
-  const folders = /** @type {{ name: string; sha: string }[]} */ (await contents.json());
-  const folder = folders.find((entry) => entry.name === 'emoji');
-  if (!folder) throw new Error('Base/res has no emoji directory');
-
-  const response = await fetchOrThrow(`${API}/git/trees/${folder.sha}`);
-  const tree = /** @type {{ truncated: boolean; tree: { path: string }[] }} */ (
-    await response.json()
-  );
-  if (tree.truncated) throw new Error('GitHub truncated the list of files');
-  return tree.tree.map((entry) => entry.path).filter((name) => name.endsWith('.png'));
-}
-
-/**
- * Gets the key of a file: U+1F9D9_U+200D_U+2642.png gives 1f9d9-200d-2642.
- * @param {string} file
- */
-function keyOf(file) {
-  return file
-    .replace('.png', '')
-    .split('_')
-    .map((part) => part.replace('U+', '').replace(/^0+/, '').toLowerCase())
+function keyOf(emoji) {
+  return [...emoji]
+    .map((char) => (char.codePointAt(0) ?? 0).toString(16))
+    .filter((codePoint) => codePoint !== 'fe0f')
     .join('-');
 }
 
 /**
- * Tells if a key contains a private code point. SerenityOS uses these code
- * points for its own symbols, and they are not emojis.
- * @param {string} key
+ * Tells if a character is private. After the remapping, a private character
+ * is a symbol of the pack, not an emoji.
+ * @param {string} char
  */
-function isPrivate(key) {
-  return key.split('-').some((hex) => {
-    const codePoint = parseInt(hex, 16);
-    return (codePoint >= 0xe000 && codePoint <= 0xf8ff) || codePoint >= 0xf0000;
-  });
+function isPrivate(char) {
+  const codePoint = char.codePointAt(0) ?? 0;
+  return (codePoint >= 0xe000 && codePoint <= 0xf8ff) || codePoint >= 0xf0000;
 }
 
+const font = /** @type {{ providers: { file?: string; chars?: string[] }[] }} */ (
+  await (await fetchOrThrow('assets/minecraft/font/default.json')).json()
+);
+const remappings = /** @type {Record<string, string>} */ (
+  await (await fetchOrThrow('assets/emoji_remappings/lang/en_us.json')).json()
+);
+/** The sequence of each private character. */
+const sequenceOf = new Map(Object.entries(remappings).map(([sequence, char]) => [char, sequence]));
+
+const provider = font.providers.find((entry) => entry.file === ATLAS);
+if (!provider?.chars) throw new Error(`The font has no provider for ${ATLAS}`);
+
+const png = Buffer.from(
+  await (await fetchOrThrow('assets/twemoji/textures/font/emoji.png')).arrayBuffer(),
+);
+const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+
 /**
- * Makes the SVG content of a PNG: one path for each colour.
- * A narrow image goes to the centre of the grid, on whole cells.
- * @param {Buffer} png
+ * Makes the SVG content of one cell of the atlas: one path for each colour.
+ * An empty cell gives null.
+ * @param {number} column
+ * @param {number} row
  */
-async function drawingOf(png) {
-  const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const { width, height } = info;
-  if (width > GRID || height > GRID) return null;
-
-  const left = Math.floor((GRID - width) / 2);
-  const top = Math.floor((GRID - height) / 2);
-
+function drawingOf(column, row) {
   /** @param {number} x @param {number} y */
   const colourAt = (x, y) => {
-    const offset = (y * width + x) * 4;
+    const offset = ((row * GRID + y) * info.width + column * GRID + x) * 4;
     if ((data[offset + 3] ?? 0) < 128) return null;
     return (
       '#' +
@@ -100,43 +99,36 @@ async function drawingOf(png) {
 
   /** @type {Map<string, string>} */
   const paths = new Map();
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width;) {
+  for (let y = 0; y < GRID; y++) {
+    for (let x = 0; x < GRID;) {
       const colour = colourAt(x, y);
       if (!colour) {
         x++;
         continue;
       }
       let run = 1;
-      while (x + run < width && colourAt(x + run, y) === colour) run++;
-      const cells = `M${x + left} ${y + top}h${run}v1h-${run}z`;
+      while (x + run < GRID && colourAt(x + run, y) === colour) run++;
+      const cells = `M${x} ${y}h${run}v1h-${run}z`;
       paths.set(colour, (paths.get(colour) ?? '') + cells);
       x += run;
     }
   }
+  if (paths.size === 0) return null;
 
   return [...paths].map(([colour, d]) => `<path fill="${colour}" d="${d}"/>`).join('');
 }
 
-const files = (await listFiles()).filter((file) => !isPrivate(keyOf(file)));
-console.log(`${files.length} emojis at ${COMMIT.slice(0, 7)}`);
-
 /** @type {[string, string][]} */
 const entries = [];
-/** @type {string[]} */
-const skipped = [];
-const queue = [...files];
-
-await Promise.all(
-  Array.from({ length: CONCURRENCY }, async () => {
-    for (let file = queue.shift(); file; file = queue.shift()) {
-      const response = await fetchOrThrow(`${RAW}/Base/res/emoji/${file}`);
-      const drawing = await drawingOf(Buffer.from(await response.arrayBuffer()));
-      if (drawing) entries.push([keyOf(file), drawing]);
-      else skipped.push(file);
-    }
-  }),
-);
+provider.chars.forEach((chars, row) => {
+  // The spread divides the row into characters, not into UTF-16 units.
+  [...chars].forEach((char, column) => {
+    const emoji = sequenceOf.get(char) ?? char;
+    if (char === '\u0000' || isPrivate(emoji)) return;
+    const drawing = drawingOf(column, row);
+    if (drawing) entries.push([keyOf(emoji), drawing]);
+  });
+});
 
 // The sort keeps the diff of a new version small.
 entries.sort(([a], [b]) => a.localeCompare(b));
@@ -146,8 +138,7 @@ writeFileSync(
   path.join(OUT_DIR, 'drawings.json'),
   `{\n${entries.map(([key, body]) => `${JSON.stringify(key)}:${JSON.stringify(body)}`).join(',\n')}\n}\n`,
 );
-const licence = await fetchOrThrow(`${RAW}/LICENSE`);
+const licence = await fetchOrThrow('LICENSE');
 writeFileSync(path.join(OUT_DIR, 'LICENSE'), await licence.text());
 
-console.log(`${entries.length} drawings written`);
-if (skipped.length > 0) console.log(`Skipped, larger than the grid: ${skipped.join(' ')}`);
+console.log(`${entries.length} drawings written from ${COMMIT.slice(0, 7)}`);

@@ -59,13 +59,13 @@ function animate(svg: string): string {
 
 const body = drawing && animated ? animate(drawing) : drawing;
 
-/** The viewBox: all the 10 by 10 cells, or only the columns with art. */
+/** The viewBox: all the 9 by 9 cells, or only the columns with art. */
 function viewBox(svg: string): string {
-  if (!trim) return '0 0 10 10';
+  if (!trim) return '0 0 9 9';
   const runs = [...svg.matchAll(/M(\d+) \d+h(\d+)/g)];
   const left = Math.min(...runs.map(([, x]) => Number(x)));
   const right = Math.max(...runs.map(([, x, w]) => Number(x) + Number(w)));
-  return `${left} 0 ${right - left} 10`;
+  return `${left} 0 ${right - left} 9`;
 }
 ---
 
