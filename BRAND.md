@@ -290,7 +290,7 @@ The principles only. `DESIGN.md` has the values.
 
 - **We draw the product, we don't screenshot it.** The interface in a picture is real product code, with invented content.
 - **Invented content is believable**: a fake brand with real-looking records, never "Lorem ipsum" or "Acme", never a real customer's data.
-- **Text faces** such as `[••]` are our character. One face for a moment (a hero, the end of a page), never a row of them, never typed in a sentence.
+- **Text faces** such as `[••]` are our character. One face for a moment (a hero, the end of a page), never a row of them, never in the middle of a sentence. A face comes after a full sentence, on the same line, joined to its last word: `We're here to help! [••]`.
 - **Pixel art** for hands, figures, and the pixel version of a picture.
 - **Real people in real photos**: the team and the customers. No stock photos of people, no AI pictures.
 - **Customer logos** are in one color, the color of the text. **Partner logos** keep their colors on a white plate.
