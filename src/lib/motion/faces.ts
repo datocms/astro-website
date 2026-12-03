@@ -19,12 +19,13 @@ import type { Frame, Step } from './typewriter';
  * Each frame stays at least 150ms, a blink 120-170ms, an expression
  * 350-550ms, and the rest after the eyes open approximately 650ms.
  *
- * Glyphs: ABC Oracle has no `ᴗ`, `◡`, `﹏`, `✓`, `ᴥ`. The browser takes them
- * from a system font, and they look different on each system. `/dev/face-
+ * Glyphs: ABC Oracle has no `ᴗ`, `◡`, `﹏`, `✓`, `ᴥ`, and no `◖ ◗ ♪ ♫` (the
+ * headphones and the notes of `music`). The browser takes them from a
+ * system font, and they look different on each system. `/dev/face-
  * gallery` marks the faces that use one. The glyphs of the font that make
  * good eyes are `• ° ○ ^ - ~ * + x > < ¬ @ 0 ; . ˙ $ ♥ ♡ ■ □`, good
  * mouths are `_ ~ o ▽ v 3 ˘`, and good props after the face are
- * `/ | \ ' , ? ! * z …`. The arms `┌ ┐ └ ┘` are good too: they are not in
+ * `/ | \ ' , ? ! * z … ♥`. The arms `┌ ┐ └ ┘` are good too: they are not in
  * ABC Oracle, but the family takes them from Geist Mono
  * (src/styles/fonts.css), thus they look the same on each system.
  */
@@ -37,6 +38,12 @@ export interface FaceAnimation {
 }
 
 const f = (text: string, ms: number): Frame => ({ text, ms });
+
+/**
+ * A space that does not break the line. Use it for a space in a frame: a
+ * face must stay on one line.
+ */
+const SP = '\u00A0';
 
 /**
  * The face comes in one sign at a time, with its eyes closed, and holds.
@@ -161,8 +168,15 @@ export const faces = {
   },
   kiss: {
     face: '[•3•]',
-    description: 'Winks and blows a kiss. A goodbye, a newsletter.',
-    frames: [...draw('ᴗ'), f('[•ᴗ•]', 600), f('[-3•]', 350), f('[•3•]', 450)],
+    description: 'Winks and blows a kiss, and a heart goes away. A goodbye, a newsletter.',
+    frames: [
+      ...draw('ᴗ'),
+      f('[•ᴗ•]', 600),
+      f('[-3•]', 350),
+      f('[-3•]♥', 250),
+      f(`[•3•]${SP}♥`, 350),
+      f('[•3•]', 450),
+    ],
   },
 
   // Bright.
@@ -239,6 +253,21 @@ export const faces = {
     face: '[~ᴗ~]',
     description: 'Smiles, closes its eyes, lets go. Wall of love, a testimonial, "no stress".',
     frames: [...draw('ᴗ'), f('[•ᴗ•]', 600), f('[-ᴗ-]', 500), f('[~ᴗ~]', 450)],
+  },
+  music: {
+    face: '◖[-ᴗ-]◗',
+    description:
+      'Puts on headphones, closes its eyes, and the notes go by. A break, a podcast, "we do the work".',
+    frames: [
+      ...draw('ᴗ', ['◖', '◗']),
+      f('◖[•ᴗ•]◗', 600),
+      f('◖[-ᴗ-]◗', 400),
+      f('◖[-ᴗ-]◗♪', 280),
+      f(`◖[-ᴗ-]◗${SP}♫`, 280),
+      f('◖[^ᴗ^]◗♪', 280),
+      f(`◖[^ᴗ^]◗${SP}♫`, 280),
+      f('◖[-ᴗ-]◗', 450),
+    ],
   },
   sleepy: {
     face: '[--]zz',
