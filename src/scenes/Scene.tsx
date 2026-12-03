@@ -25,9 +25,9 @@ export type SceneAppearance = {
    */
   tint?: number;
   /**
-   * The most chroma of the brand colour of the cms, before the colour
-   * that passes AA (see theme.ts).
-   * @default SCENE_CHROMA
+   * The chroma of the brand colour of the cms (see `sceneBrandColor` in
+   * theme.ts).
+   * @default the share of the full colour that theme.ts gives
    */
   chroma?: number;
 };

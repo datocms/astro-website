@@ -32,15 +32,24 @@ export const SCENE_HUE: Record<Theme, number> = {
 };
 
 /**
- * The most chroma of the brand colour of the cms, in OKLCH. In the cms a
- * brand colour is often vivid: the Publish button, the focus rings and the
- * selected rows show it. On the site the scene is a picture, not the focus,
- * and its buttons are not real buttons: the page around the scene has the
- * vivid colours. The kit caps the chroma of the colour of the hue first,
- * then takes the nearest colour that passes AA (`brandColorOfHue`), as the
- * cms asks of a project. The cap is the same on each theme.
+ * The chroma of the brand colour of the cms in a scene, in OKLCH, as a share
+ * of the chroma of the full colour of the hue: the colour that the cms gives
+ * to a project (`brandColorOfHue`). In the cms a brand colour is often
+ * vivid: the Publish button, the focus rings and the selected rows show it.
+ * On the site the scene is a picture, not the focus, and its buttons are
+ * not real buttons: the page around the scene has the vivid colours.
+ *
+ * The share is not a fixed chroma, because the hues do not hold the same
+ * chroma: at 0.08 an orange is a brown, and a blue is almost full.
  */
-export const SCENE_CHROMA = 0.08;
+export const SCENE_CHROMA_SHARE = 0.65;
+
+/**
+ * The limits of the chroma of a scene. Under the minimum a hue with a small
+ * full chroma (yellow, blue) is almost a grey. Over the maximum a hue with a
+ * large full chroma (purple, pink) is louder than the page.
+ */
+export const SCENE_CHROMA_RANGE = [0.08, 0.12] as const;
 
 /**
  * The lightness of the navigation bar of the cms in the light scheme, from
@@ -58,7 +67,16 @@ export const SCENE_NAVBAR_LIGHTNESS: Partial<Record<Theme, number>> = {
   blue: 0.2,
 };
 
-/** The brand colour of the cms in a scene of a theme. */
-export function sceneBrandColor(theme: Theme, chroma = SCENE_CHROMA) {
-  return brandColorOfHue(SCENE_HUE[theme], { maxChroma: chroma });
+/**
+ * The brand colour of the cms in a scene of a theme: the full colour of the
+ * hue, with less chroma. The lightness stays the lightness of the full
+ * colour, thus the colour passes AA as the full colour does.
+ *
+ * @param chroma The chroma of the colour. The full colour is the limit.
+ */
+export function sceneBrandColor(theme: Theme, chroma?: number) {
+  const full = brandColorOfHue(SCENE_HUE[theme]);
+  const [min, max] = SCENE_CHROMA_RANGE;
+  const scene = Math.min(Math.max(full.c * SCENE_CHROMA_SHARE, min), max);
+  return { ...full, c: Math.min(chroma ?? scene, full.c) };
 }
