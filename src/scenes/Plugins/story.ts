@@ -35,7 +35,7 @@ export const DIFFICULTY = { value: 3, of: 5, label: 'Moderate' } as const;
 
 /** The outlet above the fields (renderItemFormOutlet): the live page and two stats */
 export const OUTLET = {
-  live: 'Live at',
+  live: 'Live',
   url: 'alpinetrails.app/lac-blanc',
   stats: [
     { value: '1,284', label: 'views, 7 days' },
@@ -113,6 +113,6 @@ export const STORY: EditorStory = {
   },
 };
 
-export const DESCRIPTION = `The record editor of DatoCMS on the trail “${RECORD_TITLE}” of the project ${PROJECT_NAME}, with the parts of the private plugin ${PLUGIN_NAME}, each with the name of its hook: the tab ${TAB.label} in the navigation bar (mainNavigationTabs); the button Publish (onBeforeItemsPublish); a strip above the fields, “${OUTLET.live} ${OUTLET.url}”, ${OUTLET.stats.map((stat) => `${stat.value} ${stat.label}`).join(', ')} and a button ${OUTLET.open} (renderItemFormOutlet); the field Difficulty with ${DIFFICULTY.value} boot marks of ${DIFFICULTY.of}, “${DIFFICULTY.label}” (renderFieldExtension); and the panel ${CONDITIONS.title} in the aside, ${CONDITIONS.rows.map((row) => `${row.title} ${row.value}`).join(', ')} (renderItemFormSidebarPanel). One part after the other gets the spotlight: the rest of the screen goes dark, and the part has a ring and the name of its hook.`;
+export const DESCRIPTION = `The record editor of DatoCMS on the trail “${RECORD_TITLE}” of the project ${PROJECT_NAME}, with the parts of the private plugin ${PLUGIN_NAME}, each with the name of its hook: the tab ${TAB.label} in the navigation bar (mainNavigationTabs); the button Publish (onBeforeItemsPublish); a strip above the fields, a pill ${OUTLET.live} and the URL ${OUTLET.url}, ${OUTLET.stats.map((stat) => `${stat.value} ${stat.label}`).join(', ')} and a button ${OUTLET.open} (renderItemFormOutlet); the field Difficulty with ${DIFFICULTY.value} boot marks of ${DIFFICULTY.of}, “${DIFFICULTY.label}” (renderFieldExtension); and the panel ${CONDITIONS.title} in the aside, ${CONDITIONS.rows.map((row) => `${row.title} ${row.value}`).join(', ')} (renderItemFormSidebarPanel). One part after the other gets the spotlight: the rest of the screen goes dark, and the part has a ring and the name of its hook.`;
 
 export const LIST_DESCRIPTION = `The tab Configuration of DatoCMS for the project ${PROJECT_NAME}: the menu of the environment configuration with Plugins open, and the plugins of the project: AI Translations, SEO/Readability Analysis, ${PLUGIN_NAME} with the pill Private, and Web Previews, with the button Browse plugins.`;

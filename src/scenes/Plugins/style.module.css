@@ -143,29 +143,49 @@
 
 /*
  * The parts of the plugin (outlet, boots, level) are drawn inside the
- * screen of the cms, thus they use its variables: --color--ink-primary,
- * --color--border-control and --font-size-m. The kit has no public
+ * screen of the cms, thus they use its variables: --color--ink (the
+ * text), --color--ink-subtle (the labels), --color--ink-primary (the
+ * accent), --color--border-control and --font-size-m. The kit has no public
  * variable for them (only --product-scenes-*), and the site tokens have
  * the hue of the page, not the one of the screen. Check these names after
  * each update of the kit.
+ */
+/* stylelint-disable datocms/text-roles -- This text is inside the screen of the cms, on its grounds, not on a ground of this website: the text roles have the hue of the page. */
+/*
+ * The page of the plugin in the outlet is a card with a border: the frame
+ * of the cms has no border and a padding of 10px, thus without it the
+ * strip looks indented from the fields.
  */
 .outlet {
   display: flex;
   align-items: center;
   gap: 18px;
+  padding: 8px 8px 8px 10px;
+  border: 1px solid var(--color--border);
+  border-radius: var(--radius-m);
   font-size: var(--font-size-m);
-  color: var(--text-soft);
+  color: var(--color--ink-subtle);
 }
 
 .outlet strong {
   font-weight: 500;
-  color: var(--text-primary);
+  color: var(--color--ink);
 }
 
+/* The pill Live and the URL. The URL gets an ellipsis when the strip is narrow. */
 .live {
+  display: flex;
   flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.url {
   min-width: 0;
   overflow: hidden;
+  font-weight: 500;
+  color: var(--color--ink);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -199,8 +219,9 @@
 .level {
   margin-left: 8px;
   font-size: var(--font-size-m);
-  color: var(--text-soft);
+  color: var(--color--ink-subtle);
 }
+/* stylelint-enable datocms/text-roles */
 
 .panel {
   position: relative;

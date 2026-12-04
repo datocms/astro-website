@@ -4,6 +4,7 @@ import {
   InfoAside,
   InfoList,
   NavigationBar,
+  Pill,
   PluginList,
   RecordEditorLayout,
   RecordForm,
@@ -128,14 +129,15 @@ export function PluginsScene(options: EditorSceneOptions) {
           <RecordForm.Outlet>
             <div className={styles.outlet}>
               <span className={styles.live}>
-                {OUTLET.live} <strong>{OUTLET.url}</strong>
+                <Pill tone="success">{OUTLET.live}</Pill>
+                <span className={styles.url}>{OUTLET.url}</span>
               </span>
               {OUTLET.stats.map((stat) => (
                 <span key={stat.label} className={styles.stat}>
                   <strong>{stat.value}</strong> {stat.label}
                 </span>
               ))}
-              <Button label={OUTLET.open} size="milli" tone="ghost" />
+              <Button label={OUTLET.open} size="milli" />
             </div>
             <Mark hook="outlet" place="aboveStart" />
           </RecordForm.Outlet>
