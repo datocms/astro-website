@@ -17,7 +17,6 @@ import styles from './style.module.css';
 import {
   CONDITIONS,
   DESCRIPTION,
-  DIFFICULTY,
   type Hook,
   HOOKS,
   INSTALLED,
@@ -26,6 +25,7 @@ import {
   OUTLET,
   PROJECT_NAME,
   RECORD_TITLE,
+  ROUTE,
   SEQUENCE,
   STORY,
   TAB,
@@ -83,11 +83,36 @@ function Spotlight() {
   );
 }
 
-function Boot({ filled }: { filled: boolean }) {
+/** The size of the drawing of the profile. The SVG stretches it to the width of the field. */
+const PROFILE_WIDTH = 600;
+const PROFILE_HEIGHT = 64;
+
+/**
+ * The elevation profile of the field Route: a line and the area under it,
+ * from the lowest point (at the bottom, with a margin) to the highest
+ * point (at the top, with a margin).
+ */
+function Profile() {
+  const min = Math.min(...ROUTE.profile);
+  const max = Math.max(...ROUTE.profile);
+  const step = PROFILE_WIDTH / (ROUTE.profile.length - 1);
+  const points = ROUTE.profile.map((elevation, index) => {
+    const y = 6 + ((max - elevation) / (max - min)) * (PROFILE_HEIGHT - 12);
+    return `${(index * step).toFixed(1)},${y.toFixed(1)}`;
+  });
+  const line = `M${points.join(' L')}`;
   return (
-    <svg className={styles.boot} data-filled={filled || undefined} viewBox="0 0 20 20" aria-hidden>
-      <path d="M5 2.5h5.5v6.2l4.6 2.1c1.5.7 2.4 2.1 2.4 3.7V16H2.5v-2.4L4 12V3.5a1 1 0 0 1 1-1Z" />
-      <path d="M2.5 17.5h15" />
+    <svg
+      className={styles.profile}
+      viewBox={`0 0 ${PROFILE_WIDTH} ${PROFILE_HEIGHT}`}
+      preserveAspectRatio="none"
+      aria-hidden
+    >
+      <path
+        className={styles.area}
+        d={`${line} L${PROFILE_WIDTH},${PROFILE_HEIGHT} L0,${PROFILE_HEIGHT} Z`}
+      />
+      <path className={styles.line} d={line} />
     </svg>
   );
 }
@@ -144,20 +169,21 @@ export function PluginsScene(options: EditorSceneOptions) {
           <RecordForm.Field label="Name" required>
             <RecordForm.StringInput value={TRAIL.name} large />
           </RecordForm.Field>
-          <RecordForm.Field label="Difficulty">
+          <RecordForm.Field label={ROUTE.label}>
             <RecordForm.PluginInput>
-              <div className={styles.difficulty}>
-                {Array.from({ length: DIFFICULTY.of }, (_, index) => (
-                  // biome-ignore lint/suspicious/noArrayIndexKey: the marks are fixed
-                  <Boot key={index} filled={index < DIFFICULTY.value} />
-                ))}
-                <span className={styles.level}>{DIFFICULTY.label}</span>
+              <div className={styles.route}>
+                <Profile />
+                <div className={styles.routeStats}>
+                  {ROUTE.stats.map((stat) => (
+                    <span key={stat.label} className={styles.stat}>
+                      <strong>{stat.value}</strong> {stat.label}
+                    </span>
+                  ))}
+                  <Button label={ROUTE.replace} size="milli" />
+                </div>
               </div>
               <Mark hook="field" place="aboveEnd" />
             </RecordForm.PluginInput>
-          </RecordForm.Field>
-          <RecordForm.Field label="Distance">
-            <RecordForm.StringInput value={TRAIL.distance} />
           </RecordForm.Field>
           <RecordForm.Field label="Description">
             <StructuredTextInput>

@@ -276,8 +276,8 @@ export const releaseCode: CodeTab[] = [releaseTab];
 // arguments are the ones of datocms-plugin-sdk 2.4. `render()` is the
 // helper of the docs (React into #root); the imports are not shown.
 
-// The field Difficulty: a manual field extension of the type `editor`, on
-// an integer field. The value comes from the form, and the editor writes
+// The field Route: a manual field extension of the type `editor`, on a
+// JSON field with the points of the GPX file. The value comes from the form, and the editor writes
 // it back with `setFieldValue`. `get` is the helper of lodash, as in the
 // docs.
 export const pluginFieldTab: CodeTab = {
@@ -286,12 +286,12 @@ export const pluginFieldTab: CodeTab = {
   focus: [2, 6],
   code: `connect({
   manualFieldExtensions: () => [
-    { id: 'boots', name: 'Boot rating',
-      type: 'editor', fieldTypes: ['integer'] },
+    { id: 'route', name: 'Route profile',
+      type: 'editor', fieldTypes: ['json'] },
   ],
   renderFieldExtension: (id, ctx) => render(
     <Canvas ctx={ctx}>
-      <BootRating
+      <RouteProfile
         value={get(ctx.formValues, ctx.fieldPath)}
         onChange={(v) =>
           ctx.setFieldValue(ctx.fieldPath, v)}

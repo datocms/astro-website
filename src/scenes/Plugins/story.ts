@@ -28,10 +28,25 @@ export const TRAIL = {
 } as const;
 
 /**
- * The field Difficulty: the editor of the plugin (renderFieldExtension),
- * five boot marks. The value is 3 of 5.
+ * The field Route: the editor of the plugin (renderFieldExtension) on a
+ * JSON field. It draws the elevation profile of the GPX file of the
+ * trail, and its numbers. `profile` is the elevation in m every 500 m,
+ * from La Flégère (1,877 m) to Lac Blanc (2,352 m) and back.
  */
-export const DIFFICULTY = { value: 3, of: 5, label: 'Moderate' } as const;
+export const ROUTE = {
+  label: 'Route',
+  profile: [
+    1877, 1905, 1960, 2010, 2050, 2040, 2110, 2170, 2230, 2300, 2352, 2330, 2280, 2220, 2140, 2090,
+    2050, 1990, 1940, 1900, 1877,
+  ],
+  stats: [
+    { value: TRAIL.distance, label: 'distance' },
+    { value: '↑ 485 m', label: 'ascent' },
+    { value: '↓ 485 m', label: 'descent' },
+    { value: '2,352 m', label: 'highest point' },
+  ],
+  replace: 'Replace GPX',
+} as const;
 
 /** The outlet above the fields (renderItemFormOutlet): the live page and two stats */
 export const OUTLET = {
@@ -113,6 +128,6 @@ export const STORY: EditorStory = {
   },
 };
 
-export const DESCRIPTION = `The record editor of DatoCMS on the trail “${RECORD_TITLE}” of the project ${PROJECT_NAME}, with the parts of the private plugin ${PLUGIN_NAME}, each with the name of its hook: the tab ${TAB.label} in the navigation bar (mainNavigationTabs); the button Publish (onBeforeItemsPublish); a strip above the fields, a pill ${OUTLET.live} and the URL ${OUTLET.url}, ${OUTLET.stats.map((stat) => `${stat.value} ${stat.label}`).join(', ')} and a button ${OUTLET.open} (renderItemFormOutlet); the field Difficulty with ${DIFFICULTY.value} boot marks of ${DIFFICULTY.of}, “${DIFFICULTY.label}” (renderFieldExtension); and the panel ${CONDITIONS.title} in the aside, ${CONDITIONS.rows.map((row) => `${row.title} ${row.value}`).join(', ')} (renderItemFormSidebarPanel). One part after the other gets the spotlight: the rest of the screen goes dark, and the part has a ring and the name of its hook.`;
+export const DESCRIPTION = `The record editor of DatoCMS on the trail “${RECORD_TITLE}” of the project ${PROJECT_NAME}, with the parts of the private plugin ${PLUGIN_NAME}, each with the name of its hook: the tab ${TAB.label} in the navigation bar (mainNavigationTabs); the button Publish (onBeforeItemsPublish); a strip above the fields, a pill ${OUTLET.live} and the URL ${OUTLET.url}, ${OUTLET.stats.map((stat) => `${stat.value} ${stat.label}`).join(', ')} and a button ${OUTLET.open} (renderItemFormOutlet); the field ${ROUTE.label} with the elevation profile of the trail, ${ROUTE.stats.map((stat) => `${stat.value} ${stat.label}`).join(', ')} and a button ${ROUTE.replace} (renderFieldExtension); and the panel ${CONDITIONS.title} in the aside, ${CONDITIONS.rows.map((row) => `${row.title} ${row.value}`).join(', ')} (renderItemFormSidebarPanel). One part after the other gets the spotlight: the rest of the screen goes dark, and the part has a ring and the name of its hook.`;
 
 export const LIST_DESCRIPTION = `The tab Configuration of DatoCMS for the project ${PROJECT_NAME}: the menu of the environment configuration with Plugins open, and the plugins of the project: AI Translations, SEO/Readability Analysis, ${PLUGIN_NAME} with the pill Private, and Web Previews, with the button Browse plugins.`;
