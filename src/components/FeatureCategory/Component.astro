@@ -61,10 +61,16 @@ const entries = Astro.props.entries.map((data) => {
         <li class={styles.entry} data-counted>
           <div class={styles.text}>
             <div class={styles.titleRow}>
-              <h3 class:list={[styles.entryTitle, 'title']}>{entry.emoji && <PixelEmoji emoji={entry.emoji} class={styles.emoji} />}{entry.title}</h3>
+              <h3 class:list={[styles.entryTitle, 'title']}>
+                {entry.emoji && <PixelEmoji emoji={entry.emoji} class={styles.emoji} />}
+                {entry.emoji && ' '}
+                {entry.title}
+              </h3>
               {entry.badge && <span class:list={[styles.badge, 'caption']}>{entry.badge}</span>}
             </div>
-            <p class:list={[styles.entryDescription, 'body']}><InlineParagraphs data={entry.description} /></p>
+            <p class:list={[styles.entryDescription, 'body']}>
+              <InlineParagraphs data={entry.description} />
+            </p>
           </div>
           {(entry.buttons.length > 0 || entry.screenshot) && (
             <div class={styles.actions}>
