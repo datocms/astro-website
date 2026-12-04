@@ -52,16 +52,25 @@ export const PRIMARY = 'Primary';
 export const release = (n: number) => `release-${n}`;
 
 /**
+ * A command on the pill: the command and its arguments, and the flags.
+ * The pill does not show the flags on phones: it is too wide with them.
+ */
+export type Command = { text: string; flags?: string };
+
+/**
  * The commands of a release, on the pill, in their order (the safe
  * deployment sequence of the CLI docs). `migrations:run` forks the
  * primary into the destination, then runs the migrations in it.
  */
 export const COMMANDS = {
-  lock: 'maintenance:on',
-  migrate: (name: string) => `migrations:run --destination=${name}`,
-  promote: (name: string) => `environments:promote ${name}`,
-  unlock: 'maintenance:off',
-};
+  lock: { text: 'maintenance:on' },
+  migrate: (name: string): Command => ({
+    text: 'migrations:run',
+    flags: `--destination=${name}`,
+  }),
+  promote: (name: string): Command => ({ text: `environments:promote ${name}` }),
+  unlock: { text: 'maintenance:off' },
+} satisfies Record<string, Command | ((name: string) => Command)>;
 
 /** The CLI before each command on the pill (not on phones: the pill is too wide there) */
 export const CLI = 'npx datocms';

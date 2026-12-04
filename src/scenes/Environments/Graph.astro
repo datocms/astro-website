@@ -197,7 +197,10 @@ const lockSlot = STILL.band.from + 0.5;
             <path d="M4 7.25 L6.25 9.5 L10 4.75"></path>
           </svg>
           <span
-            ><span class={styles.cli}>{CLI} </span><span data-command>{STILL.command}</span></span
+            ><span class={styles.cli}>{CLI} </span><span data-command>{STILL.command.text}</span
+            ><span class={styles.flags} data-flags
+              >{'flags' in STILL.command ? ` ${STILL.command.flags}` : ''}</span
+            ></span
           >
         </p>
       </div>
@@ -258,7 +261,7 @@ const lockSlot = STILL.band.from + 0.5;
     STEP,
     STILL,
   } from './story';
-  import type { Row } from './story';
+  import type { Command, Row } from './story';
   import { WebComponent } from '~/lib/WebComponent';
 
   const SVG = 'http://www.w3.org/2000/svg';
@@ -432,11 +435,12 @@ const lockSlot = STILL.band.from + 0.5;
        * A new command on the pill: the old command goes up and out.
        * After a gone pill (after maintenance:off) the new one only comes in.
        */
-      async command(text: string, wait: (ms: number) => Promise<void>): Promise<void> {
+      async command(command: Command, wait: (ms: number) => Promise<void>): Promise<void> {
         window.clearTimeout(this.hiding);
         const done = 'done' in this.pill.dataset;
         const update = () => {
-          this.$('[data-pill] [data-command]').textContent = text;
+          this.$('[data-pill] [data-command]').textContent = command.text;
+          this.$('[data-pill] [data-flags]').textContent = command.flags ? ` ${command.flags}` : '';
           delete this.pill.dataset.done;
         };
         if ('gone' in this.pill.dataset) {
