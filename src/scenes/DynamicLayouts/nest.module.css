@@ -15,7 +15,8 @@
  * grid), `--row-index` (its row in the tree), `--column` (the place of its
  * Feature in the row of the page), `--chars` (the length of its type) and
  * `--name-chars` (the length of its name). It gives the root `--widest`,
- * the right edge of the widest row of the tree.
+ * the right edge of the widest row of the tree, and `--rows`, the number
+ * of rows of the tree.
  *
  * A block shows its text two times: in its box on the page (`.content`),
  * and at the right of its row in the tree (`.value`). The texts of the
@@ -26,10 +27,9 @@
  * with no transition.
  *
  * Three widths of the box. To 399px: smaller rows and less space, thus the
- * seven rows of the tree go in the box of a phone and of a tablet, and no
- * texts of the blocks, because the box has no room for them at the right
- * of the tree. From 400px: higher rows, and the texts of the blocks. From
- * 460px: the sizes of the desktop.
+ * seven rows of the tree go in the box of a phone and of a tablet. A text
+ * that is too long for the box ends with an ellipsis. From 400px: higher
+ * rows. From 460px: the sizes of the desktop.
  */
 .nest {
   /* The time of the move of a block between its two places: MOVE in Nest.astro */
@@ -44,11 +44,12 @@
   --indent: var(--space-sm);
   /* The distance of a line of the tree from the left edge of its block */
   --stub: var(--space-3xs);
-  --inset: var(--space-3xs);
   --between: var(--space-3xs);
-  --label-pad: var(--space-3xs);
-  /* The height of a Button on the page */
-  --button: var(--row);
+  /* Small in a narrow box: the label of a Button fits in it */
+  --inset: var(--space-4xs);
+  --label-pad: var(--space-4xs);
+  /* The height of a Button on the page. With its text, a Button has two lines: its name and its label. */
+  --button: calc(var(--row) + 18px);
   /* The width of one letter of the mono font of a label: each letter of Geist Mono is 0.6em wide */
   --char: calc(var(--type-2xs) * 0.6);
   --pitch: calc(var(--row) + var(--gap));
@@ -69,13 +70,14 @@
   color: var(--text-on-inverse);
 }
 
-/* The box is higher: the rows are higher and more apart. With its text, a Button on the page has two lines: its name and its label. */
+/* The box is higher: the rows are higher and more apart */
 @container (min-width: 400px) {
   .nest {
     --head: 52px;
     --row: 26px;
     --gap: var(--space-3xs);
-    --button: calc(var(--row) + 18px);
+    --inset: var(--space-3xs);
+    --label-pad: var(--space-3xs);
   }
 }
 
@@ -92,10 +94,11 @@
   }
 }
 
-/* On phones the box of the fragment has no height of its own: the picture gives the height */
+/* On phones the box of the fragment has no height of its own: the picture gives the height. It is at least as high as the rows of the tree. */
 @media (max-width: 649px) {
   .nest {
     height: auto;
+    min-height: calc(var(--head) + var(--rows) * var(--pitch) - var(--gap) + var(--foot));
     aspect-ratio: 4 / 3;
   }
 }
@@ -262,8 +265,11 @@
 
 .button .content {
   top: calc(var(--row) - 6px);
+  right: var(--label-pad);
   left: var(--label-pad);
+  overflow: hidden;
   white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .nest[data-view='api'] .content {
@@ -275,17 +281,22 @@
  * The text of a block at the right of its row in the tree, on the surface
  * of the page. All the texts start in one column, after the widest row:
  * the `left` is from the left edge of the block, thus it takes off the
- * depth of the block. The text comes at the end of the move to the tree,
- * and goes at the start of the move to the page.
+ * depth of the block. The text stops at the right edge of the box (the
+ * box is the container, thus 100cqi is its width). The text comes at the
+ * end of the move to the tree, and goes at the start of the move to the
+ * page.
  */
 .value {
   position: absolute;
   top: 0;
   left: calc(var(--widest) + 2 * var(--label-pad) + var(--space-xs) - var(--depth) * var(--indent));
+  max-width: calc(100cqi - 2 * var(--pad) - var(--widest) - 2 * var(--label-pad) - var(--space-xs));
+  overflow: hidden;
   font-family: var(--font-sans);
   font-size: var(--type-xs);
   line-height: var(--row);
   white-space: nowrap;
+  text-overflow: ellipsis;
   color: var(--text-on-inverse-soft);
   opacity: 0;
   transition: opacity var(--diagram-fade) var(--diagram-ease-out);
@@ -294,13 +305,6 @@
 .nest[data-view='api'] .value {
   opacity: 1;
   transition: opacity var(--diagram-enter) var(--diagram-ease-out) calc(var(--nest-move) * 0.7);
-}
-
-@container (max-width: 399px) {
-  .content,
-  .value {
-    display: none;
-  }
 }
 
 /*
