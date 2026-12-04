@@ -51,6 +51,12 @@ const STORY: EditorStory = {
 };
 
 /**
+ * The width of the aside in px. The width of the kit (350px) is half of
+ * a narrow screen: the form must be the large column.
+ */
+const ASIDE_WIDTH = 300;
+
+/**
  * A field in the three states of the run: filled in English (`source`)
  * until the click on the Italian tab, empty in Italian until its job ends
  * (`at`), then filled in Italian.
@@ -118,6 +124,7 @@ export function TranslationsScene(options: EditorSceneOptions & { minWidth?: num
       story={STORY}
       sequence={AI_TRANSLATIONS_SEQUENCE}
       description={DESCRIPTION}
+      asideWidth={ASIDE_WIDTH}
       panels={
         <InfoAside.AiTranslations
           source={LOCALES[0].label}
