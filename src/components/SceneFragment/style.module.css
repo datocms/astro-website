@@ -180,7 +180,22 @@
  * (FeatureFragments).
  */
 .fill {
+  /* The room out of the box where a diagram can draw: its ping (--diagram-ping-grow in src/scenes/diagram/style.module.css, 6px) and the 1px of the ring */
+  --fragment-fill-room: 7px;
+
   background: var(--surface-default);
+}
+
+/*
+ * The clip of `fill` cuts only what goes more than --fragment-fill-room
+ * out of the box. Thus a part at the edge of the box shows its ring and
+ * its ping in full, with no room in the picture. A picture that is higher
+ * than the box is cut at the bottom, as before. The clip-path changes
+ * nothing in the layout.
+ */
+.fill .clip {
+  overflow: visible;
+  clip-path: inset(calc(-1 * var(--fragment-fill-room)));
 }
 
 .fill .surface {
