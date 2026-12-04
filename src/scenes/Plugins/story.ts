@@ -64,15 +64,14 @@ export const TAB = {
 
 /**
  * The hooks, in the order of the steps. Each step moves the spotlight to
- * the part of its hook; the rest step shows no tag and no spotlight. On
- * phones only the tags of `phone` show.
+ * the part of its hook; the rest step shows no tag and no spotlight.
  */
 export const HOOKS = {
-  tab: { name: 'mainNavigationTabs', phone: true },
-  publish: { name: 'onBeforeItemsPublish', phone: true },
-  outlet: { name: 'renderItemFormOutlet', phone: false },
-  field: { name: 'renderFieldExtension', phone: true },
-  panel: { name: 'renderItemFormSidebarPanel', phone: false },
+  tab: { name: 'mainNavigationTabs' },
+  publish: { name: 'onBeforeItemsPublish' },
+  outlet: { name: 'renderItemFormOutlet' },
+  field: { name: 'renderFieldExtension' },
+  panel: { name: 'renderItemFormSidebarPanel' },
 } as const;
 
 export type Hook = keyof typeof HOOKS;

@@ -60,11 +60,7 @@ type Place = 'belowStart' | 'belowCenter' | 'belowEnd' | 'aboveStart' | 'aboveEn
 function Mark({ hook, place }: { hook: Hook; place: Place }) {
   return (
     <span className={styles.ring} data-hook={hook}>
-      <span
-        className={`${diagram.pill} ${styles.tag}`}
-        data-place={place}
-        data-phone={HOOKS[hook].phone || undefined}
-      >
+      <span className={`${diagram.pill} ${styles.tag}`} data-place={place}>
         {HOOKS[hook].name}
       </span>
     </span>
