@@ -1,3 +1,5 @@
+import type { StructuredTextSlashMenuItem } from '@datocms/product-scenes';
+
 // The fake content of the feature page "Structured content". All the scenes,
 // the copy and the code snippets of the page use these words, thus the
 // visitor sees the same record in each picture. Do not change a text here
@@ -109,27 +111,26 @@ export const BODY: BodyNode[] = [
   { kind: 'tip', ...TIP_BLOCK, text: TIP_TEXT },
 ];
 
-export type SlashMenuItem = { icon?: string; label: string; group: string };
-
 /**
  * The slash menu of the Body field, as the cms lists it (SlashPanel of the
  * structured text editor): first the blocks of the field, then the models
  * of the inline records, then the formats. The labels are the English
  * texts of the cms, the groups are the kinds of the kit (it gives them the
- * titles of the cms). The Body field allows the headings 2 and 3.
+ * titles of the cms). The Body field allows the headings 2 and 3. A block
+ * or a model shows its emoji, and a format shows the icon of the format.
  */
-export const SLASH_MENU_ITEMS: SlashMenuItem[] = [
-  { icon: GALLERY_BLOCK.icon, label: GALLERY_BLOCK.name, group: 'blocks' },
-  { icon: TIP_BLOCK.icon, label: TIP_BLOCK.name, group: 'blocks' },
-  { icon: CAFE_RECORD.icon, label: CAFE_RECORD.model, group: 'inlineItems' },
-  { label: 'Paragraph', group: 'formatting' },
-  { label: 'Heading 2', group: 'formatting' },
-  { label: 'Heading 3', group: 'formatting' },
-  { label: 'Numbered list', group: 'formatting' },
-  { label: 'Bulleted list', group: 'formatting' },
-  { label: 'Quote', group: 'formatting' },
-  { label: 'Code block', group: 'formatting' },
-  { label: 'Horizontal rule', group: 'formatting' },
+export const SLASH_MENU_ITEMS: StructuredTextSlashMenuItem[] = [
+  { icon: { emoji: GALLERY_BLOCK.icon }, label: GALLERY_BLOCK.name, group: 'blocks' },
+  { icon: { emoji: TIP_BLOCK.icon }, label: TIP_BLOCK.name, group: 'blocks' },
+  { icon: { emoji: CAFE_RECORD.icon }, label: CAFE_RECORD.model, group: 'inlineItems' },
+  { icon: { format: 'paragraph' }, label: 'Paragraph', group: 'formatting' },
+  { icon: { format: 'heading2' }, label: 'Heading 2', group: 'formatting' },
+  { icon: { format: 'heading3' }, label: 'Heading 3', group: 'formatting' },
+  { icon: { format: 'numberedList' }, label: 'Numbered list', group: 'formatting' },
+  { icon: { format: 'bulletedList' }, label: 'Bulleted list', group: 'formatting' },
+  { icon: { format: 'blockquote' }, label: 'Quote', group: 'formatting' },
+  { icon: { format: 'code' }, label: 'Code block', group: 'formatting' },
+  { icon: { format: 'thematicBreak' }, label: 'Horizontal rule', group: 'formatting' },
 ];
 
 // The fragments of the page. Each fragment has a short text of its own, thus
