@@ -1,4 +1,5 @@
 ---
+import type { DevControl } from './index';
 import styles from './style.module.css';
 
 interface Props {
@@ -6,9 +7,13 @@ interface Props {
   name: string;
   /** The props of the component. A prop with no value does not show. */
   config: Record<string, unknown>;
+  /** The file and the line of the tag of the component, for example `src/scenes/Video/Chapter.astro:34`. */
+  source?: string | undefined;
+  /** The props that you can change on the page (development only). */
+  controls?: DevControl[];
 }
 
-const { name, config } = Astro.props;
+const { name, config, source, controls = [] } = Astro.props;
 
 const format = (value: unknown): string =>
   value && typeof value === 'object'
@@ -18,8 +23,9 @@ const format = (value: unknown): string =>
         .join(', ')} }`
     : String(value);
 
+const controlKeys = new Set(controls.map((control) => control.key));
 const lines = Object.entries(config)
-  .filter(([, value]) => value !== undefined)
+  .filter(([key, value]) => value !== undefined && !controlKeys.has(key))
   .map(([key, value]) => `${key}: ${format(value)}`);
 ---
 
@@ -28,14 +34,125 @@ const lines = Object.entries(config)
   Development only: a tag at the top right corner of the parent shows the
   props of the component. The tag shows when the pointer is on the parent,
   and the props show when the pointer is on the tag. The parent must have
-  a position.
+  a position. A field of `controls` changes a custom property of the parent,
+  and "Copy" copies the props with their new values.
 */
 }
 {
   import.meta.env.DEV && (
-    <div class={styles.devConfig} tabindex="0" data-dev-config data-datocms-nomd>
+    <dev-config
+      class:list={[styles.devConfig, 'surfacePage']}
+      data-name={name}
+      data-source={source}
+      tabindex="0"
+      data-dev-config
+      data-datocms-nomd
+    >
       <span class={styles.tag}>{name}</span>
-      <pre class={styles.tooltip}>{lines.join('\n')}</pre>
-    </div>
+      <div class={styles.tooltip}>
+        {lines.length > 0 && <pre class={styles.lines}>{lines.join('\n')}</pre>}
+        {controls.length > 0 && (
+          <div class={styles.controls}>
+            {controls.map((control) => (
+              <label class={styles.control}>
+                <span>{control.key}</span>
+                <input
+                  type="number"
+                  data-key={control.key}
+                  data-css-var={control.cssVar}
+                  data-unit={control.unit ?? ''}
+                  data-initial={control.value ?? ''}
+                  data-default={control.defaultValue ?? ''}
+                  value={control.value ?? ''}
+                  placeholder={control.placeholder?.toString()}
+                  min={control.min}
+                  max={control.max}
+                  step={control.step ?? 0.05}
+                />
+              </label>
+            ))}
+            <div class={styles.actions}>
+              <button type="button" data-copy>
+                Copy
+              </button>
+              <button type="button" data-reset>
+                Reset
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </dev-config>
   )
 }
+
+<script>
+  import { WebComponent } from '~/lib/WebComponent';
+
+  // Vite removes this code from the production build.
+  if (import.meta.env.DEV) {
+    customElements.define(
+      'dev-config',
+      class extends WebComponent {
+        parsedCallback() {
+          const inputs = this.$$<HTMLInputElement>('input[data-css-var]');
+          if (inputs.length === 0) return;
+
+          const target = this.parentElement;
+          if (!target) return;
+
+          const apply = (input: HTMLInputElement) => {
+            const { cssVar, unit } = input.dataset;
+            if (!cssVar) return;
+            if (input.value === '') {
+              target.style.removeProperty(cssVar);
+            } else {
+              target.style.setProperty(cssVar, `${input.value}${unit ?? ''}`);
+            }
+            // The tag stays visible while a value is not the value of the source.
+            const changed = inputs.some((field) => field.value !== (field.dataset.initial ?? ''));
+            this.toggleAttribute('data-changed', changed);
+          };
+
+          for (const input of inputs) {
+            this.on(input, 'input', () => apply(input));
+          }
+
+          this.on(this.$('[data-reset]'), 'click', () => {
+            for (const input of inputs) {
+              input.value = input.dataset.initial ?? '';
+              apply(input);
+            }
+          });
+
+          const copy = this.$<HTMLButtonElement>('[data-copy]');
+          this.on(copy, 'click', async () => {
+            const isDefault = (input: HTMLInputElement, value: string) =>
+              value === '' || value === input.dataset.default;
+            const props = inputs
+              .filter((input) => !isDefault(input, input.value))
+              .map((input) => `${input.dataset.key}={${input.value}}`)
+              .join(' ');
+            // A prop that the source sets, and that is now at its default, goes away.
+            const removed = inputs
+              .filter(
+                (input) =>
+                  isDefault(input, input.value) && !isDefault(input, input.dataset.initial ?? ''),
+              )
+              .map((input) => input.dataset.key);
+            const { name, source } = this.dataset;
+            const text = [
+              `${source ?? 'unknown file'}: <${name}> ${props}`.trim(),
+              removed.length > 0 && `(remove ${removed.join(', ')})`,
+            ]
+              .filter(Boolean)
+              .join(' ');
+            await navigator.clipboard.writeText(text);
+            copy.textContent = 'Copied';
+            setTimeout(() => (copy.textContent = 'Copy'), 1200);
+          });
+        }
+      },
+    );
+  }
+</script>

@@ -85,6 +85,41 @@ function pxvHeaders(): Plugin {
 }
 
 /*
+ * Development only: the file and the line of each <SceneFragment> and
+ * <SceneFrame> tag in a .astro file. The plugin adds the prop `devSource`
+ * to the tag, and the DevConfig of the component copies it with the props,
+ * thus an agent knows which tag to change.
+ */
+const ROOT_DIR = fileURLToPath(new URL('./', import.meta.url));
+const DEV_SOURCE_TAGS = /<(SceneFragment|SceneFrame)(?=[\s>])/g;
+
+function devSource(): Plugin {
+  return {
+    name: 'dev-source',
+    apply: 'serve',
+    enforce: 'pre',
+    transform: {
+      // Before the transform of Astro, which compiles the file.
+      order: 'pre',
+      handler(code, id) {
+        if (!id.endsWith('.astro') || !id.startsWith(ROOT_DIR)) return null;
+        // Only the template: the frontmatter can have `<SceneFrame` in a type.
+        const frontmatterEnd = code.startsWith('---') ? code.indexOf('\n---', 3) + 4 : 0;
+        const template = code.slice(frontmatterEnd);
+        if (!/<(SceneFragment|SceneFrame)[\s>]/.test(template)) return null;
+        const file = id.slice(ROOT_DIR.length);
+        const lineOffset = code.slice(0, frontmatterEnd).split('\n').length - 1;
+        const tagged = template.replace(DEV_SOURCE_TAGS, (tag, _name, offset: number) => {
+          const line = lineOffset + template.slice(0, offset).split('\n').length;
+          return `${tag} devSource="${file}:${line}"`;
+        });
+        return { code: code.slice(0, frontmatterEnd) + tagged, map: null };
+      },
+    },
+  };
+}
+
+/*
  * The CSS of the scene kit for each page (src/lib/sceneKitCss.ts).
  *
  * A page under src/pages/ that shows a scene imports
@@ -465,6 +500,7 @@ export default defineConfig({
       // Before cssLayers: it prunes the file of the kit, then cssLayers puts
       // it in the layer "vendor".
       sceneKitCss(),
+      devSource(),
       cssLayers(),
       pxvHeaders(),
       // Stop the build when a client JS chunk that a page loads immediately is

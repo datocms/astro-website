@@ -9,6 +9,8 @@ interface Common {
   /** Without a theme, the section inherits the theme of its parent. */
   theme?: Theme;
   id?: string;
+  /** Development only: the file and the line of the tag. The plugin `dev-source` of astro.config.ts sets it. */
+  devSource?: string;
 }
 
 /** The props of a preset that shows a screen: the frame has a height and cuts the screen. */
@@ -144,7 +146,41 @@ const style = `--scene-frame-height: ${height}px; --scene-frame-phone-height: ${
     </div>
     <DevConfig
       name="SceneFrame"
+      source={Astro.props.devSource}
       config={{ preset, height, phoneHeightVw, tabletHeightVw, zoom, cutEnd }}
+      controls={[
+        {
+          key: 'zoom',
+          cssVar: '--scene-frame-zoom',
+          value: zoom,
+          defaultValue: DEFAULT_ZOOM[preset],
+        },
+        {
+          key: 'height',
+          cssVar: '--scene-frame-height',
+          value: height,
+          defaultValue: 0,
+          unit: 'px',
+          step: 10,
+        },
+        {
+          key: 'phoneHeightVw',
+          cssVar: '--scene-frame-phone-height',
+          value: phoneHeightVw,
+          defaultValue: 70,
+          unit: 'vw',
+          step: 1,
+        },
+        {
+          key: 'tabletHeightVw',
+          cssVar: '--scene-frame-tablet-height',
+          value: tabletHeightVw,
+          defaultValue: 64,
+          unit: 'vw',
+          step: 1,
+        },
+        { key: 'cutEnd', cssVar: '--scene-frame-cut-end', value: cutEnd, unit: 'px', step: 10 },
+      ]}
     />
   </div>
   <slot name="caption" />

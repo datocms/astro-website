@@ -6,6 +6,8 @@ import styles from './style.module.css';
 interface Common {
   /** The slot of FeatureFragments, for example `visual-0`. */
   slot?: string;
+  /** Development only: the file and the line of the tag. The plugin `dev-source` of astro.config.ts sets it. */
+  devSource?: string;
 }
 
 /**
@@ -162,6 +164,7 @@ const vars = [
   </div>
   <DevConfig
     name="SceneFragment"
+    source={Astro.props.devSource}
     config={{
       fit,
       zoom,
@@ -171,5 +174,16 @@ const vars = [
       height,
       phoneHeight,
     }}
+    controls={fit === 'scale'
+      ? [
+          { key: 'zoom', cssVar: '--fragment-zoom', value: zoom, placeholder: 1 },
+          {
+            key: 'phoneZoom',
+            cssVar: '--fragment-phone-zoom',
+            value: phoneZoom,
+            placeholder: zoom ?? 1,
+          },
+        ]
+      : undefined}
   />
 </div>

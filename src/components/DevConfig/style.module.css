@@ -1,8 +1,13 @@
 /*
+ * The tag is on the page ground (the class `surfacePage`), also in an
+ * inverse or accent section, thus its text and its fields are legible on
+ * every ground and in both schemes.
+ *
  * The tag shows only when the pointer is on the parent or when the tag
  * has the focus, thus the screenshots of the scenes do not change.
  */
 .devConfig {
+  display: block;
   position: absolute;
   top: var(--space-xs);
   right: var(--space-xs);
@@ -15,7 +20,8 @@
 
 :hover > .devConfig,
 .devConfig:focus-visible,
-.devConfig:focus-within {
+.devConfig:focus-within,
+.devConfig[data-changed] {
   opacity: 1;
 }
 
@@ -34,6 +40,7 @@
   top: calc(100% + var(--space-4xs));
   right: 0;
   display: none;
+  width: max-content;
   margin: 0;
   padding: var(--space-xs) var(--space-sm);
   border-radius: var(--radius-sm);
@@ -41,10 +48,69 @@
   background: var(--surface-default);
   color: var(--text-primary);
   font: inherit;
-  white-space: pre;
+}
+
+/* A bridge over the gap between the tag and the tooltip: the pointer can go to the fields. */
+.tooltip::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--space-4xs)) 0 100%;
 }
 
 .devConfig:hover .tooltip,
-.devConfig:focus-visible .tooltip {
+.devConfig:focus-visible .tooltip,
+.devConfig:focus-within .tooltip {
   display: block;
+}
+
+.lines {
+  margin: 0;
+  font: inherit;
+  white-space: pre;
+}
+
+.controls {
+  display: grid;
+  gap: var(--space-4xs);
+}
+
+.lines + .controls {
+  margin-top: var(--space-xs);
+}
+
+.control {
+  display: grid;
+  grid-template-columns: 1fr 6em;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.control input {
+  width: 100%;
+  padding: var(--space-5xs) var(--space-4xs);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.control input::placeholder {
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-4xs);
+  margin-top: var(--space-4xs);
+}
+
+.actions button {
+  padding: var(--space-5xs) var(--space-3xs);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
 }
