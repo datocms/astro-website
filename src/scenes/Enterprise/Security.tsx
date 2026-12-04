@@ -57,7 +57,11 @@ export function AuditLogScene({
       height={height}
     >
       <AuditLog
-        events={AUDIT_LOG.map((event) => ({ ...event, actor: { ...event.actor } }))}
+        // Give the name of the actor, not the email. With an email and no
+        // image, the kit asks Gravatar for the picture. The fake addresses
+        // give 404, and the scene has no client JS to show the face
+        // instead, thus the browser shows a broken image.
+        events={AUDIT_LOG.map((event) => ({ ...event, actor: { name: event.actor.name } }))}
         columns={COLUMNS}
       />
     </Scene>
