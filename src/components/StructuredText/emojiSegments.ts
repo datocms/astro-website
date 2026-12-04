@@ -16,8 +16,8 @@ const EMOJI = /\p{RGI_Emoji}/gv;
 const SKIN_TONE = /[\u{1f3fb}-\u{1f3ff}]/gu;
 
 /**
- * Gets the emoji to draw. Most emojis with a skin tone have no drawing:
- * they use the drawing of the emoji without the tone.
+ * Gets the emoji to draw. A few emojis with a skin tone have no drawing
+ * (👯🏽): they use the drawing of the emoji without the tone.
  */
 function drawnEmoji(emoji: string): string | undefined {
   if (pixelEmojiDrawing(emoji)) return emoji;

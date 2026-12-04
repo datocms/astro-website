@@ -25,11 +25,20 @@ describe('emojiSegments', () => {
       { type: 'emoji', value: '❤️', drawn: '❤️' },
       { type: 'text', value: ' b' },
     ]);
-    expect(emojiSegments('🇮🇹')).toEqual([{ type: 'emoji', value: '🇮🇹', drawn: '🇮🇹' }]);
+    expect(emojiSegments('🧑‍💻')).toEqual([{ type: 'emoji', value: '🧑‍💻', drawn: '🧑‍💻' }]);
   });
 
-  it('draws an emoji with a skin tone as the emoji without the tone', () => {
-    expect(emojiSegments('👍🏽')).toEqual([{ type: 'emoji', value: '👍🏽', drawn: '👍' }]);
+  it('keeps an emoji without a drawing in the text', () => {
+    // The set has no flags.
+    expect(emojiSegments('Made in 🇮🇹')).toEqual([{ type: 'text', value: 'Made in 🇮🇹' }]);
+  });
+
+  it('draws an emoji with a skin tone with its own drawing', () => {
+    expect(emojiSegments('👍🏽')).toEqual([{ type: 'emoji', value: '👍🏽', drawn: '👍🏽' }]);
+  });
+
+  it('draws an emoji with a skin tone and no drawing as the emoji without the tone', () => {
+    expect(emojiSegments('👯🏽')).toEqual([{ type: 'emoji', value: '👯🏽', drawn: '👯' }]);
   });
 
   it('keeps digits and symbols of text as text', () => {
