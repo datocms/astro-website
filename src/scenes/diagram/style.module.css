@@ -30,9 +30,11 @@
  * - `.photo`: a photo or a video thumb in a diagram. It has a soft shadow,
  *   not a ring: a ring around a photo makes it look like a box;
  * - `.change`: an item that a change can touch. `data-changed` gives it
- *   the ring and the tint of the accent, `data-ping` one ring that grows
- *   and fades, `data-leave` the removal, `data-enter` the start of the
- *   arrival (src/lib/motion/diagramLoop.ts `arrive`).
+ *   the ring and the tint of the accent (a pill keeps its surface, and
+ *   its ring is out of it), `data-ping` one ring that grows by
+ *   --diagram-ping-grow and fades (the same px on each side of each item,
+ *   small or wide), `data-leave` the removal, `data-enter` the start of
+ *   the arrival (src/lib/motion/diagramLoop.ts `arrive`).
  *
  * The specificity: the base rules of the parts that a scene changes
  * (`.root`, `.pill`, `.panel`, `.panelLabel`, `.change`) are in `:where()`,
@@ -62,6 +64,8 @@
   --diagram-travel: 1s;
   --diagram-draw: 0.6s;
   --diagram-ping: 0.72s;
+  /* The distance of the ping from its item at its end, the same for each item */
+  --diagram-ping-grow: 6px;
   --diagram-settle: 1s;
   /* The swap of a thing for the next one: slower than an arrival, the eye follows two moves */
   --diagram-swap-time: 0.8s;
@@ -376,9 +380,16 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 0 0 1px var(--text-on-inverse);
+  outline: 1px solid var(--diagram-ping-color, var(--text-on-inverse));
+  outline-offset: 0;
   opacity: 0;
   pointer-events: none;
+/*
+ * The ping: an outline that goes out from the edge of the item by
+ * --diagram-ping-grow. An outline follows the radius of the item, thus
+ * the ring keeps the shape of the item, and its line keeps 1px. A scene
+ * sets a softer ring with --diagram-ping-color.
+ */
 }
 
 .change[data-ping]::after {
@@ -388,12 +399,12 @@
 @keyframes ping {
   from {
     opacity: 0.5;
-    scale: 1;
+    outline-offset: 0;
   }
 
   to {
     opacity: 0;
-    scale: var(--diagram-ping-scale, 1.6);
+    outline-offset: var(--diagram-ping-grow);
   }
 }
 
