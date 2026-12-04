@@ -1099,6 +1099,9 @@ export type GlossaryEntry = ItemTypeDefinition<
     description: {
       type: 'structured_text';
     };
+    link: {
+      type: 'link';
+    };
     url: {
       type: 'string';
     };
