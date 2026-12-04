@@ -370,11 +370,25 @@
     background-color var(--diagram-fade) var(--diagram-ease-out);
 }
 
+/* A pill keeps its solid surface. Its ring is out of it, after a gap of the surface of the diagram: a ring on its edge does not show on its surface. The pill class gives the rule more specificity than the state above: keep it. */
+.pill.change[data-changed] {
+  background-color: var(--text-on-inverse-strong);
+  box-shadow:
+    0 0 0 2px var(--surface-inverse),
+    0 0 0 3px var(--text-on-inverse);
+}
+
 /* A panel is on the tracks: its tint has no transparency, thus the tracks under it do not show */
 .panel.change[data-changed] {
   background-color: color-mix(in oklab, var(--text-on-inverse) 8%, var(--surface-inverse));
 }
 
+/*
+ * The ping: an outline that goes out from the edge of the item by
+ * --diagram-ping-grow. An outline follows the radius of the item, thus
+ * the ring keeps the shape of the item, and its line keeps 1px. A scene
+ * sets a softer ring with --diagram-ping-color.
+ */
 :where(.change)::after {
   content: '';
   position: absolute;
@@ -384,12 +398,6 @@
   outline-offset: 0;
   opacity: 0;
   pointer-events: none;
-/*
- * The ping: an outline that goes out from the edge of the item by
- * --diagram-ping-grow. An outline follows the radius of the item, thus
- * the ring keeps the shape of the item, and its line keeps 1px. A scene
- * sets a softer ring with --diagram-ping-color.
- */
 }
 
 .change[data-ping]::after {

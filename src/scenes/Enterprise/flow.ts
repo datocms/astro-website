@@ -7,10 +7,22 @@ import { WebComponent } from '~/lib/WebComponent';
 // shows its final state, and a loop never starts.
 
 /**
+ * A part that the event touches: it gets the ring and the tint of a
+ * change, and one ping. The ring and the tint stay until the end of the
+ * event. Each part of a diagram gets the same highlight: a panel, a pill
+ * or a chip.
+ */
+const touch = async (node: HTMLElement) => {
+  node.dataset.changed = '';
+  replay(node, 'ping');
+  await sleep(DIAGRAM_MS.ping);
+};
+
+/**
  * The parts `[data-node]` in their order, and between two of them a link
- * `[data-link]` (an svg with a pulse). One event: a part gets its ring (a
- * panel gets its tint too), the pulse goes along the link to the next
- * part, and the next part gets its ring. A diagram with a way back has
+ * `[data-link]` (an svg with a pulse). One event: a part gets its ring,
+ * the pulse goes along the link to the next part, and the next part gets
+ * its ring. A diagram with a way back has
  * links `[data-back]`: after the last part, the pulses go up, and each part
  * gets its ring again. At the end the tints fade.
  */
@@ -22,12 +34,6 @@ export class FlowDiagram extends WebComponent {
 
     const clear = () => {
       for (const node of nodes) delete node.dataset.changed;
-    };
-
-    const touch = async (node: HTMLElement) => {
-      if ('tint' in node.dataset) node.dataset.changed = '';
-      replay(node, 'ping');
-      await sleep(DIAGRAM_MS.ping);
     };
 
     const event = async (live: Live) => {
@@ -59,11 +65,11 @@ export class FlowDiagram extends WebComponent {
 }
 
 /**
- * The schedule `[data-source]` starts an export: a pulse goes down to the
- * archive. The parts of the export `[data-part]` work one after the other,
- * each with the working mark, then the check. Then a pulse goes to the
- * bucket `[data-node]`, which gets its ring. The still has all the parts
- * done.
+ * The schedule `[data-source]` gets its ring and starts an export: a pulse
+ * goes down to the archive. The parts of the export `[data-part]` work one
+ * after the other, each with the working mark, then the check and its
+ * ring. Then a pulse goes to the bucket `[data-node]`, which gets its
+ * ring. At the end the rings fade. The still has all the parts done.
  */
 export class ArchiveDiagram extends WebComponent {
   parsedCallback() {
@@ -73,6 +79,7 @@ export class ArchiveDiagram extends WebComponent {
     const [down, out] = this.$$<SVGElement>('[data-link]');
 
     const clear = () => {
+      for (const node of [source, ...parts, bucket]) delete node.dataset.changed;
       for (const part of parts) {
         delete part.dataset.done;
         delete part.dataset.working;
@@ -80,8 +87,7 @@ export class ArchiveDiagram extends WebComponent {
     };
 
     const event = async (live: Live) => {
-      replay(source, 'ping');
-      await sleep(DIAGRAM_MS.ping);
+      await touch(source);
       if (!live()) return;
       replay(down!, 'pulse');
       await sleep(DIAGRAM_MS.travel);
@@ -92,6 +98,7 @@ export class ArchiveDiagram extends WebComponent {
         if (!live()) return;
         delete part.dataset.working;
         part.dataset.done = '';
+        part.dataset.changed = '';
         replay(part, 'ping');
       }
       await sleep(DIAGRAM_MS.pop);
@@ -99,8 +106,12 @@ export class ArchiveDiagram extends WebComponent {
       replay(out!, 'pulse');
       await sleep(DIAGRAM_MS.travel);
       if (!live()) return;
-      replay(bucket, 'ping');
-      await sleep(DIAGRAM_MS.hold + DIAGRAM_MS.settle);
+      await touch(bucket);
+      if (!live()) return;
+      await sleep(DIAGRAM_MS.hold);
+      if (!live()) return;
+      for (const node of [source, ...parts, bucket]) delete node.dataset.changed;
+      await sleep(DIAGRAM_MS.settle);
       if (!live()) return;
       clear();
       await sleep(DIAGRAM_MS.settle);
