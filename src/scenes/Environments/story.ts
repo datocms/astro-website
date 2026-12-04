@@ -14,8 +14,7 @@ export const STEP = 44;
 /** The px from the dot of the newest slot to the right edge of the graph */
 export const PAD = 16;
 
-/** The height of the graph, and the y of each row */
-export const HEIGHT = 300;
+/** The y of each row */
 export const ROW_Y: Record<Row, number> = { 0: 110, 1: 240 };
 
 /**
@@ -24,6 +23,9 @@ export const ROW_Y: Record<Row, number> = { 0: 110, 1: 240 };
  * the primary, and the sandboxes stay open.
  */
 export const BAND = 46;
+
+/** The height of the graph: it ends at the bottom edge of the band of the row 1 */
+export const HEIGHT = ROW_Y[1] + BAND;
 
 /** The y of the label of the band, in the strip of `row`, at the side away from the other row: the fork curve is between the rows */
 export const bandLabelY = (row: Row) => (row === 0 ? ROW_Y[0] - BAND + 18 : ROW_Y[1] + BAND - 10);
