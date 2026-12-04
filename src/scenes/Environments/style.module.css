@@ -239,14 +239,22 @@
 /*
  * The refs: at the right end of each lane, the name of the environment
  * and, in the row of the primary, the ref "Primary". The column has the
- * space of a name of 11 characters (release-10) and of the ref, thus the
- * ref can go to the other row.
+ * space of a name of 10 characters (release-10). From 768px it also has
+ * the space of the ref after the name, thus the ref can go to the other
+ * row. On a phone the ref is above the name, thus the column ends at the
+ * name.
  */
 .canvas {
   --ref-height: 22px;
   --ref-gap: var(--space-sm);
   --primary-width: 66px;
-  --refs: calc(var(--ref-gap) + 11ch + var(--ref-gap) + var(--primary-width));
+  --refs: calc(var(--ref-gap) + 10ch);
+}
+
+@media (min-width: 768px) {
+  .canvas {
+    --refs: calc(var(--ref-gap) + 10ch + var(--ref-gap) + var(--primary-width));
+  }
 }
 
 .ref {
@@ -282,15 +290,16 @@
 }
 
 /*
- * The ref "Primary": a small pill after the name of the primary, which
- * goes to the row of the new primary. The names are in the mono font,
- * thus a name of --chars characters is --chars ch wide (in the font of
- * the canvas: the label inside has its own font).
+ * The ref "Primary": a small pill that goes to the row of the new primary.
+ * On a phone it is above the name: the column of the refs has no space for
+ * it after the name. From 768px it is after the name. The names are in the
+ * mono font, thus a name of --chars characters is --chars ch wide (in the
+ * font of the canvas: the label inside has its own font).
  */
 .primary {
   position: absolute;
-  top: calc(var(--row-0) - var(--ref-height) / 2);
-  left: calc(100% - var(--refs) + var(--ref-gap) + var(--chars) * 1ch + var(--ref-gap));
+  top: calc(var(--row-0) - var(--ref-height) * 1.5 - var(--space-3xs));
+  left: calc(100% - var(--refs) + var(--ref-gap));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -304,6 +313,13 @@
   transition:
     translate var(--diagram-travel) var(--diagram-ease-in-out),
     left var(--diagram-travel) var(--diagram-ease-in-out);
+}
+
+@media (min-width: 768px) {
+  .primary {
+    top: calc(var(--row-0) - var(--ref-height) / 2);
+    left: calc(100% - var(--refs) + var(--ref-gap) + var(--chars) * 1ch + var(--ref-gap));
+  }
 }
 
 .primaryLabel {
