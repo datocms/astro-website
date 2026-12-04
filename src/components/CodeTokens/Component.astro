@@ -1,0 +1,30 @@
+---
+import type { HighlightedToken } from '~/lib/code/highlight';
+import styles from './style.module.css';
+
+/*
+ * The tokens of one highlighted line of code, each in a span. Only the
+ * spans keep their spaces (`white-space: pre`). Thus the code around them
+ * (the pre, the lines) uses `white-space: nowrap`, and the line breaks and
+ * indents of the template do not show, whatever Prettier writes. Each
+ * span gets its text with `set:text`: no white space of the template is
+ * inside a span.
+ */
+interface Props {
+  tokens: HighlightedToken[];
+  /** No token gets a colour of its own: the line takes one colour. */
+  plain?: boolean;
+}
+
+const { tokens, plain = false } = Astro.props;
+---
+
+{
+  tokens.map((token) => (
+    <span
+      class={styles.token}
+      style={token.color && !plain ? `color: ${token.color}` : undefined}
+      set:text={token.text}
+    />
+  ))
+}

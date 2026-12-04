@@ -178,6 +178,7 @@ The attributes that control the conversion:
 - `data-datocms-link-text` on a part of a large link keeps only that part in the link.
 - `data-datocms-subline` moves the muted run of a headline out of the heading.
 - `data-compare-product="Name"` on a `dd` gives `**Name:** text`.
+- `data-datocms-code-line` on each line of a code block in a `<pre>` (`CodeSnippetPreview`) gives one line of the fenced block for each element, without the white space of the template.
 
 To check a change, compare the `.md` of the page with `https://www.datocms.com/<path>.md`.
 

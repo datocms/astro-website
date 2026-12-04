@@ -1,4 +1,5 @@
 ---
+import { CodeTokens } from '~/components/CodeTokens';
 import { highlight } from '~/lib/code/highlight';
 import { CWD, DESCRIPTION, FILES, INSTALL, PROMPT, STEPS, WORK } from './story';
 import styles from './style.module.css';
@@ -126,13 +127,7 @@ const last = WORK[WORK.length - 1]!;
               >
                 <span class={styles.number}>{i + 1}</span>
                 <span>
-                  {tokens.map((token) =>
-                    token.color ? (
-                      <span style={`color: ${token.color}`}>{token.text}</span>
-                    ) : (
-                      token.text
-                    ),
-                  )}
+                  <CodeTokens tokens={tokens} />
                 </span>
               </span>
             ))}

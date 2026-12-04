@@ -1,6 +1,7 @@
 ---
 import symbol from '~/assets/logo/symbol.svg?raw';
 import { AppWindow } from '~/components/AppWindow';
+import { CodeTokens } from '~/components/CodeTokens';
 import { liveBlogCode } from '~/data/developers-code';
 import type { CodeTab } from '~/components/CodeSnippetPreview';
 import { highlight } from '~/lib/code/highlight';
@@ -107,9 +108,7 @@ const code = {
       {
         code.before.map((tokens) => (
           <span class={styles.codeLine}>
-            {tokens.map((token) =>
-              token.color ? <span style={`color: ${token.color}`}>{token.text}</span> : token.text,
-            )}
+            <CodeTokens tokens={tokens} />
           </span>
         ))
       }
@@ -117,13 +116,7 @@ const code = {
         {
           code.hook.map((tokens) => (
             <span class={styles.codeLine}>
-              {tokens.map((token) =>
-                token.color ? (
-                  <span style={`color: ${token.color}`}>{token.text}</span>
-                ) : (
-                  token.text
-                ),
-              )}
+              <CodeTokens tokens={tokens} />
             </span>
           ))
         }
@@ -131,9 +124,7 @@ const code = {
       {
         code.after.map((tokens) => (
           <span class={styles.codeLine}>
-            {tokens.map((token) =>
-              token.color ? <span style={`color: ${token.color}`}>{token.text}</span> : token.text,
-            )}
+            <CodeTokens tokens={tokens} />
           </span>
         ))
       }

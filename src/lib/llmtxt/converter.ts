@@ -372,6 +372,8 @@ function cleanContent(content: HTMLElement): void {
     });
   });
 
+  normalizeCodeLines(content);
+
   // Fix expressive-code line breaks: each .ec-line div should become a separate line
   // Add a newline marker after each code line div before removing gutters
   const codeLines = content.querySelectorAll('.ec-line');
@@ -410,6 +412,37 @@ function cleanContent(content: HTMLElement): void {
   content.querySelectorAll('[aria-hidden="true"]').forEach((element) => {
     element.replaceWith(content.ownerDocument.createTextNode(' '));
   });
+}
+
+/**
+ * Make the text of a code block whose lines have `data-datocms-code-line`
+ * (`CodeTokens`). The browser does not show the white space of the
+ * template in these blocks (CSS), but the text of the block has it. Thus,
+ * in such a block, remove each text node of only white space with a line
+ * break in it: the code is split into lines, thus no token has a line
+ * break. Then remove the line numbers (aria-hidden) and end each line
+ * with a line break.
+ */
+function normalizeCodeLines(content: HTMLElement): void {
+  const doc = content.ownerDocument;
+  for (const pre of content.querySelectorAll('pre')) {
+    const lines = pre.querySelectorAll('[data-datocms-code-line]');
+    if (lines.length === 0) continue;
+
+    const walker = doc.createTreeWalker(pre, 4 /* NodeFilter.SHOW_TEXT */);
+    const template: Node[] = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (/^\s*\n\s*$/.test(node.textContent ?? '')) {
+        template.push(node);
+      }
+    }
+    for (const node of template) node.parentNode?.removeChild(node);
+
+    for (const line of lines) {
+      line.querySelectorAll('[aria-hidden="true"]').forEach((element) => element.remove());
+      line.appendChild(doc.createTextNode('\n'));
+    }
+  }
 }
 
 /**

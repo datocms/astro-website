@@ -1,5 +1,6 @@
 ---
 import { AppWindow } from '~/components/AppWindow';
+import { CodeTokens } from '~/components/CodeTokens';
 import { componentsCode } from '~/data/media-code';
 import { highlight } from '~/lib/code/highlight';
 import { ADDRESS, DESCRIPTION, EXHIBITION, GALLERY, SITE, STEPS } from './story';
@@ -39,9 +40,7 @@ const image = (src: string, delay: number) => `--placeholder: url(${src}); --del
   <AppWindow class={styles.editor} file={componentsCode.label} aria-hidden="true">
     <pre
       class={styles.pre}><code class={styles.code}>{lines.map((tokens, i) => (
-      <span class:list={[styles.codeLine, !focus.has(i + 1) && styles.dim, i + 1 < SCROLL && styles.above]}><span class={styles.number}>{i + 1}</span><span>{tokens.map((token) =>
-        token.color ? <span style={`color: ${token.color}`}>{token.text}</span> : token.text
-      )}</span></span>
+      <span class:list={[styles.codeLine, !focus.has(i + 1) && styles.dim, i + 1 < SCROLL && styles.above]}><span class={styles.number}>{i + 1}</span><span><CodeTokens tokens={tokens} /></span></span>
     ))}</code></pre>
   </AppWindow>
   <AppWindow class={styles.browser} address={ADDRESS} aria-hidden="true">

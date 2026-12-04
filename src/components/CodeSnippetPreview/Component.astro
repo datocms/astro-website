@@ -1,6 +1,7 @@
 ---
 import type { CodeTab } from './types';
 import { type HighlightedToken, highlight } from '~/lib/code/highlight';
+import { CodeTokens } from '~/components/CodeTokens';
 import styles from './style.module.css';
 
 interface Props {
@@ -97,11 +98,20 @@ const notes = tabs.map((tab) =>
       {tabs.map((tab, i) => (
         <div class={styles.column}>
           <p class:list={[styles.label, 'labelMedium']}>{tab.label}</p>
-          <pre class={styles.pre} tabindex="0"><code class={styles.code}>{rows[i]!.map((row) => (
-            <span class:list={[styles.line, row.dim && styles.dim]}><span class={styles.number} aria-hidden="true" /><span>{row.parts.map((part) => part.tokens.map((token) =>
-              token.color && !row.dim ? <span style={`color: ${token.color}`}>{token.text}</span> : token.text
-            ))}</span></span>
-          ))}</code></pre>
+          <pre class={styles.pre} tabindex="0">
+            <code class={styles.code}>
+              {rows[i]!.map((row) => (
+                <span class:list={[styles.line, row.dim && styles.dim]} data-datocms-code-line>
+                  <span class={styles.number} aria-hidden="true" />
+                  <span>
+                    {row.parts.map((part) => (
+                      <CodeTokens tokens={part.tokens} plain={row.dim} />
+                    ))}
+                  </span>
+                </span>
+              ))}
+            </code>
+          </pre>
         </div>
       ))}
     </div>
@@ -113,21 +123,21 @@ const notes = tabs.map((tab) =>
           <p class:list={[styles.label, 'labelMedium']}>{tabs[0]!.label}</p>
         </div>
       ) : (
-      <div class={styles.tabs} role="tablist">
-        {tabs.map((tab, i) => (
-          <button
-            type="button"
-            role="tab"
-            id={`${id}-tab-${i}`}
-            aria-controls={`${id}-panel-${i}`}
-            aria-selected={i === active ? 'true' : 'false'}
-            tabindex={i === active ? 0 : -1}
-            class:list={[styles.tab, 'labelMedium']}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+        <div class={styles.tabs} role="tablist">
+          {tabs.map((tab, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`${id}-tab-${i}`}
+              aria-controls={`${id}-panel-${i}`}
+              aria-selected={i === active ? 'true' : 'false'}
+              tabindex={i === active ? 0 : -1}
+              class:list={[styles.tab, 'labelMedium']}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
       )}
       <div class={styles.panels}>
         {tabs.map((_, i) => (
@@ -139,14 +149,35 @@ const notes = tabs.map((tab) =>
             hidden={i !== active}
             class={styles.panel}
           >
-            <pre class={styles.pre} tabindex="0"><code class={styles.code}>{rows[i]!.map((row) => (
-              <span class:list={[styles.line, row.dim && styles.dim, row.comment !== undefined && styles.noteComment]} data-comment={row.comment}><span class={styles.number} aria-hidden="true" /><span>{row.parts.map((part) => {
-                const tokens = part.tokens.map((token) =>
-                  token.color && !row.dim ? <span style={`color: ${token.color}`}>{token.text}</span> : token.text
-                );
-                return part.point === undefined ? tokens : <span class={styles.point} data-point={part.point}>{tokens}</span>;
-              })}</span></span>
-            ))}</code></pre>
+            <pre class={styles.pre} tabindex="0">
+              <code class={styles.code}>
+                {rows[i]!.map((row) => (
+                  <span
+                    class:list={[
+                      styles.line,
+                      row.dim && styles.dim,
+                      row.comment !== undefined && styles.noteComment,
+                    ]}
+                    data-comment={row.comment}
+                    data-datocms-code-line
+                  >
+                    <span class={styles.number} aria-hidden="true" />
+                    <span>
+                      {row.parts.map((part) => {
+                        const tokens = <CodeTokens tokens={part.tokens} plain={row.dim} />;
+                        return part.point === undefined ? (
+                          tokens
+                        ) : (
+                          <span class={styles.point} data-point={part.point}>
+                            {tokens}
+                          </span>
+                        );
+                      })}
+                    </span>
+                  </span>
+                ))}
+              </code>
+            </pre>
             {notes[i]!.length > 0 && (
               <svg class={styles.leaders} aria-hidden="true">
                 {notes[i]!.map((_, k) => (
@@ -158,7 +189,11 @@ const notes = tabs.map((tab) =>
               </svg>
             )}
             {notes[i]!.map((text, k) => (
-              <p class:list={[styles.note, 'surfacePage', 'label']} data-note={k} style={`--i: ${k}`}>
+              <p
+                class:list={[styles.note, 'surfacePage', 'label']}
+                data-note={k}
+                style={`--i: ${k}`}
+              >
                 {text}
               </p>
             ))}
