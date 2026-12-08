@@ -46,8 +46,8 @@ const hasPageBar = Astro.slots.has('pagebar');
 
   <docs-sidebar-drawer>
     <div class={s.root} data-drawer-root>
-      <div class={s.sidebar}>
-        <div class={s.sidebarHeader}>
+      <div class={s.sidebar} data-docs-sidebar>
+        <div class={s.sidebarHeader} data-docs-header>
           <div class={s.brand}>
             <a href="/" class={s.logo} aria-label="DatoCMS home" set:html={symbol} />
             <a href="/docs" class={s.docsHome}>Docs</a>
@@ -159,6 +159,9 @@ const hasPageBar = Astro.slots.has('pagebar');
 
   <script>
     import { WebComponent } from '~/lib/WebComponent';
+    import { autoHideHeader } from '~/lib/autoHideHeader';
+
+    const HOVER = window.matchMedia('(hover: hover)');
 
     window.customElements.define(
       'docs-sidebar-drawer',
@@ -192,6 +195,31 @@ const hasPageBar = Astro.slots.has('pagebar');
           });
 
           this.eventListenerRemovers.push(this.addEscapeListener());
+
+          this.setUpAutoHide();
+        }
+
+        // Below 1152 the bar with the logo and the hamburger hides when the
+        // visitor scrolls down. It stays while the drawer is open, and while
+        // the pointer or the keyboard focus is in it. When the drawer closes,
+        // the focus goes to the hamburger: thus :focus-visible, else the bar
+        // stays in view after a tap. From 1152 the CSS does not move it.
+        setUpAutoHide() {
+          const bar = this.$('[data-docs-sidebar]');
+          const header = this.$('[data-docs-header]');
+          const controller = new AbortController();
+          this.eventListenerRemovers.push(() => controller.abort());
+
+          autoHideHeader({
+            header: bar,
+            threshold: header.offsetHeight,
+            pinned: () =>
+              this.root.hasAttribute('data-drawer-open') ||
+              header.querySelector(':focus-visible') !== null ||
+              (HOVER.matches && header.matches(':hover')),
+            onReady: () => this.root.setAttribute('data-ready', ''),
+            signal: controller.signal,
+          });
         }
 
         addEscapeListener() {

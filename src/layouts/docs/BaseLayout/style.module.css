@@ -26,8 +26,8 @@
    */
   --docs-bleed: 0px;
 
-  /* The top of a part that sticks below the header. The header sticks only from 1152. */
-  --docs-sticky-top: 0px;
+  /* The top of a part that sticks below the header. */
+  --docs-sticky-top: var(--docs-header-height);
 
   /* The space above the target of a link: the header. */
   --anchor-offset: calc(var(--docs-sticky-top) + var(--space-md));
@@ -240,6 +240,30 @@
 }
 
 @media (max-width: 1151px) {
+  /*
+   * The bar sticks to the top of the screen. The script (autoHideHeader)
+   * sets data-header="hidden" on <html> when the visitor scrolls down: the
+   * bar is then above the screen. Only top moves: a transform makes the
+   * bar the containing block of the drawer, which is fixed.
+   */
+  :global(html[data-header='hidden']) .root {
+    --docs-sticky-top: 0px;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: calc(var(--docs-sticky-top) - var(--docs-header-height));
+    z-index: 11;
+    background: var(--surface-default);
+  }
+
+  /* No transition before data-ready: the browser can still put back the scroll position. */
+  @media (prefers-reduced-motion: no-preference) {
+    .root[data-ready] .sidebar {
+      transition: top 200ms cubic-bezier(0.3, 0, 0, 1);
+    }
+  }
+
   /* On a phone the bars have the side padding of the article. */
   .sidebarHeader,
   .mainHeader {
@@ -416,8 +440,6 @@
 
 @media (min-width: 1152px) {
   .root {
-    --docs-sticky-top: var(--docs-header-height);
-
     display: grid;
     grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr);
     min-height: 100vh;
