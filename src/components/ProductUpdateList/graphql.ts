@@ -6,6 +6,7 @@ export const ProductUpdateListFragment = graphql(
   /* GraphQL */ `
     fragment ProductUpdateListFragment on ChangelogEntryRecord {
       _firstPublishedAt
+      _createdAt
       ...ProductUpdateRowFragment
     }
   `,

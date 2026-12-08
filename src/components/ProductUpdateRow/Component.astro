@@ -22,6 +22,9 @@ interface Props {
 const { date, large = false } = Astro.props;
 const entry = readFragment(ProductUpdateRowFragment, Astro.props.entry);
 const formatDate = date === 'relative' ? formatRelativeDate : formatDayOfMonth;
+// An entry that was never published (a draft, in the draft mode) has no
+// date of first publication: it shows the date of its creation.
+const publishedAt = entry._firstPublishedAt ?? entry._createdAt;
 ---
 
 {
@@ -36,12 +39,8 @@ const formatDate = date === 'relative' ? formatRelativeDate : formatDayOfMonth;
 <li class:list={[styles.item, large && styles.large]}>
   <a href={buildUrlForChangelogEntry(entry)} class={styles.row}>
     <span class={styles.main}>
-      <time
-        class:list={[styles.date, 'labelMedium']}
-        datetime={entry._firstPublishedAt}
-        data-datocms-llm-date
-      >
-        {formatDate(entry._firstPublishedAt)}
+      <time class:list={[styles.date, 'labelMedium']} datetime={publishedAt} data-datocms-llm-date>
+        {formatDate(publishedAt)}
       </time>{' '}
       <span class:list={[styles.title, 'title']} data-datocms-link-text>{entry.title}</span>
     </span>{' '}

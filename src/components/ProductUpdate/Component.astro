@@ -19,6 +19,9 @@ interface Props {
 }
 
 const entry = readFragment(ProductUpdateFragment, Astro.props.entry);
+// An entry that was never published (a draft, in the draft mode) has no
+// date of first publication: it shows the date of its creation.
+const publishedAt = entry._firstPublishedAt ?? entry._createdAt;
 
 const blockComponents = {
   CopyPromptButtonBlockRecord: CopyPromptButton,
@@ -40,12 +43,8 @@ const blockComponents = {
 <Section>
   <article class={styles.article}>
     <div class={styles.meta}>
-      <time
-        class:list={[styles.date, 'labelMedium']}
-        datetime={entry._firstPublishedAt}
-        data-datocms-llm-date
-      >
-        {formatLongDate(entry._firstPublishedAt)}
+      <time class:list={[styles.date, 'labelMedium']} datetime={publishedAt} data-datocms-llm-date>
+        {formatLongDate(publishedAt)}
       </time>
       {
         entry.categories.length > 0 && (

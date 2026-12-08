@@ -16,6 +16,7 @@ export const ProductUpdateFragment = graphql(
     fragment ProductUpdateFragment on ChangelogEntryRecord {
       title
       _firstPublishedAt
+      _createdAt
       categories {
         name
       }

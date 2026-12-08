@@ -19,7 +19,9 @@ const entries = Astro.props.entries.map((entry) => readFragment(ProductUpdateLis
 // The entries come newest first: a new group starts at each new month.
 const months: { month: string; entries: typeof entries }[] = [];
 for (const entry of entries) {
-  const month = formatMonth(entry._firstPublishedAt);
+  // An entry that was never published (a draft, in the draft mode) has no
+  // date of first publication: it goes in the month of its creation.
+  const month = formatMonth(entry._firstPublishedAt ?? entry._createdAt);
   const last = months.at(-1);
   if (last?.month === month) last.entries.push(entry);
   else months.push({ month, entries: [entry] });
