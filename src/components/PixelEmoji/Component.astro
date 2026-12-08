@@ -1,11 +1,14 @@
 ---
 import { pixelEmojiDrawing, pixelEmojiViewBox } from './drawing';
+import { pixelEmojiRim } from './rim';
 import styles from './style.module.css';
 
 // A pixel drawing in place of an emoji of the CMS. An emoji without a drawing
 // stays text. The drawings decorate: the words around them say everything.
 // With `animated`, some cells fade out and in, each at its own time. The
 // drawing is complete without JS and with reduced motion.
+// Each drawing has a rim of one cell around it, outside its box. The rim
+// shows only where the art is near the lightness of the ground (see rim.ts).
 // With `trim`, the drawing has no empty columns at its two sides: its width
 // is the width of the art. Without it, the drawing is a square.
 
@@ -57,7 +60,8 @@ function animate(svg: string): string {
   return out;
 }
 
-const body = drawing && animated ? animate(drawing) : drawing;
+// The rim is under the art, and its cells do not fade.
+const body = drawing && pixelEmojiRim(drawing) + (animated ? animate(drawing) : drawing);
 ---
 
 {

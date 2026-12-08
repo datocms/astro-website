@@ -52,6 +52,37 @@
   display: block;
   width: 100%;
   height: 100%;
+  /* The rim is one cell outside the box of the drawing. */
+  overflow: visible;
+}
+
+/*
+ * The rim (see rim.ts). Each path has its tone in OKLab (--l, --a, --b) and
+ * the colour of the art next to it (--al, --aa, --ab). A path shows only
+ * when that colour is near the colour of the ground: there the art has no
+ * edge without the rim. `l`, `a` and `b` are the ground (--surface-ground
+ * follows the ground and the scheme). The distance counts the hue and the
+ * chroma 1.5 times: a yellow face on a light page has an edge without a rim,
+ * and white eyes do not. The alpha goes from 1 at a distance of 0.14 to 0
+ * at 0.2.
+ * :where() keeps the first rule below the second one: a browser without
+ * relative colours shows no rim.
+ */
+:where(.emoji) [data-rim] {
+  fill: none;
+}
+
+@supports (color: oklab(from red l a b / calc(hypot(l, a) * 1))) {
+  .emoji [data-rim] {
+    fill: oklab(
+      from var(--surface-ground) var(--l) var(--a) var(--b) /
+        clamp(
+          0,
+          (0.2 - hypot(l - var(--al), (a - var(--aa)) * 1.5, (b - var(--ab)) * 1.5)) * 16.7,
+          1
+        )
+    );
+  }
 }
 
 /*
@@ -64,7 +95,8 @@
   --pixel-emoji-size: 1em;
   --pixel-emoji-margin-block: 0px;
 
-  margin-inline: 0.06em;
+  /* One cell on each side: the rims of two drawings do not overlap. */
+  margin-inline: 0.11em;
   vertical-align: -0.14em;
   vertical-align: round(nearest, -0.14em, 1px);
 }

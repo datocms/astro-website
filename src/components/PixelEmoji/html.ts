@@ -1,4 +1,5 @@
 import { pixelEmojiDrawing, pixelEmojiViewBox } from './drawing';
+import { pixelEmojiRim } from './rim';
 import { emojiSegments } from './segments';
 
 // The pass that draws the emojis of a page. It reads the HTML of a response
@@ -82,7 +83,7 @@ function emojiMarkup(emoji: string, drawn: string, classes: string): string {
   const drawing = pixelEmojiDrawing(drawn) ?? '';
   return (
     `<span class="${classes}" data-trim aria-hidden="true">` +
-    `<svg viewBox="${pixelEmojiViewBox(drawing, true)}" shape-rendering="crispEdges">${drawing}</svg>` +
+    `<svg viewBox="${pixelEmojiViewBox(drawing, true)}" shape-rendering="crispEdges">${pixelEmojiRim(drawing)}${drawing}</svg>` +
     `</span><span class="visuallyHidden">${emoji}</span>`
   );
 }

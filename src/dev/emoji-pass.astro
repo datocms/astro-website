@@ -2,6 +2,7 @@
 import { Section } from '~/components/Section';
 import Layout from '~/layouts/Layout.astro';
 import { overrideSeo, seoTitle } from '~/lib/datocms/seo';
+import { THEMES, type Theme } from '~/lib/theme';
 
 // Show the pass that draws the emojis of a page
 // (src/components/PixelEmoji/html.ts) on each of its rules. Each row has a
@@ -10,11 +11,28 @@ import { overrideSeo, seoTitle } from '~/lib/datocms/seo';
 // The unit tests cannot run the pass (Node has no HTMLRewriter), thus open
 // this page after a change to the pass.
 //
+// Below the rows, the page shows the rim of the drawings (rim.ts) on each
+// ground: a drawing must have an edge on each of them. Choose the theme with
+// ?theme=, and the scheme with the switch.
+//
 // This page is not in src/pages/. The integration "dev-tools" in
 // astro.config.ts adds its route only in `astro dev`, thus the build does
 // not have it.
 
 const seo = overrideSeo([], seoTitle('emoji pass'));
+
+const param = Astro.url.searchParams.get('theme');
+const theme: Theme = THEMES.includes(param as Theme) ? (param as Theme) : 'purple';
+
+const grounds = [
+  { background: 'default', name: 'Page' },
+  { background: 'accent', name: 'Accent' },
+  { background: 'inverse', name: 'Inverse' },
+] as const;
+
+// Light drawings, dark drawings, mid tones and drawings with a hole.
+const rimEmojis =
+  '👀 🐑 🐼 🍙 🏐 👍🏻 ☁️ 💀 👻 🥚 🐧 🥷 🎮 🐈‍⬛ 🎩 😀 ⭐ 💛 💚 💜 💙 ✨ 🎉 🚀 ❤️ 🔥 💍 ☕ 🍩 👓';
 
 // `expect` is the number of drawings in the sample after the pass.
 const cases: { name: string; html: string; expect: number }[] = [
@@ -55,7 +73,7 @@ const cases: { name: string; html: string; expect: number }[] = [
 <Layout
   ogCard={{ title: 'Emoji pass', theme: 'purple' }}
   seo={seo}
-  theme="purple"
+  theme={theme}
   headerVariant={false}
   footer={false}
 >
@@ -84,6 +102,29 @@ const cases: { name: string; html: string; expect: number }[] = [
       </tbody>
     </table>
   </Section>
+
+  <header class="intro">
+    <p class="label">
+      The rim on each ground. Theme:
+      {
+        THEMES.map((t) => (
+          <a href={`?theme=${t}`} aria-current={t === theme ? 'page' : undefined}>
+            {t}
+          </a>
+        ))
+      }
+    </p>
+    <button type="button" class="label schemeSwitch" data-scheme-switch>Switch scheme</button>
+  </header>
+  {
+    grounds.map(({ background, name }) => (
+      <Section background={background}>
+        <h2 class="title">{name}</h2>
+        <p class="headline sample">{rimEmojis}</p>
+        <p>Brand new DatoCMS dropping next week 👀 and it rocks 🚀😀🐼🥷</p>
+      </Section>
+    ))
+  }
 </Layout>
 
 <script is:inline>
@@ -94,11 +135,50 @@ const cases: { name: string; html: string; expect: number }[] = [
     const ok = drawn === Number(sample.dataset.expect);
     row.querySelector('[data-check]').textContent = ok ? 'ok' : `wrong: ${drawn}`;
   }
+
+  document.querySelector('[data-scheme-switch]').addEventListener('click', () => {
+    const root = document.documentElement;
+    root.dataset.colorScheme = root.dataset.colorScheme === 'dark' ? 'light' : 'dark';
+  });
 </script>
 
 <style>
   @layer pages {
     .title {
+      margin-bottom: var(--space-md);
+    }
+
+    .intro {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-lg) var(--section-padding-x);
+    }
+
+    .intro a {
+      margin-inline-start: var(--space-3xs);
+      color: var(--text-muted);
+    }
+
+    .intro a[aria-current='page'] {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .schemeSwitch {
+      padding: var(--space-3xs) var(--space-sm);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+    }
+
+    /* A flex row: the lines of large drawings do not overlap. */
+    .sample {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
       margin-bottom: var(--space-md);
     }
 
