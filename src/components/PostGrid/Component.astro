@@ -24,21 +24,23 @@ const { featured = [], posts, page, totalPages, baseUrl, filters } = Astro.props
 <Section contentClass={styles.content}>
   {
     filters && (
-      <nav aria-label="Filter the posts">
-        <ul class={styles.filters}>
-          {filters.map((filter) => (
-            <li>
-              <a
-                class:list={[styles.filter, 'labelMedium']}
-                href={filter.href}
-                aria-current={filter.current ? 'page' : undefined}
-              >
-                {filter.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <post-filters class={styles.filterNav}>
+        <nav aria-label="Filter the posts">
+          <ul class={styles.filters}>
+            {filters.map((filter) => (
+              <li>
+                <a
+                  class:list={[styles.filter, 'labelMedium']}
+                  href={filter.href}
+                  aria-current={filter.current ? 'page' : undefined}
+                >
+                  {filter.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </post-filters>
     )
   }
   {
@@ -71,3 +73,23 @@ const { featured = [], posts, page, totalPages, baseUrl, filters } = Astro.props
   </section>
   <Pagination current={page} total={totalPages} baseUrl={baseUrl} />
 </Section>
+
+<script>
+  import { WebComponent } from '~/lib/WebComponent';
+
+  // On narrow screens the row scrolls. Each filter is a full page load, thus
+  // the row puts the current filter in its center when the page loads.
+  customElements.define(
+    'post-filters',
+    class extends WebComponent {
+      parsedCallback() {
+        const list = this.$('ul');
+        const current = this.$('a[aria-current]');
+        // Scroll only the row: scrollIntoView can also move the page.
+        const listBox = list.getBoundingClientRect();
+        const box = current.getBoundingClientRect();
+        list.scrollLeft += box.left + box.width / 2 - (listBox.left + listBox.width / 2);
+      }
+    },
+  );
+</script>
