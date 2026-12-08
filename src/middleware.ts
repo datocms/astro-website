@@ -3,6 +3,8 @@ import type { MiddlewareHandler } from 'astro';
 import { DEPLOYMENT_DESTINATION, SECRET_API_TOKEN } from 'astro:env/server';
 import { sequence } from 'astro:middleware';
 import { parse } from 'node-html-parser';
+// Not from the barrel: see the note in the file.
+import { drawPixelEmojis } from './components/PixelEmoji/html';
 import { baseUrl, isDraftModeEnabled } from './lib/draftMode';
 import { IMAGE_ENDPOINT_ROUTE_PATTERN, sandboxImageEndpointResponse } from './lib/imageEndpoint';
 import { convertHtmlToMarkdown } from './lib/llmtxt';
@@ -155,6 +157,26 @@ export const security: MiddlewareHandler = async (context, next) => {
   }
 
   return response;
+};
+
+/*
+ * Draws the emojis of each HTML page as pixel drawings (see
+ * ~/components/PixelEmoji/html.ts). This step is before the steps that make
+ * the Markdown version of a page: the Markdown keeps the characters.
+ */
+export const pixelEmojis: MiddlewareHandler = async (_context, next) => {
+  const response = await next();
+
+  if (!(response.headers.get('content-type') || '').includes('text/html')) return response;
+
+  const headers = new Headers(response.headers);
+  headers.delete('content-length');
+
+  return new Response(await drawPixelEmojis(await response.text()), {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
 };
 
 const routesWithNoAuth = [
@@ -335,6 +357,7 @@ export const onRequest = sequence(
   rollbar,
   noindex,
   cacheTags,
+  pixelEmojis,
   wellKnown,
   markdownProxy,
   security,

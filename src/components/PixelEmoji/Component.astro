@@ -1,5 +1,5 @@
 ---
-import { pixelEmojiDrawing } from './drawing';
+import { pixelEmojiDrawing, pixelEmojiViewBox } from './drawing';
 import styles from './style.module.css';
 
 // A pixel drawing in place of an emoji of the CMS. An emoji without a drawing
@@ -58,15 +58,6 @@ function animate(svg: string): string {
 }
 
 const body = drawing && animated ? animate(drawing) : drawing;
-
-/** The viewBox: all the 9 by 9 cells, or only the columns with art. */
-function viewBox(svg: string): string {
-  if (!trim) return '0 0 9 9';
-  const runs = [...svg.matchAll(/M(\d+) \d+h(\d+)/g)];
-  const left = Math.min(...runs.map(([, x]) => Number(x)));
-  const right = Math.max(...runs.map(([, x, w]) => Number(x) + Number(w)));
-  return `${left} 0 ${right - left} 9`;
-}
 ---
 
 {
@@ -76,11 +67,19 @@ function viewBox(svg: string): string {
       data-trim={trim || undefined}
       aria-hidden="true"
     >
-      <svg viewBox={viewBox(drawing)} shape-rendering="crispEdges" set:html={body} />
+      <svg
+        viewBox={pixelEmojiViewBox(drawing, trim)}
+        shape-rendering="crispEdges"
+        set:html={body}
+      />
     </pixel-emoji>
   ) : drawing ? (
     <span class:list={[styles.emoji, className]} data-trim={trim || undefined} aria-hidden="true">
-      <svg viewBox={viewBox(drawing)} shape-rendering="crispEdges" set:html={body} />
+      <svg
+        viewBox={pixelEmojiViewBox(drawing, trim)}
+        shape-rendering="crispEdges"
+        set:html={body}
+      />
     </span>
   ) : (
     <span class={className} aria-hidden="true">

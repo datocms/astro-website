@@ -429,6 +429,10 @@ export default defineConfig({
             pattern: '/dev/button-gallery',
             entrypoint: './src/dev/button-gallery.astro',
           });
+          injectRoute({
+            pattern: '/dev/emoji-pass',
+            entrypoint: './src/dev/emoji-pass.astro',
+          });
         },
       },
     },

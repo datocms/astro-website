@@ -1,0 +1,116 @@
+---
+import { Section } from '~/components/Section';
+import Layout from '~/layouts/Layout.astro';
+import { overrideSeo, seoTitle } from '~/lib/datocms/seo';
+
+// Show the pass that draws the emojis of a page
+// (src/components/PixelEmoji/html.ts) on each of its rules. Each row has a
+// sample of HTML and the number of drawings that the pass must make in it.
+// The last column compares that number with the page: "ok" or "wrong".
+// The unit tests cannot run the pass (Node has no HTMLRewriter), thus open
+// this page after a change to the pass.
+//
+// This page is not in src/pages/. The integration "dev-tools" in
+// astro.config.ts adds its route only in `astro dev`, thus the build does
+// not have it.
+
+const seo = overrideSeo([], seoTitle('emoji pass'));
+
+// `expect` is the number of drawings in the sample after the pass.
+const cases: { name: string; html: string; expect: number }[] = [
+  { name: 'An emoji in the text', html: 'Dropping next week 👀', expect: 1 },
+  { name: 'Two emojis', html: 'Made with 💚 in Italy ✨', expect: 2 },
+  { name: 'A character reference in the text', html: 'Tom &amp; Jerry &lt;3 👀', expect: 1 },
+  { name: 'In a link', html: '<a href="#x">Read more 👀</a>', expect: 1 },
+  { name: 'A skin tone', html: 'Thanks 👍🏽', expect: 1 },
+  { name: 'A sequence of emojis (one drawing)', html: 'Code 🧑‍💻', expect: 1 },
+  { name: 'After an element with no content', html: '<svg width="1" height="1" /> 👀', expect: 1 },
+  { name: 'After code', html: '<code>👀</code> then 👀', expect: 1 },
+  { name: 'Items with no end tag', html: '<ul><li>👀<li>👀</ul>', expect: 2 },
+  // The parser closes an element with no end tag only at the end of its
+  // parent: the second item stays a character. The browser draws nothing
+  // wrong, and the rows below show that the pass starts again.
+  {
+    name: 'A hidden item with no end tag (the pass skips to the end of the list)',
+    html: '<ul><li aria-hidden="true">👀<li>👀</ul>',
+    expect: 0,
+  },
+  { name: 'An emoji without a drawing (a flag)', html: 'Made in 🇮🇹', expect: 0 },
+  { name: 'An attribute', html: '<span title="Wow 👀 > that">a title</span>', expect: 0 },
+  { name: 'code', html: '<code>👀</code>', expect: 0 },
+  { name: 'pre', html: '<pre><span>👀</span></pre>', expect: 0 },
+  { name: 'kbd', html: '<kbd>👀</kbd>', expect: 0 },
+  { name: 'select', html: '<select><option>👀</option></select>', expect: 0 },
+  { name: 'textarea', html: '<textarea>👀</textarea>', expect: 0 },
+  { name: 'svg', html: '<svg width="40" height="20"><text y="15">👀</text></svg>', expect: 0 },
+  { name: 'aria-hidden', html: '<span aria-hidden="true">👀</span>', expect: 0 },
+  { name: 'data-no-pixel-emoji', html: '<span data-no-pixel-emoji><b>👀</b></span>', expect: 0 },
+  { name: 'A product scene', html: '<span class="ProductScenesStage"><b>👀</b></span>', expect: 0 },
+  { name: 'A comment', html: '<!-- 👀 --> no emoji', expect: 0 },
+  // The last row: an element of the rows above that stays open stops the pass here.
+  { name: 'After all the rows above', html: 'The end 👀', expect: 1 },
+];
+---
+
+<Layout
+  ogCard={{ title: 'Emoji pass', theme: 'purple' }}
+  seo={seo}
+  theme="purple"
+  headerVariant={false}
+  footer={false}
+>
+  <Section>
+    <h1 class="title">The emoji pass</h1>
+    <table class="grid">
+      <thead>
+        <tr class="caption">
+          <th>Rule</th>
+          <th>Result</th>
+          <th>Drawings</th>
+          <th>Check</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          cases.map(({ name, html, expect }) => (
+            <tr>
+              <td class="label">{name}</td>
+              <td data-sample data-expect={expect} set:html={html} />
+              <td class="label">{expect}</td>
+              <td class="label" data-check data-no-pixel-emoji />
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </Section>
+</Layout>
+
+<script is:inline>
+  // A plain script: it checks all the rows of this page one time.
+  for (const row of document.querySelectorAll('tbody tr')) {
+    const sample = row.querySelector('[data-sample]');
+    const drawn = sample.querySelectorAll('span[data-trim][aria-hidden="true"]').length;
+    const ok = drawn === Number(sample.dataset.expect);
+    row.querySelector('[data-check]').textContent = ok ? 'ok' : `wrong: ${drawn}`;
+  }
+</script>
+
+<style>
+  @layer pages {
+    .title {
+      margin-bottom: var(--space-md);
+    }
+
+    .grid {
+      border-collapse: collapse;
+    }
+
+    .grid th,
+    .grid td {
+      padding: var(--space-3xs) var(--space-md) var(--space-3xs) 0;
+      text-align: left;
+      vertical-align: middle;
+    }
+  }
+</style>

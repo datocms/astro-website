@@ -1,4 +1,4 @@
-import { pixelEmojiDrawing } from '~/components/PixelEmoji';
+import { pixelEmojiDrawing } from './drawing';
 
 /**
  * A part of a line: text, or one emoji that has a pixel drawing. `value` is

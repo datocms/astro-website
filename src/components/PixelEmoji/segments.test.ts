@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emojiSegments } from './emojiSegments';
+import { emojiSegments } from './segments';
 
 describe('emojiSegments', () => {
   it('gives one text segment for a line without emojis', () => {
