@@ -16,13 +16,17 @@
   "cache": { "enabled": true },
   "workers_dev": false,
   "preview_urls": false,
-  // SWITCH.md: at the release, this host becomes www.datocms.com.
-  "routes": [{ "pattern": "www-next.datocms.com", "custom_domain": true }],
+  // A route gets only the traffic of a proxied DNS record (SWITCH.md). The
+  // `-next` host stays until the end of the switch, behind basic auth.
+  "routes": [
+    { "pattern": "www-next.datocms.com", "custom_domain": true },
+    { "pattern": "www.datocms.com/*", "zone_name": "datocms.com" },
+  ],
   // The values that are not secret. The secrets are secrets of the Worker
   // (`wrangler secret bulk`).
   "vars": {
-    "DEPLOYMENT_DESTINATION": "next",
-    "DRAFT_MODE_HOSTNAME": "www-draft-next.datocms.com",
+    "DEPLOYMENT_DESTINATION": "production",
+    "DRAFT_MODE_HOSTNAME": "www-draft.datocms.com",
   },
   // The hashes of the data sources (`src/lib/dataSource.ts`). Wrangler makes
   // the namespace on the first deploy.
@@ -49,11 +53,14 @@
       "cache": { "enabled": false },
       "workers_dev": false,
       "preview_urls": false,
-      // SWITCH.md: at the release, this host becomes www-draft.datocms.com.
-      "routes": [{ "pattern": "www-draft-next.datocms.com", "custom_domain": true }],
+      // The `-next` host stays until the end of the switch (SWITCH.md).
+      "routes": [
+        { "pattern": "www-draft-next.datocms.com", "custom_domain": true },
+        { "pattern": "www-draft.datocms.com/*", "zone_name": "datocms.com" },
+      ],
       "vars": {
-        "DEPLOYMENT_DESTINATION": "next",
-        "DRAFT_MODE_HOSTNAME": "www-draft-next.datocms.com",
+        "DEPLOYMENT_DESTINATION": "production",
+        "DRAFT_MODE_HOSTNAME": "www-draft.datocms.com",
       },
       "kv_namespaces": [{ "binding": "DATA_SOURCES" }],
       "triggers": { "crons": [] },
