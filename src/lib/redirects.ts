@@ -235,7 +235,94 @@ export const redirects: Record<string, string> = {
   '/academy/ancillary-concepts/react-concepts': '/academy/frontend-frameworks/react',
   '/academy/ancillary-concepts/astro-concepts': '/academy/frontend-frameworks/astro',
   '/academy/ancillary-concepts/next-js-concepts': '/academy/frontend-frameworks/nextjs',
+  // The episodes of the old series of the user guides go to the episode of
+  // the new series on the same subject.
+  ...userGuidesRedirects({
+    'the-basics': {
+      'intro-to-this-series': 'getting-started-with-datocms/welcome-to-the-datocms-user-guides',
+      'intro-to-the-content-area':
+        'content-management-in-datocms/intro-to-content-management-in-datocms',
+      'intro-to-the-schema-builder':
+        'content-modeling-in-datocms/intro-to-content-modeling-in-datocms',
+      'intro-to-the-asset-area':
+        'media-management-in-datocms/intro-to-digital-asset-management-in-datocms',
+      'intro-to-settings-configurations':
+        'content-management-in-datocms/content-operations-in-datocms',
+      'intro-to-the-plugin-ecosystem':
+        'content-management-in-datocms/content-operations-in-datocms',
+    },
+    'content-modeling': {
+      'intro-to-models-in-datocms': 'content-modeling-in-datocms/building-models-in-datocms',
+      'intro-to-blocks-in-datocms': 'content-modeling-in-datocms/building-blocks-in-datocms',
+      'intro-to-fields-in-datocms': 'content-modeling-in-datocms/building-models-in-datocms',
+      'intro-to-string-text-fields': 'content-modeling-in-datocms/building-models-in-datocms',
+      'intro-to-the-media-assets-field': 'content-modeling-in-datocms/building-blocks-in-datocms',
+      'intro-to-the-link-field': 'content-modeling-in-datocms/building-models-in-datocms',
+      'intro-to-the-seo-fields': 'content-management-in-datocms/seo-and-social-previews-in-datocms',
+      'intro-to-the-modular-content-field':
+        'content-management-in-datocms/modular-content-deep-dive-in-datocms',
+      'intro-to-other-fields': 'content-modeling-in-datocms/building-models-in-datocms',
+      'working-together-let-s-build-blocks':
+        'content-modeling-in-datocms/building-blocks-in-datocms',
+      'bonus-content-lo-fi-break-for-blocks':
+        'content-modeling-in-datocms/building-blocks-in-datocms',
+      'working-together-let-s-build-models':
+        'content-modeling-in-datocms/building-models-in-datocms',
+      'bonus-content-lo-fi-break-for-models':
+        'content-modeling-in-datocms/building-models-in-datocms',
+      'schema-organization-wrapping-up': 'content-modeling-in-datocms/building-models-in-datocms',
+    },
+    'content-management': {
+      'understanding-the-content-area':
+        'content-management-in-datocms/intro-to-content-management-in-datocms',
+      'working-together-creating-our-first-record':
+        'content-management-in-datocms/creating-a-blog-post-in-datocms',
+      'working-together-enriching-content-with-blocks':
+        'content-management-in-datocms/modular-content-deep-dive-in-datocms',
+      'working-together-creating-our-first-case-study':
+        'content-management-in-datocms/creating-a-blog-post-in-datocms',
+      'working-together-creating-our-first-blog-post':
+        'content-management-in-datocms/creating-a-blog-post-in-datocms',
+      'deep-dive-into-structured-text-in-datocms':
+        'content-management-in-datocms/structured-text-deep-dive-in-datocms',
+      'understanding-seo-in-datocms':
+        'content-management-in-datocms/seo-and-social-previews-in-datocms',
+      'content-records-publishing-scheduling-and-versioning':
+        'content-management-in-datocms/content-operations-in-datocms',
+      'building-pages-and-deep-dive-into-modular-content':
+        'content-management-in-datocms/modular-content-deep-dive-in-datocms',
+      'visual-editing-in-datocms':
+        'content-management-in-datocms/visual-editing-and-web-previews-in-datocms',
+      'working-with-the-datocms-mcp':
+        'content-management-in-datocms/creating-content-with-the-datocms-mcp',
+    },
+    'media-management': {
+      'understanding-the-media-area-in-datocms':
+        'media-management-in-datocms/intro-to-digital-asset-management-in-datocms',
+      'images-and-image-optimization':
+        'media-management-in-datocms/image-management-and-optimization-in-datocms',
+      'videos-and-video-optimizations':
+        'media-management-in-datocms/video-management-and-optimization-in-datocms',
+      'media-seo-in-datocms': 'media-management-in-datocms/image-and-video-seo-in-datocms',
+    },
+  }),
 };
+
+// Make the redirects of the user guides. The keys are the slug of the old
+// chapter and the slug of the old episode. The value is the path of the new
+// episode, under `/user-guides/`.
+function userGuidesRedirects(
+  chapters: Record<string, Record<string, string>>,
+): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(chapters).flatMap(([chapter, episodes]) =>
+      Object.entries(episodes).map(([episode, target]) => [
+        `/user-guides/${chapter}/${episode}`,
+        `/user-guides/${target}`,
+      ]),
+    ),
+  );
+}
 
 const REST = '/[...rest]';
 
