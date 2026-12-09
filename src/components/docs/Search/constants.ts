@@ -3,6 +3,7 @@ import {
   AppWindow,
   Book,
   BookOpen,
+  Component,
   GraduationCap,
   Menu,
   MessageSquareText,
@@ -23,6 +24,7 @@ export const areasBySource: Record<string, Area> = {
   skills: { id: 'skills', label: 'Agent Skills', icon: WandSparkles },
   docs: { id: 'docs', label: 'Docs', icon: BookOpen },
   github: { id: 'github', label: 'GitHub', icon: siGithub },
+  'react-ui': { id: 'react-ui', label: 'Plugin UI components', icon: Component },
   blog: { id: 'blog', label: 'Blog', icon: PenTool },
   'case-studies': { id: 'case-studies', label: 'Case studies', icon: Trophy },
   academy: { id: 'academy', label: 'Academy', icon: GraduationCap },
@@ -48,7 +50,7 @@ export const groups: Group[] = [
   {
     id: 'developers',
     label: 'For developers',
-    filter: { include: ['docs', 'github', 'skills'] },
+    filter: { include: ['docs', 'react-ui', 'github', 'skills'] },
   },
   {
     id: 'editors',
