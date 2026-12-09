@@ -19,12 +19,8 @@ export const FeatureCategoryEntryFragment = graphql(
       description {
         value
       }
-      image {
-        lightboxImageUrl: url(imgixParams: { auto: format, w: 2000, fit: max })
-      }
       badge
       links {
-        linkTitle
         content {
           __typename
           ...BlogPostUrlFragment

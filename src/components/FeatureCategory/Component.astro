@@ -1,14 +1,12 @@
 ---
-import { stripStega } from '@datocms/astro';
-import { Button } from '~/components/Button';
 import { ButtonGroup } from '~/components/ButtonGroup';
-import { Lightbox } from '~/components/Lightbox';
 import { PixelEmoji } from '~/components/PixelEmoji';
 import { Section } from '~/components/Section';
 import { InlineParagraphs } from '~/components/StructuredText';
 import type { FeatureCategoryData, OpenSlotData } from '~/data/features';
 import type { ButtonData } from '~/components/Button';
 import { buildUrlFromGql } from '~/lib/datocms/gqlUrlBuilder';
+import { linkLabel } from '~/lib/datocms/gqlUrlBuilder/labels';
 import { readFragment, type FragmentOf } from '~/lib/datocms/graphql';
 import { FeatureCategoryEntryFragment } from './graphql';
 import styles from './style.module.css';
@@ -22,30 +20,18 @@ interface Props extends FeatureCategoryData {
 
 const { id, title, description, theme, open } = Astro.props;
 
-/** The labels of the links of a feature, by the value of `linkTitle`. */
-const linkLabels: Record<string, string> = {
-  docs: 'Docs',
-  guide: 'Guide',
-  learn_more: 'Learn more',
-  watch_demo: 'Watch demo',
-};
-
-// The emoji, the badge and the screenshot of an entry are optional.
-// Without them, the markup is the basic markup of an entry.
+// The emoji and the badge of an entry are optional. Without them, the
+// markup is the basic markup of an entry. The type of the linked record
+// gives the label of each link.
 const entries = Astro.props.entries.map((data) => {
   const entry = readFragment(FeatureCategoryEntryFragment, data);
   return {
     ...entry,
-    screenshot: entry.image?.lightboxImageUrl,
-    plainTitle: stripStega(entry.title),
-    buttons: entry.links.map((link): ButtonData => {
-      const key = link.linkTitle ?? '';
-      return {
-        label: linkLabels[key] ?? key,
-        href: buildUrlFromGql(link.content),
-        variant: 'soft',
-      };
-    }),
+    buttons: entry.links.map((link): ButtonData => ({
+      label: linkLabel(link.content.__typename, 'short'),
+      href: buildUrlFromGql(link.content),
+      variant: 'soft',
+    })),
   };
 });
 ---
@@ -72,39 +58,20 @@ const entries = Astro.props.entries.map((data) => {
               <InlineParagraphs data={entry.description} />
             </p>
           </div>
-          {(entry.buttons.length > 0 || entry.screenshot) && (
+          {entry.buttons.length > 0 && (
             <div class={styles.actions}>
               {/* Text links under 1152, buttons from 1152. */}
-              {entry.buttons.length > 0 && (
-                <>
-                  <ButtonGroup buttons={entry.buttons} class={styles.buttons} />
-                  <ul class={styles.links} data-datocms-nomd>
-                    {entry.buttons.map((b) => (
-                      <li>
-                        <a class:list={[styles.link, 'bodyMedium']} href={b.href}>
-                          <span aria-hidden="true">→</span>
-                          <span class={styles.linkLabel}>{b.label}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              {entry.screenshot && (
-                <Lightbox
-                  url={entry.screenshot}
-                  label={`Screenshot: ${entry.plainTitle}`}
-                  alt={entry.plainTitle}
-                  data-datocms-nomd
-                >
-                  <Button as="span" variant="soft" arrow={false} class={styles.screenshotButton}>
-                    Screenshot
-                  </Button>
-                  <span class:list={[styles.screenshotLink, styles.linkLabel, 'bodyMedium']}>
-                    Screenshot
-                  </span>
-                </Lightbox>
-              )}
+              <ButtonGroup buttons={entry.buttons} class={styles.buttons} />
+              <ul class={styles.links} data-datocms-nomd>
+                {entry.buttons.map((b) => (
+                  <li>
+                    <a class:list={[styles.link, 'bodyMedium']} href={b.href}>
+                      <span aria-hidden="true">→</span>
+                      <span class={styles.linkLabel}>{b.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
         </li>
