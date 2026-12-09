@@ -9,6 +9,7 @@ import { baseUrl, isDraftModeEnabled } from './lib/draftMode';
 import { IMAGE_ENDPOINT_ROUTE_PATTERN, sandboxImageEndpointResponse } from './lib/imageEndpoint';
 import { convertHtmlToMarkdown } from './lib/llmtxt';
 import logToRollbar from './lib/logToRollbar';
+import { markdownRedirect } from './lib/redirects';
 import apiCatalog from './documents/well-known/api-catalog.json?raw';
 import mcpServerCard from './documents/well-known/mcp.json?raw';
 import agentSkillsIndex from './documents/well-known/agent-skills/index.json?raw';
@@ -238,6 +239,17 @@ export const markdownProxy: MiddlewareHandler = async (context, next) => {
       // Remove the .md extension to get the path of the HTML page
       const htmlPathPlusSearch = pathname.slice(0, -3) + context.url.search;
       const htmlUrl = new URL(htmlPathPlusSearch, baseUrl(context.request));
+
+      // When the page moved, send the Markdown URL to the Markdown version of
+      // the new page. `next()` does not apply the redirects of the config: it
+      // gives a 404 for them.
+      const movedTo = markdownRedirect(pathname.slice(0, -3));
+      if (movedTo) {
+        return new Response(null, {
+          status: 301,
+          headers: { Location: movedTo + context.url.search },
+        });
+      }
 
       // Render the HTML page in this same request, with no fetch. A Worker
       // that fetches its own hostname does not reach itself.
