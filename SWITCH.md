@@ -66,6 +66,7 @@ Use Worker routes, not custom domains. A custom domain makes a new certificate, 
    - `https://www.datocms.com/landing-pages/cookieConsent.js` starts with `/* c:<your country>,`.
    - A form (newsletter), and an item in Rollbar with the environment `production`.
    - A change of a record in DatoCMS: the page changes in a few seconds (the webhook `cache-tags invalidation - production`, id 28374, now reaches the Worker).
+   - The webhook `normalize structured text` (id 29590) also calls `www.datocms.com`: in its log in DatoCMS, the calls after the switch give 200.
    - The Web Previews (frontend `Production`) and the SEO analysis plugin, which call `www-draft.datocms.com`.
    - The images: an `/_image` URL from the HTML of the home loads on `www`.
    - `https://www-draft.datocms.com/dev/emoji-pass`: each row says `ok` (the emoji pass uses the `HTMLRewriter` of the Workers runtime).
