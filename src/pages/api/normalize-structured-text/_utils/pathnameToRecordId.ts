@@ -1,4 +1,3 @@
-import { slugs as frameworkSlugs } from '~/pages/cms/[slug]/_graphql';
 import { buildSitemapUrls as buildEndpointUrls } from '~/pages/docs/content-management-api/resources/[entitySlug]/[endpointRel]/_graphql';
 import { buildSitemapUrls as buildEntityUrls } from '~/pages/docs/content-management-api/resources/[entitySlug]/_graphql';
 import { routesWithNoParams, routesWithParams } from './routes.json';
@@ -43,12 +42,7 @@ export async function paramsToRecordId(
     buildEntityUrls(executeQueryOptions),
   ]);
 
-  // The framework pages are routes with a parameter and no record.
-  const frameworkRoutes = frameworkSlugs.map((slug) => `/cms/${slug}`);
-
-  const isKnownRoute = [...routesWithNoParams, ...cmaRoutes.flat(), ...frameworkRoutes].includes(
-    pathname,
-  );
+  const isKnownRoute = [...routesWithNoParams, ...cmaRoutes.flat()].includes(pathname);
 
   for (const route of routesWithParams) {
     const parts = route.pattern.match(/\/(.*)\/(.*)?/)!;

@@ -1,0 +1,15 @@
+---
+// The framework page of Nuxt: the copy of src/data/cms-nuxt.ts in the
+// template FrameworkTemplate.
+import { FrameworkTemplate, query, queryVariables } from '~/components/FrameworkTemplate';
+import { page } from '~/data/cms-nuxt';
+import { executeQuery } from '~/lib/datocms/executeQuery';
+// The CSS of the scenes of this page only (sceneKitCss in astro.config.ts).
+import '@datocms/product-scenes/product-scenes.css';
+
+// The query runs here, not in the template: it adds the cache tags to the
+// headers of the response.
+const data = await executeQuery(Astro, query, { variables: queryVariables(page) });
+---
+
+<FrameworkTemplate page={page} data={data} />

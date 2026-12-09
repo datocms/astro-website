@@ -57,14 +57,14 @@ const RENDERS: Record<string, Render> = {
     const { default: UserExperience } = await import('~/components/UserExperience/Component.astro');
     return container.renderToString(UserExperience, { props: { ...userExperience } });
   },
-  // src/pages/cms/[slug]/index.astro
+  // src/components/FrameworkTemplate/Component.astro
   'scenes/DynamicLayouts/DynamicLayouts.tsx': async () => {
     const { DynamicLayoutsScene } = await import('~/scenes/DynamicLayouts/DynamicLayouts');
     return FRAMEWORK_PAGES.map((fw) =>
       react(DynamicLayoutsScene, { appearance: { theme: fw.blocks.theme }, fields: 'sections' }),
     ).join('');
   },
-  // src/pages/cms/[slug]/index.astro
+  // src/components/FrameworkTemplate/Component.astro
   'scenes/VisualEditing/VisualEditing.tsx': async () => {
     const { VisualEditingScene } = await import('~/scenes/VisualEditing/VisualEditing');
     return FRAMEWORK_PAGES.map((fw) =>

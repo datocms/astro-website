@@ -8,7 +8,7 @@ import * as academyChapterPage from '~/pages/academy/[courseSlug]/[chapterSlug]/
 import * as chatPage from '~/pages/blog/casual-chats/[slug]/_graphql';
 import * as postPage from '~/pages/blog/[slug]/_graphql';
 import * as caseStudyPage from '~/pages/case-studies/[slug]/_graphql';
-import * as frameworkPage from '~/pages/cms/[slug]/_graphql';
+import * as frameworkPage from '~/components/FrameworkTemplate/graphql';
 import * as comparePage from '~/pages/compare/[slug]/_graphql';
 import * as partnerPage from '~/pages/partners/[partnerSlug]/_graphql';
 import * as showcasePage from '~/pages/partners/[partnerSlug]/showcase/[projectSlug]/_graphql';

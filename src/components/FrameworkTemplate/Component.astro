@@ -1,7 +1,8 @@
 ---
-// A framework page: DatoCMS with Astro, Next.js, Nuxt or SvelteKit. The
-// copy comes from src/data/cms-<framework>.ts. Only the projects of the
-// carousel and the review of the quote come from the CMS.
+// The template of a framework page: DatoCMS with Astro, Next.js, Nuxt or
+// SvelteKit. The copy comes from src/data/cms-<framework>.ts. Only the
+// projects of the carousel and the review of the quote come from the CMS.
+import type { ResultOf } from 'gql.tada';
 import { CardCarousel } from '~/components/CardCarousel';
 import { CarouselCard, carouselCardImageSizes } from '~/components/CarouselCard';
 import { CategoryNav } from '~/components/CategoryNav';
@@ -15,15 +16,10 @@ import { ResponsiveImage } from '~/components/ResponsiveImage';
 import { SceneFragment } from '~/components/SceneFragment';
 import { SceneFrame } from '~/components/SceneFrame';
 import { Section } from '~/components/Section';
-import { page as astro } from '~/data/cms-astro';
-import { page as nextjs } from '~/data/cms-nextjs';
-import { page as nuxt } from '~/data/cms-nuxt';
-import { page as sveltekit } from '~/data/cms-sveltekit';
+import type { FrameworkPage } from '~/data/cms';
 import Layout from '~/layouts/Layout.astro';
-import { executeQuery } from '~/lib/datocms/executeQuery';
 import { buildUrlForShowcaseProject } from '~/lib/datocms/gqlUrlBuilder/showcaseProject';
 import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
-import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
 import Deploys from '~/scenes/Automation/Deploys.astro';
 import Hooks from '~/scenes/Automation/Hooks.astro';
 import Wall from '~/scenes/Delivery/Wall.astro';
@@ -32,20 +28,22 @@ import Ping from '~/scenes/Graphql/Ping.astro';
 import Lab from '~/scenes/Images/Lab.astro';
 import Stream from '~/scenes/RealTime/Stream.astro';
 import { VisualEditingScene } from '~/scenes/VisualEditing/VisualEditing';
-import { query } from './_graphql';
+import { query, queryVariables } from './graphql';
 import { frameworkCard } from '~/lib/ogCards';
-// The CSS of the scenes of this page only (sceneKitCss in astro.config.ts).
-import '@datocms/product-scenes/product-scenes.css';
 
-const fw = [astro, nextjs, nuxt, sveltekit].find((p) => p.slug === Astro.params.slug);
-
-if (!fw) {
-  avoidAstroTypeCheckBug(notFoundResponse);
-  return notFoundResponse();
+interface Props {
+  /** The copy of the page. */
+  page: FrameworkPage;
+  /**
+   * The result of the query. The page runs the query, because the query
+   * adds the cache tags to the headers of the response.
+   */
+  data: ResultOf<typeof query>;
 }
 
-const variables = { integrations: fw.integrations, reviewId: fw.reviewId };
-const { integrations, review } = await executeQuery(Astro, query, { variables });
+const { page: fw, data } = Astro.props;
+const { integrations, review } = data;
+const variables = queryVariables(fw);
 
 // The projects of the carousel: the showcase projects of all the
 // integration records, newest first, each one once. Each card opens the
@@ -75,7 +73,7 @@ const ogCard = frameworkCard(
 
 {
   /*
-  One template for the four framework pages. The six chapters reuse the
+  One template for the framework pages. The six chapters reuse the
   scenes of the pillars where the claim is the same: the Ping of
   /developers, the Lab of /media, the Sections field and the tab Visual of
   /editor-experience, the Stream of /developers with the code card of

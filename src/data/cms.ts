@@ -6,8 +6,8 @@ import type { CategoryNavData } from '~/components/CategoryNav';
 import { dashboardUrl } from '~/lib/datocms/dashboardUrl';
 
 /*
- * Route /cms/[slug]: one page for each frontend framework, from one
- * template (src/pages/cms/[slug]/index.astro). This file holds the type of
+ * The framework pages (/cms/<framework>-cms): one page for each frontend
+ * framework, from one template (src/components/FrameworkTemplate). This file holds the type of
  * the copy of a page, the parts that are the same on all the pages, and
  * the helpers of the copy. The copy of each page is in cms-<framework>.ts,
  * its code in cms-<framework>-code.ts. The page files import this file,
@@ -20,7 +20,7 @@ import { dashboardUrl } from '~/lib/datocms/dashboardUrl';
 
 /** The copy of one framework page. */
 export interface FrameworkPage {
-  /** The slug of the route: /cms/<slug>. */
+  /** The slug of the page: its directory in src/pages/cms/. */
   slug: string;
   /** The name of the framework, as the copy writes it. */
   name: string;

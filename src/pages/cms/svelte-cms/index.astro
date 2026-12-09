@@ -1,0 +1,15 @@
+---
+// The framework page of SvelteKit: the copy of src/data/cms-sveltekit.ts in the
+// template FrameworkTemplate.
+import { FrameworkTemplate, query, queryVariables } from '~/components/FrameworkTemplate';
+import { page } from '~/data/cms-sveltekit';
+import { executeQuery } from '~/lib/datocms/executeQuery';
+// The CSS of the scenes of this page only (sceneKitCss in astro.config.ts).
+import '@datocms/product-scenes/product-scenes.css';
+
+// The query runs here, not in the template: it adds the cache tags to the
+// headers of the response.
+const data = await executeQuery(Astro, query, { variables: queryVariables(page) });
+---
+
+<FrameworkTemplate page={page} data={data} />

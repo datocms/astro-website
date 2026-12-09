@@ -1,9 +1,8 @@
 import { QuoteReviewFragment } from '~/components/Quote';
 import { ResponsiveImageFragment } from '~/components/ResponsiveImage';
+import type { FrameworkPage } from '~/data/cms';
 import { graphql } from '~/lib/datocms/graphql';
 import { ShowcaseProjectUrlFragment } from '~/lib/datocms/gqlUrlBuilder/showcaseProject';
-import type { ParamsToRecordIdFn } from '~/pages/api/normalize-structured-text/_utils/pathnameToRecordId';
-import type { BuildSitemapUrlsFn } from '~/pages/sitemap.xml';
 
 /** The fields of the OG card of the page (`~/lib/ogCards`). */
 export const OgCardFragment = graphql(/* GraphQL */ `
@@ -50,11 +49,7 @@ export const query = graphql(
   [OgCardFragment, ResponsiveImageFragment, QuoteReviewFragment, ShowcaseProjectUrlFragment],
 );
 
-/** The slugs of the framework pages, in the order of the footer. */
-export const slugs = ['astro-cms', 'nextjs-cms', 'nuxtjs-cms', 'svelte-cms'];
-
-export const buildSitemapUrls: BuildSitemapUrlsFn = async () =>
-  slugs.map((slug) => ({ url: `/cms/${slug}` }));
-
-// A framework page has no record in the CMS: a link to it stays a URL.
-export const paramsToRecordId: ParamsToRecordIdFn<{ slug: string }> = async () => undefined;
+/** The variables of the query for one framework page. */
+export function queryVariables(page: FrameworkPage) {
+  return { integrations: page.integrations, reviewId: page.reviewId };
+}

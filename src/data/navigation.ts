@@ -76,7 +76,7 @@ const developers = l('For developers', '/developers', 'Schema, GraphQL, real-tim
 const media = l('Media', '/media', 'Images, video, and the Media Area');
 const ai = l('AI', '/ai', 'MCP, Agent Skills, LLM-ready docs');
 
-// The framework pages (/cms/[slug]).
+// The framework pages (src/pages/cms/).
 const frameworks = [
   l('Astro', '/cms/astro-cms'),
   l('Next.js', '/cms/nextjs-cms'),

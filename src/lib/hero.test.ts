@@ -70,7 +70,6 @@ const heroTags = Object.entries(pages).flatMap(([file, source]) =>
 const MARKETING_HERO_PAGES = [
   'src/pages/ai/index.astro',
   'src/pages/case-studies/index.astro',
-  'src/pages/cms/[slug]/index.astro',
   'src/pages/compare/[slug]/index.astro',
   'src/pages/developers/index.astro',
   'src/pages/editor-experience/index.astro',
