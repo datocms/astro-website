@@ -25,6 +25,18 @@ export const redirects: Record<string, string> = {
   '/marketplace/hosting/vercel': '/docs/hosting-and-deployment/vercel',
   '/marketplace/hosting/gitlab': '/docs/hosting-and-deployment/gitlab',
   '/marketplace/hosting/custom-webhook': '/docs/hosting-and-deployment/custom-webhook',
+  // Links in the content and in the schema of the CMA that went to pages
+  // with no redirect.
+  '/features/workflows': '/editor-experience#workflows',
+  '/features/multi-language': '/editor-experience#localization',
+  '/features/video-streaming-encoding': '/media#video',
+  '/docs/plugin-sdk/sdk/manual-field-extensions': '/docs/plugin-sdk/manual-field-extensions',
+  '/docs/scripting-migrations/installing-the-cli':
+    '/docs/scripting-migrations/scripting-migrations-with-the-datocms-cli',
+  '/docs/content-management-api/resources/access-token/regenerate-token':
+    '/docs/content-management-api/resources/access-token/regenerate_token',
+  '/docs/security': '/security',
+  '/docs/content-management-api/js-client': '/docs/content-management-api/using-the-nodejs-clients',
   // The recipes of the old marketplace have no page now. The blog post explains them.
   '/marketplace/recipes': '/blog/schema-import-exports-and-recipes',
   '/marketplace/recipes/[...rest]': '/blog/schema-import-exports-and-recipes',
