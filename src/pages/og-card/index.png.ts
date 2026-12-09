@@ -132,6 +132,16 @@ function clean(text: string): string {
 
 type Node = { props?: { children?: unknown } };
 
+/**
+ * The tree of satori for a markup. Give the markup to `html` of satori-html as
+ * a template of one part, not as a string. With a string, `html` adds the
+ * markup to a buffer one character at a time and examines the end of the
+ * buffer after each character. The time then increases with the square of the
+ * length. The markup of a card holds its pictures as data URIs, thus a markup
+ * of 250 kB uses some seconds of CPU.
+ */
+const parse = (markup: string) => html([markup] as unknown as TemplateStringsArray);
+
 /** satori-html does not decode the entities: this gives the characters of `escape` back. */
 function decode<T>(node: T): T {
   const children = (node as Node).props?.children;
@@ -310,7 +320,7 @@ function markup(data: OgCardData, palette: OgPalette, layout: Layout, proof = ''
       .join('')}</div>`;
 
   return decode(
-    html(/* HTML */ `
+    parse(/* HTML */ `
       <div
         style="${css({
           display: 'flex',
@@ -453,7 +463,7 @@ function framedMarkup(
   const kicker = data.kicker ? kickerOf(clean(data.kicker)) : '';
   const mark = markSize(kicker, column);
   return decode(
-    html(/* HTML */ `
+    parse(/* HTML */ `
       <div
         style="${css({
           display: 'flex',
