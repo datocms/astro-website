@@ -176,6 +176,53 @@ function sceneKitCss(): Plugin {
   };
 }
 
+/*
+ * The Shiki plugin of Expressive Code runs each highlighter task in one queue
+ * for the full isolate. A task waits on a promise of its own, and the loop of
+ * the request that started the queue resolves that promise. Cloudflare Workers
+ * does not see this as work in progress: when the loop waits (a dynamic import
+ * of a grammar, on a new isolate) and a different request has only its task in
+ * the queue, the runtime cancels that request ("your Worker's code had hung").
+ *
+ * This plugin replaces the queue with a chain of promises. A task follows the
+ * promise of the task before it, and the runtime knows how to wait on a
+ * promise of a different request. The tasks continue to run one at a time.
+ * If the request of the task before ends early, the runtime rejects the
+ * follower, and the task runs.
+ *
+ * The build stops if the code of the queue is not found, or if the queue is
+ * in a server chunk: examine the new code of the dependency, then change the
+ * pattern.
+ */
+const SHIKI_TASK_QUEUE =
+  /var taskQueue = \[\];\s*var processingQueue = false;\s*function runHighlighterTask\(taskFn\) \{[\s\S]*?\n\}\s*async function processQueue\(\) \{[\s\S]*?\n\}/;
+const SHIKI_TASK_CHAIN = `var highlighterTaskTail = Promise.resolve();
+function runHighlighterTask(taskFn) {
+  const run = highlighterTaskTail.then(() => taskFn(), () => taskFn());
+  highlighterTaskTail = run.then(() => {}, () => {});
+  return run;
+}`;
+function shikiTaskChain(): Plugin {
+  return {
+    name: 'shiki-task-chain',
+    transform(code, id) {
+      const path = id.split('?')[0] ?? id;
+      if (!path.endsWith('/@expressive-code/plugin-shiki/dist/index.js')) return null;
+      if (!SHIKI_TASK_QUEUE.test(code)) {
+        this.error('shiki-task-chain: the task queue of @expressive-code/plugin-shiki changed');
+      }
+      return { code: code.replace(SHIKI_TASK_QUEUE, SHIKI_TASK_CHAIN), map: null };
+    },
+    generateBundle(_options, bundle) {
+      for (const file of Object.values(bundle)) {
+        if (file.type === 'chunk' && file.code.includes('processingQueue')) {
+          this.error(`shiki-task-chain: ${file.fileName} has the task queue of plugin-shiki`);
+        }
+      }
+    },
+  };
+}
+
 function cssLayers(): Plugin {
   return {
     name: 'css-layers',
@@ -502,6 +549,7 @@ export default defineConfig({
       devSource(),
       cssLayers(),
       pxvHeaders(),
+      shikiTaskChain(),
       // Stop the build when a client JS chunk that a page loads immediately is
       // larger than the limit. The plugin examines the entry chunks and the
       // chunks that they import statically. It ignores the chunks that load

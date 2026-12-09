@@ -108,5 +108,5 @@ When the Workers have served the site for a week with no problem:
 
 ## Known issues
 
-- During the first crawl, 4 of 1,987 uncached renders failed with the error "The Workers runtime canceled this request because it detected that your Worker's code had hung". The same pages worked at the next request. Then a test of 300 uncached renders, 24 in parallel, had no failure. The cause is not known. The crawl of 2026-12-09 had 7 failures in 1,992 uncached renders (500), and each page worked at the next request. Look for the cause in the logs of the Worker (Observability) before the switch.
+- Some uncached renders failed with "The Workers runtime canceled this request because it detected that your Worker's code had hung" (4 of 1,987 in the first crawl, 7 of 1,992 on 2026-12-09, all in the minute of a deploy). The cause: the task queue of `@expressive-code/plugin-shiki`, on an isolate that just started. The plugin `shikiTaskChain` in `astro.config.ts` replaces the queue. After the first deploy with the fix, look in the logs of the Worker (Observability) for this error in the minutes after the deploy.
 - The Slack invite gives `inviter_email_not_verified`. This is a problem of the Slack account, not of the Worker.
