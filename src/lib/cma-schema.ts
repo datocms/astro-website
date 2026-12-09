@@ -2334,9 +2334,6 @@ export type SuccessStory = ItemTypeDefinition<
     cover_image: {
       type: 'file';
     };
-    duotone_color1: {
-      type: 'color';
-    };
     main_results_image: {
       type: 'file';
     };
@@ -2345,9 +2342,6 @@ export type SuccessStory = ItemTypeDefinition<
     };
     tags: {
       type: 'links';
-    };
-    duotone_color2: {
-      type: 'color';
     };
     main_results: {
       type: 'rich_text';
@@ -2367,9 +2361,6 @@ export type SuccessStory = ItemTypeDefinition<
     };
     use_case: {
       type: 'link';
-    };
-    accent_color: {
-      type: 'color';
     };
     key_features: {
       type: 'links';
