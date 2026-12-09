@@ -248,6 +248,34 @@ export function seoOgUrlFromCanonical() {
   };
 }
 
+/** Escapes a text for the content of an element or the value of an attribute. */
+function escapeHtml(text: string) {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/**
+ * The HTML of the SEO tags. `Seo` of @datocms/astro does not escape the
+ * values: a title with a quote breaks its attribute, and a title with `<`
+ * starts a tag. The CDA gives the values with no escape, thus they get one
+ * escape here.
+ */
+export function renderSeoTags(tags: TitleMetaLinkTag[]) {
+  return tags
+    .map((tag) => {
+      if (tag.tag === 'title') return `<title>${escapeHtml(tag.content ?? '')}</title>`;
+      const attributes = Object.entries(tag.attributes ?? {})
+        .filter(([, value]) => typeof value === 'string')
+        .map(([key, value]) => `${key}="${escapeHtml(value as string)}"`)
+        .join(' ');
+      return `<${tag.tag} ${attributes} />`;
+    })
+    .join('\n');
+}
+
 export function extractFromSeoTags(tags: TitleMetaLinkTag[]) {
   const findAttr = (key: string) =>
     tags.find((t) => t.attributes?.name === key || t.attributes?.property === key)?.attributes

@@ -1,11 +1,12 @@
 ---
 import { Check, Link } from 'lucide';
-import { ContentLink, Seo, stripStega, type TitleMetaLinkTag } from '@datocms/astro';
+import { ContentLink, stripStega, type TitleMetaLinkTag } from '@datocms/astro';
 import { baseUrl, isDraftModeEnabled } from '~/lib/draftMode';
 import type { OgCardData } from '~/lib/ogCardUrl';
 import type { Theme } from '~/lib/theme';
 import {
   extractFromSeoTags,
+  renderSeoTags,
   pipeSeo,
   replaceSeoPageTitleSuffix,
   seoGeneratedCard,
@@ -103,7 +104,7 @@ const pageMeta = extractFromSeoTags(stripStega(finalSeo));
     <meta name="generator" content={Astro.generator} />
     <!-- Strip stega (content-link annotation) characters from head meta tags so
          that invisible markers don't inflate the <title> length in draft mode -->
-    <Seo data={stripStega(finalSeo)} />
+    <Fragment set:html={renderSeoTags(stripStega(finalSeo))} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
