@@ -18,29 +18,30 @@ The two Workers (`AGENTS.md`, "Deployment") change their hosts at the switch:
 
 - Draft mode comes from the host of the request: each host that is not `PUBLIC_HOSTNAME` shows the drafts and asks for basic auth (`src/lib/draftMode.ts`). Thus the switch changes `PUBLIC_HOSTNAME`.
 - DatoCMS purges the pages by cache tag through `/api/cache-tags-invalidate`. The cron of the public Worker purges the data sources every 10 minutes (`src/lib/dataSource.ts`, the KV `DATA_SOURCES`).
-- Workers Builds deploys both Workers from the branch `redesign`. At the switch, the branch becomes `main`: change it in both Workers.
+- Workers Builds deploys both Workers from the branch `redesign`. At the switch, the branch becomes `main`.
 
 ## Before the switch
 
 Do these steps a few days before. They do not change the current site.
 
-1. **The Fastly VCL.** Export the active version of the Fastly service and read each snippet. The site already does these:
+1. **The commits of `main`.** `main` still gets commits (they go to the current site). Before the merge, each of them must be on `redesign`. `git log --oneline redesign..origin/main` lists them; a commit that is already on `redesign` with a different hash (a cherry-pick) is not a problem. Port the others, and do this again just before the switch.
+2. **The Fastly VCL.** Export the active version of the Fastly service and read each snippet. The site already does these:
    - The country of the visitor (`client-geo-country`): the Worker now reads `request.cf.country` (`src/worker.ts`).
    - The host (`x-original-host`): the Worker reads the host of the request.
    - Surrogate keys: they are now `Cache-Tag`.
 
    Any other snippet (a redirect, a header, a different origin for a path, a rule for a bot) must move to `astro.config.ts`, `src/middleware.ts` or a zone rule. Do this before the switch.
 
-2. **Turnstile.** Add `www-draft.datocms.com` to the widget `[website] production` (`0x4AAAAAAErF5qflV0JALrvh`). It already has `www.datocms.com`.
-3. **Other apps.** The CMS, the dashboard, the status site, `sales-tools`, `try.datocms.com` and the assets worker load `https://www.datocms.com/fonts/`. `public/_headers` gives them CORS. Look for other URLs of `www.datocms.com` that the other repos load (`llms-txt`, `knowledge`), and check them on `www-next`.
-4. **A full crawl.** Fetch every URL of the sitemap on `www-next` and compare the status codes with `www`. Compare some `.md` pages with `https://www.datocms.com/<path>.md`.
+3. **Turnstile.** Add `www-draft.datocms.com` to the widget `[website] production` (`0x4AAAAAAErF5qflV0JALrvh`). It already has `www.datocms.com`.
+4. **Other apps.** The CMS, the dashboard, the status site, `sales-tools`, `try.datocms.com` and the assets worker load `https://www.datocms.com/fonts/`. `public/_headers` gives them CORS. Look for other URLs of `www.datocms.com` that the other repos load (`llms-txt`, `knowledge`), and check them on `www-next`.
+5. **A full crawl.** Fetch every URL of the sitemap on `www-next` and compare the status codes with `www`. Compare some `.md` pages with `https://www.datocms.com/<path>.md`.
 
 ## The switch
 
 Use Worker routes, not custom domains. A custom domain makes a new certificate, and the host can fail until Cloudflare issues it. A route uses the certificate that the zone already has, and you can remove a route in one step.
 
 1. **Proxy the DNS records.** In the zone `datocms.com`, set `www` (CNAME `t.sni.global.fastly.net`) and `www-draft` (CNAME to the ELB `dato-production-website-astro-al-…elb.amazonaws.com`) to _Proxied_. The traffic then goes Cloudflare → Fastly / ELB, as before. Check that `www` and `www-draft` still work. Fastly must accept the requests from Cloudflare: if it gives 4xx or 5xx, set the records back to _DNS only_ and look at the Fastly config before you continue.
-2. **Change the config** on the release branch:
+2. **Change the config** on `redesign`:
    - `cloudflare.build.env`: `PUBLIC_HOSTNAME=www.datocms.com`.
    - `wrangler.jsonc`, in the top level and in `env.draft`: `DEPLOYMENT_DESTINATION: "production"` and `DRAFT_MODE_HOSTNAME: "www-draft.datocms.com"`.
    - `wrangler.jsonc`, the routes:
@@ -57,7 +58,7 @@ Use Worker routes, not custom domains. A custom domain makes a new certificate, 
      ],
      ```
      Keep the `-next` hosts until the end of the switch. They show the drafts now (they are not `PUBLIC_HOSTNAME`), thus they ask for basic auth.
-3. **Deploy** both Workers (Workers Builds, or by hand). From this moment, the Workers answer `www` and `www-draft`.
+3. **Merge and deploy.** In both Workers, set the branch of Workers Builds to `main` (Settings → Build). Then merge `redesign` into `main` and push: Workers Builds deploys both Workers (or deploy by hand, `AGENTS.md`, "Deployment"). From this moment, the Workers answer `www` and `www-draft`. The merge removes the `Dockerfile`, `cubo.json5` and the deploy workflows, thus the push does not deploy Kubernetes.
 4. **Check**, at once:
    - `curl -sI https://www.datocms.com/pricing` two times: `cf-cache-status: MISS`, then `HIT`. No `x-robots-tag`.
    - `https://www.datocms.com/robots.txt` allows the crawlers, and the sitemap has `https://www.datocms.com/` URLs.
@@ -66,6 +67,8 @@ Use Worker routes, not custom domains. A custom domain makes a new certificate, 
    - A form (newsletter), and an item in Rollbar with the environment `production`.
    - A change of a record in DatoCMS: the page changes in a few seconds (the webhook `cache-tags invalidation - production`, id 28374, now reaches the Worker).
    - The Web Previews (frontend `Production`) and the SEO analysis plugin, which call `www-draft.datocms.com`.
+   - The images: an `/_image` URL from the HTML of the home loads on `www`.
+   - `https://www-draft.datocms.com/dev/emoji-pass`: each row says `ok` (the emoji pass uses the `HTMLRewriter` of the Workers runtime).
 
 ## Rollback
 
@@ -85,6 +88,7 @@ When the Workers have served the site for a week with no problem:
   - Remove the `-next` routes from `wrangler.jsonc`, and the `-next` hosts from the Turnstile widget.
   - Optional: make the `/*` routes custom domains, so that the DNS records do not point to Fastly and the ELB any more.
 - **Fastly**: deactivate the service of `www.datocms.com`.
+- **The privacy texts**: they say that Fastly serves the site. Change the section "Fastly" of `src/documents/gdpr.md` to Cloudflare, and change the service "Fastly CDN" in the iubenda policy (in the iubenda dashboard; `src/documents/privacy.json` is a copy of it).
 - **AWS and cubo**: stop the cubo app (production, staging1, staging2) and the ELB.
 - **GitHub**: delete the branches `production`, `staging1` and `staging2`, and the repository secrets of the cubo deploy.
 - **This repository**: delete this file.
