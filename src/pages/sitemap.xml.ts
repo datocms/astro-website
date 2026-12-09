@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { SitemapStream, streamToPromise } from 'sitemap';
 import { baseUrl } from '~/lib/draftMode';
 import { pictureUrl, picturesFor } from '~/lib/pictures';
+import { redirectTarget } from '~/lib/redirects';
 import { toArrayBuffer } from '~/lib/toArrayBuffer';
 import { handleUnexpectedError } from './api/_utils';
 
@@ -81,6 +82,11 @@ export const GET: APIRoute = async ({ request }) => {
       }
 
       if (BLACKLISTED_URL_PREFIXES.some((prefix) => url.startsWith(prefix))) {
+        continue;
+      }
+
+      // A path with a redirect is not a page: the sitemap lists only its target.
+      if (redirectTarget(new URL(url, base).pathname)) {
         continue;
       }
 
