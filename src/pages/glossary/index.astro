@@ -13,6 +13,7 @@ import { StructuredText } from '~/components/StructuredText';
 import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
 import { buildUrlFromGql } from '~/lib/datocms/gqlUrlBuilder';
+import { linkLabel } from '~/lib/datocms/gqlUrlBuilder/labels';
 import { baseUrl } from '~/lib/draftMode';
 import { mainEntityRefs } from '~/lib/jsonLd';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
@@ -34,16 +35,12 @@ if (!page || entries.length === 0) {
  * goes. An entry with no record (a page that is not in the CMS) has only a
  * URL, and a text that does not name a place.
  */
-const readMoreLabels = {
-  AcademyChapterRecord: 'Learn more in the Academy',
-  BlogPostRecord: 'Read the blog post',
-  DocPageRecord: 'Read the docs',
-  FeatureRecord: 'See the feature',
-} as const;
-
 function readMore(entry: (typeof entries)[number]) {
   if (entry.link) {
-    return { href: buildUrlFromGql(entry.link), label: readMoreLabels[entry.link.__typename] };
+    return {
+      href: buildUrlFromGql(entry.link),
+      label: linkLabel(entry.link.__typename, 'sentence'),
+    };
   }
   if (entry.url) return { href: entry.url, label: 'Read more' };
   return null;
