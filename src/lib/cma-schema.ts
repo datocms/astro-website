@@ -424,26 +424,6 @@ export const CtaButton = {
   REF: { type: 'item_type', id: '1989011' },
 } as const;
 
-export type Customer = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810921',
-  {
-    logo: {
-      type: 'file';
-    };
-    name: {
-      type: 'string';
-    };
-    position: {
-      type: 'integer';
-    };
-  }
->;
-export const Customer = {
-  ID: '810921',
-  REF: { type: 'item_type', id: '810921' },
-} as const;
-
 export type CustomerStoriesIndex = ItemTypeDefinition<
   EnvironmentSettings,
   'S9fiDLO0SE2OWqJrSIKDcA',
@@ -2984,7 +2964,6 @@ export type AnyModel =
   | ChangelogEntry
   | Continent
   | Country
-  | Customer
   | CustomerStoriesIndex
   | CustomerStory
   | Department

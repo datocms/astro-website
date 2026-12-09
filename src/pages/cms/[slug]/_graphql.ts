@@ -1,6 +1,5 @@
 import { QuoteReviewFragment } from '~/components/Quote';
 import { ResponsiveImageFragment } from '~/components/ResponsiveImage';
-import { executeQueryOutsideAstro } from '~/lib/datocms/executeQuery';
 import { graphql } from '~/lib/datocms/graphql';
 import { ShowcaseProjectUrlFragment } from '~/lib/datocms/gqlUrlBuilder/showcaseProject';
 import type { ParamsToRecordIdFn } from '~/pages/api/normalize-structured-text/_utils/pathnameToRecordId';
@@ -57,22 +56,5 @@ export const slugs = ['astro-cms', 'nextjs-cms', 'nuxtjs-cms', 'svelte-cms'];
 export const buildSitemapUrls: BuildSitemapUrlsFn = async () =>
   slugs.map((slug) => ({ url: `/cms/${slug}` }));
 
-// The landing page records of the CMS keep the links to these pages from
-// Structured Text across the site. The Astro page has no record.
-export const paramsToRecordId: ParamsToRecordIdFn<{ slug: string }> = async ({
-  executeQueryOptions,
-  params: { slug },
-}) => {
-  const { entity } = await executeQueryOutsideAstro(
-    graphql(/* GraphQL */ `
-      query ParamsToRecordId($slug: String!) {
-        entity: landingPage(filter: { slug: { eq: $slug } }) {
-          id
-        }
-      }
-    `),
-    { ...executeQueryOptions, variables: { slug } },
-  );
-
-  return entity?.id;
-};
+// A framework page has no record in the CMS: a link to it stays a URL.
+export const paramsToRecordId: ParamsToRecordIdFn<{ slug: string }> = async () => undefined;
