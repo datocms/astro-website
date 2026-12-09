@@ -38,9 +38,9 @@ Do these steps a few days before. They do not change the current site.
 
    Any other snippet (a redirect, a header, a different origin for a path, a rule for a bot) must move to `astro.config.ts`, `src/middleware.ts` or a zone rule. Do this before the switch.
 
-3. **Turnstile.** Add `www-draft.datocms.com` to the widget `[website] production` (`0x4AAAAAAErF5qflV0JALrvh`). It already has `www.datocms.com`.
-4. **Other apps.** The CMS, the dashboard, the status site, `sales-tools`, `try.datocms.com` and the assets worker load `https://www.datocms.com/fonts/`. `public/_headers` gives them CORS. Look for other URLs of `www.datocms.com` that the other repos load (`llms-txt`, `knowledge`), and check them on `www-next`.
-5. **A full crawl.** Fetch every URL of the sitemap on `www-next` and compare the status codes with `www`. Compare some `.md` pages with `https://www.datocms.com/<path>.md`.
+3. **Turnstile** (done on 2026-12-09). Add `www-draft.datocms.com` to the widget `[website] production` (`0x4AAAAAAErF5qflV0JALrvh`). It already has `www.datocms.com`.
+4. **Other apps** (done on 2026-12-09: the fonts, `cookieConsent.js` and the `llms` files give the same status and headers on `www-next`; `llms-txt` has `global_fetch_strictly_public`). The CMS, the dashboard, the status site, `sales-tools`, `try.datocms.com` and the assets worker load `https://www.datocms.com/fonts/`. `public/_headers` gives them CORS. Look for other URLs of `www.datocms.com` that the other repos load (`llms-txt`, `knowledge`), and check them on `www-next`.
+5. **A full crawl** (done on 2026-12-09, see "Known issues"). Fetch every URL of the sitemap on `www-next` and compare the status codes with `www`. Compare some `.md` pages with `https://www.datocms.com/<path>.md`.
 6. **The apex** (done on 2026-12-09). The record of `datocms.com` is a CNAME to `t.sni.global.fastly.net`, and Fastly sent `datocms.com` to `www.datocms.com` with a 307. Now the Redirect Rule `Apex to www` of the zone (the host `datocms.com`, a 301 to `concat("https://www.datocms.com", http.request.uri.path)`, with the query string) does it, and the record is _Proxied_. Thus Fastly no longer gets the requests of the apex. To check: `curl -sI https://datocms.com/pricing` gives a 301 to `https://www.datocms.com/pricing` with `server: cloudflare`.
 
 ## The switch
@@ -103,5 +103,5 @@ When the Workers have served the site for a week with no problem:
 
 ## Known issues
 
-- During the first crawl, 4 of 1,987 uncached renders failed with the error "The Workers runtime canceled this request because it detected that your Worker's code had hung". The same pages worked at the next request. Then a test of 300 uncached renders, 24 in parallel, had no failure. The cause is not known.
+- During the first crawl, 4 of 1,987 uncached renders failed with the error "The Workers runtime canceled this request because it detected that your Worker's code had hung". The same pages worked at the next request. Then a test of 300 uncached renders, 24 in parallel, had no failure. The cause is not known. The crawl of 2026-12-09 had 7 failures in 1,992 uncached renders (500), and each page worked at the next request. Look for the cause in the logs of the Worker (Observability) before the switch.
 - The Slack invite gives `inviter_email_not_verified`. This is a problem of the Slack account, not of the Worker.
