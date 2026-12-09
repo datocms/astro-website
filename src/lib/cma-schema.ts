@@ -49,9 +49,6 @@ export type AcademyCourse = ItemTypeDefinition<
   EnvironmentSettings,
   'U3kd4iQNQbeKldEq1whk8Q',
   {
-    illustration: {
-      type: 'string';
-    };
     name: {
       type: 'string';
     };
@@ -160,12 +157,6 @@ export type BlogPost = ItemTypeDefinition<
   EnvironmentSettings,
   '810907',
   {
-    cover_image: {
-      type: 'file';
-    };
-    seo_h1: {
-      type: 'string';
-    };
     pixel_cover: {
       type: 'file';
     };
@@ -263,9 +254,6 @@ export type ChangelogCategory = ItemTypeDefinition<
     name: {
       type: 'string';
     };
-    color: {
-      type: 'color';
-    };
     position: {
       type: 'integer';
     };
@@ -286,15 +274,12 @@ export type ChangelogEntry = ItemTypeDefinition<
     title: {
       type: 'string';
     };
-    seo: {
-      type: 'seo';
-    };
-    show_in_blog: {
-      type: 'boolean';
-    };
     content: {
       type: 'structured_text';
       blocks: Image | InternalVideo | TabsBlock | CopyPromptButtonBlock;
+    };
+    seo: {
+      type: 'seo';
     };
     categories: {
       type: 'links';
@@ -432,18 +417,6 @@ export type CtaButton = ItemTypeDefinition<
     url: {
       type: 'string';
     };
-    font_size: {
-      type: 'string';
-    };
-    padding: {
-      type: 'string';
-    };
-    style: {
-      type: 'string';
-    };
-    alignment: {
-      type: 'string';
-    };
   }
 >;
 export const CtaButton = {
@@ -492,26 +465,23 @@ export type CustomerStory = ItemTypeDefinition<
     cover_image: {
       type: 'file';
     };
-    seo_h1: {
-      type: 'string';
-    };
     seo_settings: {
       type: 'seo';
     };
     title: {
       type: 'string';
     };
-    slug: {
-      type: 'slug';
-    };
     yoast_analysis: {
       type: 'json';
     };
-    agency: {
-      type: 'link';
-    };
     canonical_url: {
       type: 'string';
+    };
+    slug: {
+      type: 'slug';
+    };
+    agency: {
+      type: 'link';
     };
     excerpt: {
       type: 'structured_text';
@@ -783,9 +753,6 @@ export type DocsHomeSectionBlock = ItemTypeDefinition<
   EnvironmentSettings,
   'LPUbZKMLS4eQxDdRsESXFg',
   {
-    kicker: {
-      type: 'string';
-    };
     title: {
       type: 'string';
     };
