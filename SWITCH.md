@@ -19,7 +19,7 @@ Two Workers come from the same code and the same `wrangler.jsonc`:
 - They are two Workers because the cache of a Worker does not separate its hostnames. With one Worker, the draft host gives the public page from the cache, with no basic auth.
 - `CLOUDFLARE_ENV=draft` at build time selects the draft Worker (`env.draft` in `wrangler.jsonc`).
 - Draft mode comes from the host of the request: each host that is not `PUBLIC_HOSTNAME` shows the drafts and asks for basic auth (`src/lib/draftMode.ts`).
-- `PUBLIC_HOSTNAME` and the other public values that go in the bundle are in `cloudflare.build.env`. The secrets are secrets of each Worker (`wrangler secret bulk`). Both Workers have the values of `.env.production`.
+- `PUBLIC_HOSTNAME` and the other public values that go in the bundle are in `cloudflare.build.env`. The secrets are secrets of each Worker (`wrangler secret bulk`): both Workers have the secrets that `astro.config.ts` declares, and no other.
 - DatoCMS purges the pages by cache tag through `/api/cache-tags-invalidate`. The cron purges the data sources every 10 minutes (`src/lib/dataSource.ts`, the KV `DATA_SOURCES`).
 - A deploy makes a new version id. The cache provider puts that id in a tag of each page, so after a deploy every page is a MISS one time.
 
@@ -110,7 +110,6 @@ When the Workers have served the site for a week with no problem:
   - Remove the frontend `Next (Cloudflare)` from the Web Previews plugin.
 - **Cloudflare**:
   - Remove the `-next` routes from `wrangler.jsonc`, and the `-next` hosts from the Turnstile widget.
-  - Delete the secrets that no code reads: `wrangler secret delete FASTLY_KEY` and `FASTLY_SERVICE_ID`, on both Workers.
   - Optional: make the `/*` routes custom domains, so that the DNS records do not point to Fastly and the ELB any more.
 - **Fastly**: deactivate the service of `www.datocms.com`.
 - **AWS and cubo**: stop the cubo app (production, staging1, staging2) and the ELB.
