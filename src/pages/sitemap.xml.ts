@@ -81,6 +81,11 @@ export const GET: APIRoute = async ({ request }) => {
         continue;
       }
 
+      // The page after a form has a noindex (seoNoindex): it is not a page to find.
+      if (url.endsWith('/thanks')) {
+        continue;
+      }
+
       if (BLACKLISTED_URL_PREFIXES.some((prefix) => url.startsWith(prefix))) {
         continue;
       }

@@ -177,6 +177,15 @@ export function seoDescription(rawDescription: string) {
   ];
 }
 
+/**
+ * Asks the search engines not to index the page: for a page that is a step of
+ * a flow (the page after a form), not a page to find. The sitemap does not
+ * list such a page either.
+ */
+export function seoNoindex() {
+  return seoMeta('robots', 'noindex');
+}
+
 export function seoTwitterCard(type: 'summary' | 'summary_large_image') {
   return seoMeta('twitter:card', type);
 }

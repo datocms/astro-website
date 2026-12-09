@@ -5,11 +5,16 @@
 import { ContactSection } from '~/components/ContactSection';
 import { contact, thanksSeo } from '~/data/contact';
 import Layout from '~/layouts/Layout.astro';
-import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
+import { overrideSeo, seoDescription, seoNoindex, seoTitle } from '~/lib/datocms/seo';
 import { GOOGLE_ADS_CONVERSIONS } from '~/lib/googleAds';
 import { teamCard } from '~/lib/ogCards';
 
-const seo = overrideSeo([], seoTitle(thanksSeo.title), seoDescription(thanksSeo.description));
+const seo = overrideSeo(
+  [],
+  seoTitle(thanksSeo.title),
+  seoDescription(thanksSeo.description),
+  seoNoindex(),
+);
 // The people of the team who answer the page are on its OG card.
 const ogCard = await teamCard(
   Astro,
