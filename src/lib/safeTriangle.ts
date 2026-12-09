@@ -1,3 +1,6 @@
+/** The `release` of the area whose bubble is kept now. */
+let active: (() => void) | null = null;
+
 /**
  * Keeps a bubble open while the pointer goes from its trigger to it. It is
  * the "safe triangle" of the menus of macOS, and `safePolygon` of Floating
@@ -25,11 +28,15 @@ export function safeTriangle(
   const release = () => {
     stop?.();
     stop = null;
+    if (active === release) active = null;
     hold(false);
   };
 
   const onLeave = (event: PointerEvent) => {
     if (event.pointerType === 'touch') return;
+    // On its way, the pointer can leave a cell that is under the bubble of
+    // a different area. Only one bubble is kept at a time: the first one.
+    if (active && active !== release) return;
     // A bubble with no box (display: none) has nothing to keep.
     const rect = bubble.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
@@ -39,6 +46,7 @@ export function safeTriangle(
     if (!a || !b) return;
 
     release();
+    active = release;
     hold(true);
 
     let restTimer = window.setTimeout(release, restMs);
