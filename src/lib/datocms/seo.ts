@@ -216,6 +216,29 @@ export function seoCanonicalIfMissing(href: string) {
   };
 }
 
+/**
+ * Adds `og:url` when the tags do not have it. Its value is the canonical URL of
+ * the tags, thus run this step after `seoCanonicalIfMissing`.
+ */
+export function seoOgUrlFromCanonical() {
+  return (tags: TitleMetaLinkTag[]) => {
+    if (tags.some((tag) => tag.tag === 'meta' && tag.attributes?.property === 'og:url')) {
+      return tags;
+    }
+    const canonical = tags.find((tag) => tag.tag === 'link' && tag.attributes?.rel === 'canonical')
+      ?.attributes?.href;
+    if (!canonical) return tags;
+    return [
+      ...tags,
+      {
+        tag: 'meta',
+        attributes: { property: 'og:url', content: canonical },
+        content: null,
+      } as TitleMetaLinkTag,
+    ];
+  };
+}
+
 export function extractFromSeoTags(tags: TitleMetaLinkTag[]) {
   const findAttr = (key: string) =>
     tags.find((t) => t.attributes?.name === key || t.attributes?.property === key)?.attributes

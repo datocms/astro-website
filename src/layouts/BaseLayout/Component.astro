@@ -10,6 +10,7 @@ import {
   replaceSeoPageTitleSuffix,
   seoGeneratedCard,
   seoCanonicalIfMissing,
+  seoOgUrlFromCanonical,
 } from '~/lib/datocms/seo';
 import { organizationNode, webPageNode, websiteNode } from '~/lib/jsonLd';
 import { picturesFor } from '~/lib/pictures';
@@ -86,6 +87,7 @@ const finalSeo = pipeSeo(
   seoGeneratedCard(Astro, ogCard),
   suffix ? replaceSeoPageTitleSuffix(suffix) : undefined,
   seoCanonicalIfMissing(canonicalHref),
+  seoOgUrlFromCanonical(),
 );
 
 const base = baseUrl(Astro);
