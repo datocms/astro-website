@@ -1958,6 +1958,9 @@ export type SuccessStory = ItemTypeDefinition<
     tags: {
       type: 'links';
     };
+    key_features: {
+      type: 'links';
+    };
     name: {
       type: 'string';
     };
@@ -1970,10 +1973,7 @@ export type SuccessStory = ItemTypeDefinition<
     title: {
       type: 'structured_text';
     };
-    use_case: {
-      type: 'link';
-    };
-    key_features: {
+    industry: {
       type: 'links';
     };
     logo: {
@@ -1981,9 +1981,6 @@ export type SuccessStory = ItemTypeDefinition<
     };
     subtitle: {
       type: 'structured_text';
-    };
-    industry: {
-      type: 'links';
     };
     partner: {
       type: 'link';
@@ -2341,137 +2338,6 @@ export const TutorialVideo = {
   REF: { type: 'item_type', id: '1989853' },
 } as const;
 
-export type UseCaseCallout = ItemTypeDefinition<
-  EnvironmentSettings,
-  'IlHaJt28TL6yyA3s7LeOpg',
-  {
-    image: {
-      type: 'file';
-    };
-    title: {
-      type: 'string';
-    };
-    description: {
-      type: 'structured_text';
-    };
-    features: {
-      type: 'rich_text';
-      blocks: UseCaseFeature;
-    };
-  }
->;
-export const UseCaseCallout = {
-  ID: 'IlHaJt28TL6yyA3s7LeOpg',
-  REF: { type: 'item_type', id: 'IlHaJt28TL6yyA3s7LeOpg' },
-} as const;
-
-export type UseCaseFeature = ItemTypeDefinition<
-  EnvironmentSettings,
-  'RTkvuDGkQIaOL47H-TxDIg',
-  {
-    icon: {
-      type: 'file';
-    };
-    title: {
-      type: 'string';
-    };
-    description: {
-      type: 'structured_text';
-    };
-  }
->;
-export const UseCaseFeature = {
-  ID: 'RTkvuDGkQIaOL47H-TxDIg',
-  REF: { type: 'item_type', id: 'RTkvuDGkQIaOL47H-TxDIg' },
-} as const;
-
-export type UseCasePage = ItemTypeDefinition<
-  EnvironmentSettings,
-  'AEpdxu11TLq_NGCUWlqJcA',
-  {
-    features_header: {
-      type: 'string';
-    };
-    quotes_header: {
-      type: 'structured_text';
-    };
-    success_story_header: {
-      type: 'structured_text';
-    };
-    title: {
-      type: 'structured_text';
-    };
-    header: {
-      type: 'structured_text';
-    };
-    heading: {
-      type: 'string';
-    };
-    headline: {
-      type: 'structured_text';
-    };
-    navigation_bar_title: {
-      type: 'string';
-    };
-    subtitle: {
-      type: 'structured_text';
-    };
-    description: {
-      type: 'structured_text';
-    };
-    hero_customer: {
-      type: 'file';
-    };
-    quotes: {
-      type: 'links';
-    };
-    summary: {
-      type: 'structured_text';
-    };
-    callout: {
-      type: 'rich_text';
-      blocks: UseCaseCallout;
-    };
-    case_study: {
-      type: 'link';
-    };
-    hero_product: {
-      type: 'file';
-    };
-    starter_title: {
-      type: 'structured_text';
-    };
-    hero_image: {
-      type: 'file';
-    };
-    image: {
-      type: 'file';
-    };
-    starter_description: {
-      type: 'structured_text';
-    };
-    link: {
-      type: 'string';
-    };
-    slug: {
-      type: 'slug';
-    };
-    seo: {
-      type: 'seo';
-    };
-    starter_image: {
-      type: 'file';
-    };
-    readability: {
-      type: 'json';
-    };
-  }
->;
-export const UseCasePage = {
-  ID: 'AEpdxu11TLq_NGCUWlqJcA',
-  REF: { type: 'item_type', id: 'AEpdxu11TLq_NGCUWlqJcA' },
-} as const;
-
 export type UserGuidesChapter = ItemTypeDefinition<
   EnvironmentSettings,
   'd5_WObmoRb-vKEv8wUTznA',
@@ -2623,8 +2489,6 @@ export type AnyBlock =
   | TabsBlock
   | TestimonialCard
   | TutorialVideo
-  | UseCaseCallout
-  | UseCaseFeature
   | Video
   | YoutubeVideoResource;
 export type AnyModel =
@@ -2690,7 +2554,6 @@ export type AnyModel =
   | TechPartnersPage
   | TemplateDemo
   | TryTutorial
-  | UseCasePage
   | UserGuidesChapter
   | UserGuidesEpisode
   | UserGuidesHome
