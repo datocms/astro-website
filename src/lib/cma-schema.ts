@@ -301,35 +301,6 @@ export const CloneButtonForm = {
   REF: { type: 'item_type', id: '810884' },
 } as const;
 
-export type CodeExcerptBlock = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810886',
-  {
-    title: {
-      type: 'structured_text';
-    };
-    content: {
-      type: 'structured_text';
-    };
-    code: {
-      type: 'text';
-    };
-    language: {
-      type: 'string';
-    };
-    github_repo_title: {
-      type: 'string';
-    };
-    github_package_name: {
-      type: 'string';
-    };
-  }
->;
-export const CodeExcerptBlock = {
-  ID: '810886',
-  REF: { type: 'item_type', id: '810886' },
-} as const;
-
 export type CodesandboxEmbedBlock = ItemTypeDefinition<
   EnvironmentSettings,
   '1113148',
@@ -1012,16 +983,6 @@ export const GlossaryPage = {
   REF: { type: 'item_type', id: 'aS9vaBovQeSezaqiNBFqag' },
 } as const;
 
-export type GraphqlDemoBlock = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810957',
-  {}
->;
-export const GraphqlDemoBlock = {
-  ID: '810957',
-  REF: { type: 'item_type', id: '810957' },
-} as const;
-
 export type HomePage = ItemTypeDefinition<
   EnvironmentSettings,
   '810896',
@@ -1074,23 +1035,6 @@ export type ImageCarousel = ItemTypeDefinition<
 export const ImageCarousel = {
   ID: 'HX6gB2qVTHqjaHQL6EnJkw',
   REF: { type: 'item_type', id: 'HX6gB2qVTHqjaHQL6EnJkw' },
-} as const;
-
-export type ImageTransformationsBlock = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810893',
-  {
-    title: {
-      type: 'structured_text';
-    };
-    content: {
-      type: 'structured_text';
-    };
-  }
->;
-export const ImageTransformationsBlock = {
-  ID: '810893',
-  REF: { type: 'item_type', id: '810893' },
 } as const;
 
 export type Importer = ItemTypeDefinition<
@@ -1217,138 +1161,6 @@ export type InternalVideo = ItemTypeDefinition<
 export const InternalVideo = {
   ID: '810948',
   REF: { type: 'item_type', id: '810948' },
-} as const;
-
-export type LandingCdnMapBlock = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810958',
-  {
-    title: {
-      type: 'structured_text';
-    };
-    description: {
-      type: 'structured_text';
-    };
-  }
->;
-export const LandingCdnMapBlock = {
-  ID: '810958',
-  REF: { type: 'item_type', id: '810958' },
-} as const;
-
-export type LandingPage = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810906',
-  {
-    docs_url: {
-      type: 'string';
-    };
-    name: {
-      type: 'string';
-    };
-    seo_h1: {
-      type: 'string';
-    };
-    demo: {
-      type: 'link';
-    };
-    slug: {
-      type: 'slug';
-    };
-    subtitle: {
-      type: 'text';
-    };
-    integration: {
-      type: 'link';
-    };
-    seo: {
-      type: 'seo';
-    };
-    title: {
-      type: 'structured_text';
-    };
-    yoast_analysis: {
-      type: 'json';
-    };
-    content: {
-      type: 'rich_text';
-      blocks:
-        | CodeExcerptBlock
-        | ImageTransformationsBlock
-        | QuoteLink
-        | ModularBlocksBlock
-        | LandingProgressiveImagesBlock
-        | GraphqlDemoBlock
-        | LandingCdnMapBlock
-        | TryDemoBlock
-        | LandingVideoBlock
-        | ShopifyProduct;
-    };
-  }
->;
-export const LandingPage = {
-  ID: '810906',
-  REF: { type: 'item_type', id: '810906' },
-} as const;
-
-export type LandingProgressiveImagesBlock = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810956',
-  {
-    title: {
-      type: 'structured_text';
-    };
-    content: {
-      type: 'structured_text';
-    };
-    github_repo_title: {
-      type: 'string';
-    };
-    github_package_name: {
-      type: 'string';
-    };
-  }
->;
-export const LandingProgressiveImagesBlock = {
-  ID: '810956',
-  REF: { type: 'item_type', id: '810956' },
-} as const;
-
-export type LandingVideoBlock = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810960',
-  {
-    title: {
-      type: 'structured_text';
-    };
-    content: {
-      type: 'structured_text';
-    };
-    video: {
-      type: 'file';
-    };
-  }
->;
-export const LandingVideoBlock = {
-  ID: '810960',
-  REF: { type: 'item_type', id: '810960' },
-} as const;
-
-export type ModularBlocksBlock = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810955',
-  {
-    title: {
-      type: 'structured_text';
-    };
-    content: {
-      type: 'structured_text';
-    };
-  }
->;
-export const ModularBlocksBlock = {
-  ID: '810955',
-  REF: { type: 'item_type', id: '810955' },
 } as const;
 
 export type MultipleDemosBlock = ItemTypeDefinition<
@@ -1930,20 +1742,6 @@ export const QuestionAnswer = {
   REF: { type: 'item_type', id: '810941' },
 } as const;
 
-export type QuoteLink = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810950',
-  {
-    quote: {
-      type: 'link';
-    };
-  }
->;
-export const QuoteLink = {
-  ID: '810950',
-  REF: { type: 'item_type', id: '810950' },
-} as const;
-
 export type ReactUiLiveExample = ItemTypeDefinition<
   EnvironmentSettings,
   '1470085',
@@ -2056,20 +1854,6 @@ export type SchemaMigration = ItemTypeDefinition<
 export const SchemaMigration = {
   ID: '810909',
   REF: { type: 'item_type', id: '810909' },
-} as const;
-
-export type ShopifyProduct = ItemTypeDefinition<
-  EnvironmentSettings,
-  '2093824',
-  {
-    shopify_product_id: {
-      type: 'string';
-    };
-  }
->;
-export const ShopifyProduct = {
-  ID: '2093824',
-  REF: { type: 'item_type', id: '2093824' },
 } as const;
 
 export type ShowcaseProject = ItemTypeDefinition<
@@ -2520,23 +2304,6 @@ export const TestimonialCard = {
   REF: { type: 'item_type', id: 'CM-WSZTuQAKndTLqw0czvg' },
 } as const;
 
-export type TryDemoBlock = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810959',
-  {
-    title: {
-      type: 'structured_text';
-    };
-    content: {
-      type: 'structured_text';
-    };
-  }
->;
-export const TryDemoBlock = {
-  ID: '810959',
-  REF: { type: 'item_type', id: '810959' },
-} as const;
-
 export type TryTutorial = ItemTypeDefinition<
   EnvironmentSettings,
   'IRlMog2vQN2RnipE9NZCTw',
@@ -2820,7 +2587,6 @@ export const YoutubeVideoResource = {
 
 export type AnyBlock =
   | CloneButtonForm
-  | CodeExcerptBlock
   | CodesandboxEmbedBlock
   | CopyPromptButtonBlock
   | CtaButton
@@ -2836,17 +2602,11 @@ export type AnyBlock =
   | FeatureLink
   | FeatureRegularCard
   | GithubNpmBadge
-  | GraphqlDemoBlock
   | Image
   | ImageCarousel
-  | ImageTransformationsBlock
   | Importer
   | InDepthCtaBlock
   | InternalVideo
-  | LandingCdnMapBlock
-  | LandingProgressiveImagesBlock
-  | LandingVideoBlock
-  | ModularBlocksBlock
   | MultipleDemosBlock
   | OtherVideoResource
   | PageLink
@@ -2854,17 +2614,14 @@ export type AnyBlock =
   | ProcessStepBlock
   | ProductDifference
   | QuestionAnswer
-  | QuoteLink
   | ReactUiLiveExample
   | ReasonToConsider
-  | ShopifyProduct
   | ShowcaseProjectBlock
   | SuccessStoryNumber
   | TabBlock
   | Table
   | TabsBlock
   | TestimonialCard
-  | TryDemoBlock
   | TutorialVideo
   | UseCaseCallout
   | UseCaseFeature
@@ -2902,7 +2659,6 @@ export type AnyModel =
   | InDepthCta
   | Industry
   | Integration
-  | LandingPage
   | Partner
   | PartnerTestimonial
   | PartnersPage

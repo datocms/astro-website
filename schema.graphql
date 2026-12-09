@@ -33,7 +33,7 @@ type AcademyChapterModelContentField {
   value: JsonField!
 }
 
-union AcademyChapterModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union AcademyChapterModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Linking fields"""
 enum AcademyChapterModelFieldsReferencingAcademyChapterModel {
@@ -359,36 +359,6 @@ type AcademyChapterRecord implements RecordInterface {
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
     filter: GlossaryEntryModelFilter
-  ): CollectionMetadata!
-  _allReferencingLandingPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndAcademyChapter
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: LandingPageModelFilter
-    orderBy: [LandingPageModelOrderBy] = [_updatedAt_DESC]
-  ): [LandingPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingLandingPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndAcademyChapter
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: LandingPageModelFilter
   ): CollectionMetadata!
   _allReferencingPartners(
     """Specifies how to filter linking records"""
@@ -1151,7 +1121,7 @@ input BlogPostModelContentFieldFilter {
   blocks: BlogPostModelContentFieldBlocksFilter
 }
 
-union BlogPostModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union BlogPostModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 type BlogPostModelExcerptField {
   blocks: [String!]!
@@ -1160,7 +1130,7 @@ type BlogPostModelExcerptField {
   value: JsonField!
 }
 
-union BlogPostModelExcerptLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union BlogPostModelExcerptLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Linking fields"""
 enum BlogPostModelFieldsReferencingAcademyChapterModel {
@@ -1430,7 +1400,7 @@ type ChangelogEntryModelContentField {
   value: JsonField!
 }
 
-union ChangelogEntryModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union ChangelogEntryModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Linking fields"""
 enum ChangelogEntryModelFieldsReferencingAcademyChapterModel {
@@ -1599,64 +1569,6 @@ type CloneButtonFormRecord implements RecordInterface {
   _updatedAt: DateTime!
   createdAt: DateTime!
   id: ItemId!
-  updatedAt: DateTime!
-}
-
-type CodeExcerptBlockModelContentField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-input CodeExcerptBlockModelFilter {
-  id: ItemIdFilter
-  code: TextFilter
-  githubPackageName: StringFilter
-  githubRepoTitle: StringFilter
-  language: StringFilter
-  OR: [CodeExcerptBlockModelFilter]
-  AND: [CodeExcerptBlockModelFilter]
-}
-
-type CodeExcerptBlockModelTitleField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-"""Block of type 💻 Code excerpt block (code_excerpt_block)"""
-type CodeExcerptBlockRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  code(
-    """Process content as markdown"""
-    markdown: Boolean
-  ): String!
-  content: CodeExcerptBlockModelContentField
-  createdAt: DateTime!
-  githubPackageName: String
-  githubRepoTitle: String
-  id: ItemId!
-  language: String!
-  title: CodeExcerptBlockModelTitleField!
   updatedAt: DateTime!
 }
 
@@ -2084,7 +1996,7 @@ input CustomerStoryModelContentFieldFilter {
   blocks: CustomerStoryModelContentFieldBlocksFilter
 }
 
-union CustomerStoryModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union CustomerStoryModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 type CustomerStoryModelExcerptField {
   blocks: [String!]!
@@ -2460,7 +2372,7 @@ type DocCalloutModelTextField {
   value: JsonField!
 }
 
-union DocCalloutModelTextLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union DocCalloutModelTextLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Block of type Doc Callout (doc_callout)"""
 type DocCalloutRecord implements RecordInterface {
@@ -2743,7 +2655,7 @@ input DocPageModelContentFieldFilter {
   blocks: DocPageModelContentFieldBlocksFilter
 }
 
-union DocPageModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union DocPageModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Linking fields"""
 enum DocPageModelFieldsReferencingAcademyChapterModel {
@@ -3134,36 +3046,6 @@ type DocPageRecord implements RecordInterface {
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
     filter: GlossaryEntryModelFilter
-  ): CollectionMetadata!
-  _allReferencingLandingPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndDocPage
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: LandingPageModelFilter
-    orderBy: [LandingPageModelOrderBy] = [_updatedAt_DESC]
-  ): [LandingPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingLandingPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndDocPage
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: LandingPageModelFilter
   ): CollectionMetadata!
   _allReferencingPartners(
     """Specifies how to filter linking records"""
@@ -3708,7 +3590,7 @@ type FaqModelAnswerField {
   value: JsonField!
 }
 
-union FaqModelAnswerLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union FaqModelAnswerLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Linking fields"""
 enum FaqModelFieldsReferencingAcademyChapterModel {
@@ -4580,37 +4462,6 @@ type GlossaryPageRecord implements RecordInterface {
   updatedAt: DateTime!
 }
 
-input GraphqlDemoBlockModelFilter {
-  id: ItemIdFilter
-  OR: [GraphqlDemoBlockModelFilter]
-  AND: [GraphqlDemoBlockModelFilter]
-}
-
-"""Block of type GraphQL Demo (graphql_demo_block)"""
-type GraphqlDemoBlockRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  createdAt: DateTime!
-  id: ItemId!
-  updatedAt: DateTime!
-}
-
 """Record of type 🏠 Home page (home_page)"""
 type HomePageRecord implements RecordInterface {
   _createdAt: DateTime!
@@ -4906,55 +4757,6 @@ type ImageTitleFileField implements FileFieldInterface {
   ): String!
   video: UploadVideoField
   width: IntType!
-}
-
-type ImageTransformationsBlockModelContentField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-input ImageTransformationsBlockModelFilter {
-  id: ItemIdFilter
-  OR: [ImageTransformationsBlockModelFilter]
-  AND: [ImageTransformationsBlockModelFilter]
-}
-
-type ImageTransformationsBlockModelTitleField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-"""
-Block of type Image transformations block (image_transformations_block)
-"""
-type ImageTransformationsBlockRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  content: ImageTransformationsBlockModelContentField
-  createdAt: DateTime!
-  id: ItemId!
-  title: ImageTransformationsBlockModelTitleField!
-  updatedAt: DateTime!
 }
 
 input ImgixParams {
@@ -7246,36 +7048,6 @@ enum IntegrationModelOrderBy {
 
 """Record of type 🔧 Integration (integration)"""
 type IntegrationRecord implements RecordInterface {
-  _allReferencingLandingPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndIntegration
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: LandingPageModelFilter
-    orderBy: [LandingPageModelOrderBy] = [_updatedAt_DESC]
-  ): [LandingPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingLandingPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndIntegration
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: LandingPageModelFilter
-  ): CollectionMetadata!
   _allReferencingPartners(
     """Specifies how to filter linking records"""
     through: InverseRelationshipFilterBetweenPartnerAndIntegration
@@ -7954,84 +7726,6 @@ input InverseRelationshipFieldFilterBetweenGlossaryEntryAndDocPage {
   Filter linking records that do not reference current record in any of the specified fields
   """
   notIn: [GlossaryEntryModelFieldsReferencingDocPageModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenLandingPageAndAcademyChapter {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [LandingPageModelFieldsReferencingAcademyChapterModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [LandingPageModelFieldsReferencingAcademyChapterModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenLandingPageAndDocPage {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [LandingPageModelFieldsReferencingDocPageModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [LandingPageModelFieldsReferencingDocPageModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenLandingPageAndIntegration {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [LandingPageModelFieldsReferencingIntegrationModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [LandingPageModelFieldsReferencingIntegrationModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenLandingPageAndPartner {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [LandingPageModelFieldsReferencingPartnerModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [LandingPageModelFieldsReferencingPartnerModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenLandingPageAndPlugin {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [LandingPageModelFieldsReferencingPluginModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [LandingPageModelFieldsReferencingPluginModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenLandingPageAndUserGuidesEpisode {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [LandingPageModelFieldsReferencingUserGuidesEpisodeModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [LandingPageModelFieldsReferencingUserGuidesEpisodeModel!]
 }
 
 """Specifies how to filter by linking fields"""
@@ -9066,60 +8760,6 @@ input InverseRelationshipFilterBetweenGlossaryEntryAndDocPage {
 }
 
 """Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenLandingPageAndAcademyChapter {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenLandingPageAndAcademyChapter
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenLandingPageAndDocPage {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenLandingPageAndDocPage
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenLandingPageAndIntegration {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenLandingPageAndIntegration
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenLandingPageAndPartner {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenLandingPageAndPartner
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenLandingPageAndPlugin {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenLandingPageAndPlugin
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenLandingPageAndUserGuidesEpisode {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenLandingPageAndUserGuidesEpisode
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenPartnerAndAcademyChapter {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenPartnerAndAcademyChapter
@@ -9629,336 +9269,6 @@ input JsonFilter {
   exists: BooleanType
 }
 
-type LandingCdnMapBlockModelDescriptionField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-input LandingCdnMapBlockModelFilter {
-  id: ItemIdFilter
-  OR: [LandingCdnMapBlockModelFilter]
-  AND: [LandingCdnMapBlockModelFilter]
-}
-
-type LandingCdnMapBlockModelTitleField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-"""Block of type 🗺️ CDN Map (landing_cdn_map_block)"""
-type LandingCdnMapBlockRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  createdAt: DateTime!
-  description: LandingCdnMapBlockModelDescriptionField
-  id: ItemId!
-  title: LandingCdnMapBlockModelTitleField!
-  updatedAt: DateTime!
-}
-
-union LandingPageModelContentField = CodeExcerptBlockRecord | GraphqlDemoBlockRecord | ImageTransformationsBlockRecord | LandingCdnMapBlockRecord | LandingProgressiveImagesBlockRecord | LandingVideoBlockRecord | ModularBlocksBlockRecord | QuoteLinkRecord | ShopifyProductRecord | TryDemoBlockRecord
-
-"""Specify nested blocks fields conditions"""
-input LandingPageModelContentFieldBlocksConditions {
-  codeExcerptBlock: CodeExcerptBlockModelFilter
-  imageTransformationsBlock: ImageTransformationsBlockModelFilter
-  quoteLink: QuoteLinkModelFilter
-  modularBlocksBlock: ModularBlocksBlockModelFilter
-  landingProgressiveImagesBlock: LandingProgressiveImagesBlockModelFilter
-  graphqlDemoBlock: GraphqlDemoBlockModelFilter
-  landingCdnMapBlock: LandingCdnMapBlockModelFilter
-  tryDemoBlock: TryDemoBlockModelFilter
-  landingVideoBlock: LandingVideoBlockModelFilter
-  shopifyProduct: ShopifyProductModelFilter
-}
-
-"""Specify nested blocks types presence"""
-input LandingPageModelContentFieldBlocksPresence {
-  codeExcerptBlock: BooleanType
-  imageTransformationsBlock: BooleanType
-  quoteLink: BooleanType
-  modularBlocksBlock: BooleanType
-  landingProgressiveImagesBlock: BooleanType
-  graphqlDemoBlock: BooleanType
-  landingCdnMapBlock: BooleanType
-  tryDemoBlock: BooleanType
-  landingVideoBlock: BooleanType
-  shopifyProduct: BooleanType
-}
-
-"""Specify how to filter this specific Modular Content field instance"""
-input LandingPageModelContentFieldFilter {
-  """
-  Filter records containing at least one block matching the specified conditions. All the conditions for a block model must match the same block
-  """
-  any: LandingPageModelContentFieldBlocksConditions
-
-  """Filter records containing at least one block of any kind or not"""
-  exists: BooleanType
-
-  """Filter records containing at least one block of specified type or not"""
-  containsAny: LandingPageModelContentFieldBlocksPresence
-}
-
-"""Linking fields"""
-enum LandingPageModelFieldsReferencingAcademyChapterModel {
-  landingPage_content
-  landingPage_content__tryDemoBlock_content
-}
-
-"""Linking fields"""
-enum LandingPageModelFieldsReferencingDocPageModel {
-  landingPage_content
-  landingPage_content__tryDemoBlock_content
-}
-
-"""Linking fields"""
-enum LandingPageModelFieldsReferencingIntegrationModel {
-  landingPage_integration
-}
-
-"""Linking fields"""
-enum LandingPageModelFieldsReferencingPartnerModel {
-  landingPage_content
-  landingPage_content__tryDemoBlock_content
-}
-
-"""Linking fields"""
-enum LandingPageModelFieldsReferencingPluginModel {
-  landingPage_content
-  landingPage_content__tryDemoBlock_content
-}
-
-"""Linking fields"""
-enum LandingPageModelFieldsReferencingUserGuidesEpisodeModel {
-  landingPage_content
-  landingPage_content__tryDemoBlock_content
-}
-
-input LandingPageModelFilter {
-  _createdAt: CreatedAtFilter
-  createdAt: CreatedAtFilter
-  id: ItemIdFilter
-  _firstPublishedAt: PublishedAtFilter
-  _publicationScheduledAt: PublishedAtFilter
-  _unpublishingScheduledAt: PublishedAtFilter
-  _publishedAt: PublishedAtFilter
-  _status: StatusFilter
-  _updatedAt: UpdatedAtFilter
-  updatedAt: UpdatedAtFilter
-  _isValid: BooleanFilter
-  content: LandingPageModelContentFieldFilter
-  demo: LinkFilter
-  docsUrl: StringFilter
-  integration: LinkFilter
-  name: StringFilter
-  seo: SeoFilter
-  seoH1: StringFilter
-  slug: SlugFilter
-  subtitle: TextFilter
-  title: StructuredTextFilter
-  yoastAnalysis: JsonFilter
-  OR: [LandingPageModelFilter]
-  AND: [LandingPageModelFilter]
-}
-
-enum LandingPageModelOrderBy {
-  _createdAt_ASC
-  _createdAt_DESC
-  createdAt_ASC
-  createdAt_DESC
-  id_ASC
-  id_DESC
-  _firstPublishedAt_ASC
-  _firstPublishedAt_DESC
-  _publicationScheduledAt_ASC
-  _publicationScheduledAt_DESC
-  _unpublishingScheduledAt_ASC
-  _unpublishingScheduledAt_DESC
-  _publishedAt_ASC
-  _publishedAt_DESC
-  _status_ASC
-  _status_DESC
-  _updatedAt_ASC
-  _updatedAt_DESC
-  updatedAt_ASC
-  updatedAt_DESC
-  _isValid_ASC
-  _isValid_DESC
-  docsUrl_ASC
-  docsUrl_DESC
-  name_ASC
-  name_DESC
-  seoH1_ASC
-  seoH1_DESC
-}
-
-type LandingPageModelTitleField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-"""Record of type 🎯 Frontend technology page (landing_page)"""
-type LandingPageRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  content: [LandingPageModelContentField!]!
-  createdAt: DateTime!
-  demo: TemplateDemoRecord
-  docsUrl: String
-  id: ItemId!
-  integration: IntegrationRecord!
-  name: String!
-  seo: SeoField
-  seoH1: String
-  slug: String
-  subtitle(
-    """Process content as markdown"""
-    markdown: Boolean
-  ): String
-  title: LandingPageModelTitleField!
-  updatedAt: DateTime!
-  yoastAnalysis: JsonField!
-}
-
-type LandingProgressiveImagesBlockModelContentField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-input LandingProgressiveImagesBlockModelFilter {
-  id: ItemIdFilter
-  githubPackageName: StringFilter
-  githubRepoTitle: StringFilter
-  OR: [LandingProgressiveImagesBlockModelFilter]
-  AND: [LandingProgressiveImagesBlockModelFilter]
-}
-
-type LandingProgressiveImagesBlockModelTitleField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-"""Block of type Progressive images (landing_progressive_images_block)"""
-type LandingProgressiveImagesBlockRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  content: LandingProgressiveImagesBlockModelContentField
-  createdAt: DateTime!
-  githubPackageName: String
-  githubRepoTitle: String
-  id: ItemId!
-  title: LandingProgressiveImagesBlockModelTitleField!
-  updatedAt: DateTime!
-}
-
-type LandingVideoBlockModelContentField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-input LandingVideoBlockModelFilter {
-  id: ItemIdFilter
-  video: FileFilter
-  OR: [LandingVideoBlockModelFilter]
-  AND: [LandingVideoBlockModelFilter]
-}
-
-type LandingVideoBlockModelTitleField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-"""Block of type Landing video block (landing_video_block)"""
-type LandingVideoBlockRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  content: LandingVideoBlockModelContentField
-  createdAt: DateTime!
-  id: ItemId!
-  title: LandingVideoBlockModelTitleField!
-  updatedAt: DateTime!
-  video: VideoFileField!
-}
-
 type LatLonField {
   latitude: FloatType!
   longitude: FloatType!
@@ -10053,53 +9363,6 @@ input LinksFilter {
 }
 
 scalar MetaTagAttributes
-
-type ModularBlocksBlockModelContentField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-input ModularBlocksBlockModelFilter {
-  id: ItemIdFilter
-  OR: [ModularBlocksBlockModelFilter]
-  AND: [ModularBlocksBlockModelFilter]
-}
-
-type ModularBlocksBlockModelTitleField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-"""Block of type Modular blocks block (modular_blocks_block)"""
-type ModularBlocksBlockRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  content: ModularBlocksBlockModelContentField
-  createdAt: DateTime!
-  id: ItemId!
-  title: ModularBlocksBlockModelTitleField!
-  updatedAt: DateTime!
-}
 
 input MultipleDemosBlockModelFilter {
   id: ItemIdFilter
@@ -10240,7 +9503,7 @@ type PartnerModelDescriptionField {
   value: JsonField!
 }
 
-union PartnerModelDescriptionLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union PartnerModelDescriptionLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Linking fields"""
 enum PartnerModelFieldsReferencingAcademyChapterModel {
@@ -10520,36 +9783,6 @@ type PartnerRecord implements RecordInterface {
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
     filter: FaqModelFilter
-  ): CollectionMetadata!
-  _allReferencingLandingPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndPartner
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: LandingPageModelFilter
-    orderBy: [LandingPageModelOrderBy] = [_updatedAt_DESC]
-  ): [LandingPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingLandingPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndPartner
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: LandingPageModelFilter
   ): CollectionMetadata!
   _allReferencingPartnerTestimonials(
     """Specifies how to filter linking records"""
@@ -11870,36 +11103,6 @@ type PluginRecord implements RecordInterface {
     locale: SiteLocale
     filter: FeaturesIndexModelFilter
   ): CollectionMetadata!
-  _allReferencingLandingPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndPlugin
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: LandingPageModelFilter
-    orderBy: [LandingPageModelOrderBy] = [_updatedAt_DESC]
-  ): [LandingPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingLandingPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndPlugin
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: LandingPageModelFilter
-  ): CollectionMetadata!
   _allReferencingPartners(
     """Specifies how to filter linking records"""
     through: InverseRelationshipFilterBetweenPartnerAndPlugin
@@ -12964,7 +12167,7 @@ type ProductDifferenceModelDatocmsTakeField {
   value: JsonField!
 }
 
-union ProductDifferenceModelDatocmsTakeLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union ProductDifferenceModelDatocmsTakeLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Block of type ⚖️ Product difference (product_difference)"""
 type ProductDifferenceRecord implements RecordInterface {
@@ -13178,13 +12381,6 @@ type Query {
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
     filter: IntegrationModelFilter
-  ): CollectionMetadata!
-
-  """Returns meta information regarding a record collection"""
-  _allLandingPagesMeta(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: LandingPageModelFilter
   ): CollectionMetadata!
 
   """Returns meta information regarding a record collection"""
@@ -13854,25 +13050,6 @@ type Query {
     filter: IntegrationModelFilter
     orderBy: [IntegrationModelOrderBy] = [position_ASC]
   ): [IntegrationRecord!]!
-
-  """Returns a collection of records"""
-  allLandingPages(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: LandingPageModelFilter
-    orderBy: [LandingPageModelOrderBy] = [_updatedAt_DESC]
-  ): [LandingPageRecord!]!
 
   """Returns a collection of records"""
   allPartnerTestimonials(
@@ -14780,19 +13957,6 @@ type Query {
   ): IntegrationRecord
 
   """Returns a specific record"""
-  landingPage(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-    filter: LandingPageModelFilter
-    orderBy: [LandingPageModelOrderBy] = [_updatedAt_DESC]
-  ): LandingPageRecord
-
-  """Returns a specific record"""
   partner(
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
@@ -15267,7 +14431,7 @@ type QuestionAnswerModelAnswerField {
   value: JsonField!
 }
 
-union QuestionAnswerModelAnswerLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union QuestionAnswerModelAnswerLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 input QuestionAnswerModelFilter {
   id: ItemIdFilter
@@ -15282,7 +14446,7 @@ type QuestionAnswerModelQuestionField {
   value: JsonField!
 }
 
-union QuestionAnswerModelQuestionLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union QuestionAnswerModelQuestionLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Block of type Question/answer (question_answer)"""
 type QuestionAnswerRecord implements RecordInterface {
@@ -15308,41 +14472,6 @@ type QuestionAnswerRecord implements RecordInterface {
   createdAt: DateTime!
   id: ItemId!
   question: QuestionAnswerModelQuestionField
-  updatedAt: DateTime!
-}
-
-input QuoteLinkModelFilter {
-  id: ItemIdFilter
-  quote: LinkFilter
-  OR: [QuoteLinkModelFilter]
-  AND: [QuoteLinkModelFilter]
-}
-
-union QuoteLinkModelQuoteField = PartnerTestimonialRecord | ReviewRecord
-
-"""Block of type 💬 Quote Link (quote_link)"""
-type QuoteLinkRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  createdAt: DateTime!
-  id: ItemId!
-  quote: QuoteLinkModelQuoteField!
   updatedAt: DateTime!
 }
 
@@ -15386,7 +14515,7 @@ type ReasonToConsiderModelContentField {
   value: JsonField!
 }
 
-union ReasonToConsiderModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union ReasonToConsiderModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Block of type 🏆 Reason to consider (reason_to_consider)"""
 type ReasonToConsiderRecord implements RecordInterface {
@@ -15781,39 +14910,6 @@ input SeoFilter {
   exists: BooleanType
 }
 
-input ShopifyProductModelFilter {
-  id: ItemIdFilter
-  shopifyProductId: StringFilter
-  OR: [ShopifyProductModelFilter]
-  AND: [ShopifyProductModelFilter]
-}
-
-"""Block of type 🛍️ Shopify Product (shopify_product)"""
-type ShopifyProductRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  createdAt: DateTime!
-  id: ItemId!
-  shopifyProductId: String!
-  updatedAt: DateTime!
-}
-
 input ShowcaseProjectBlockModelFilter {
   id: ItemIdFilter
   showcaseProjects: LinksFilter
@@ -15921,7 +15017,7 @@ type ShowcaseProjectModelInDepthExplanationField {
   value: JsonField!
 }
 
-union ShowcaseProjectModelInDepthExplanationLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union ShowcaseProjectModelInDepthExplanationLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 enum ShowcaseProjectModelOrderBy {
   _createdAt_ASC
@@ -16191,7 +15287,7 @@ input SuccessStoryModelContentFieldFilter {
   blocks: SuccessStoryModelContentFieldBlocksFilter
 }
 
-union SuccessStoryModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union SuccessStoryModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Linking fields"""
 enum SuccessStoryModelFieldsReferencingAcademyChapterModel {
@@ -16451,7 +15547,7 @@ type SupportTopicModelDescriptionField {
   value: JsonField!
 }
 
-union SupportTopicModelDescriptionLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union SupportTopicModelDescriptionLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Linking fields"""
 enum SupportTopicModelFieldsReferencingAcademyChapterModel {
@@ -16587,7 +15683,7 @@ type TabBlockModelContentField {
   value: JsonField!
 }
 
-union TabBlockModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union TabBlockModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Block of type 🗂️ Tab (tab_block)"""
 type TabBlockRecord implements RecordInterface {
@@ -16852,7 +15948,7 @@ type TechPartnerModelDescriptionField {
   value: JsonField!
 }
 
-union TechPartnerModelDescriptionLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union TechPartnerModelDescriptionLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Linking fields"""
 enum TechPartnerModelFieldsReferencingAcademyChapterModel {
@@ -17180,55 +16276,6 @@ input TextFilter {
   Filter records with the specified field defined (i.e. with any value) or not [DEPRECATED]
   """
   exists: BooleanType
-}
-
-type TryDemoBlockModelContentField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [TryDemoBlockModelContentLinksField!]!
-  value: JsonField!
-}
-
-union TryDemoBlockModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
-
-input TryDemoBlockModelFilter {
-  id: ItemIdFilter
-  OR: [TryDemoBlockModelFilter]
-  AND: [TryDemoBlockModelFilter]
-}
-
-type TryDemoBlockModelTitleField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-"""Block of type Try demo block (try_demo_block)"""
-type TryDemoBlockRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  content: TryDemoBlockModelContentField
-  createdAt: DateTime!
-  id: ItemId!
-  title: TryDemoBlockModelTitleField!
-  updatedAt: DateTime!
 }
 
 input TryTutorialModelFilter {
@@ -18221,7 +17268,7 @@ type UserGuidesChapterModelIntroductionField {
   value: JsonField!
 }
 
-union UserGuidesChapterModelIntroductionLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union UserGuidesChapterModelIntroductionLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 enum UserGuidesChapterModelOrderBy {
   _createdAt_ASC
@@ -18289,7 +17336,7 @@ type UserGuidesEpisodeModelContentField {
   value: JsonField!
 }
 
-union UserGuidesEpisodeModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | LandingPageRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
+union UserGuidesEpisodeModelContentLinksField = AcademyChapterRecord | AcademyCourseRecord | BlogPostRecord | ChangelogEntryRecord | CustomerStoryRecord | DocGroupRecord | DocPageRecord | FeatureRecord | PartnerRecord | PluginRecord | ProductComparisonRecord | ShowcaseProjectRecord | SuccessStoryRecord | TechPartnerRecord | TemplateDemoRecord | UseCasePageRecord | UserGuidesEpisodeRecord
 
 """Linking fields"""
 enum UserGuidesEpisodeModelFieldsReferencingAcademyChapterModel {
@@ -18575,36 +17622,6 @@ type UserGuidesEpisodeRecord implements RecordInterface {
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
     filter: FeaturesIndexModelFilter
-  ): CollectionMetadata!
-  _allReferencingLandingPages(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndUserGuidesEpisode
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: LandingPageModelFilter
-    orderBy: [LandingPageModelOrderBy] = [_updatedAt_DESC]
-  ): [LandingPageRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingLandingPagesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenLandingPageAndUserGuidesEpisode
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: LandingPageModelFilter
   ): CollectionMetadata!
   _allReferencingPartners(
     """Specifies how to filter linking records"""
