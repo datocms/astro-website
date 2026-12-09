@@ -463,19 +463,16 @@
 }
 
 /*
- * With a pointer, the icon shows only on the row under the pointer, on the
- * row that has the focus, and when its bubble is open. Touch screens have
- * no hover, thus they always show the icon.
+ * With a pointer, the hover of the feature cell opens the bubble: the icon
+ * shows only for the keyboard, when it has the focus. Touch screens have no
+ * hover, thus they always show the icon.
  */
 @media (hover: hover) {
   .infoButton {
     opacity: 0;
-    transition: opacity 150ms ease-out;
   }
 
-  .row:hover .infoButton,
-  .row:focus-within .infoButton,
-  .info[data-open] .infoButton {
+  .infoButton:focus-visible {
     opacity: 1;
   }
 }
@@ -526,15 +523,37 @@
   }
 
   .info[data-open] .tooltip,
-  .infoButton:focus-visible + .tooltip {
+  .infoButton:focus-visible + .tooltip,
+  .tooltip:focus-within {
     display: block;
   }
 }
 
 .info[data-open] .tooltip,
-.infoButton:focus-visible + .tooltip {
+.info[data-hold] .tooltip,
+.infoButton:focus-visible + .tooltip,
+.tooltip:focus-within {
   visibility: visible;
   opacity: 1;
+  /* An open bubble takes the pointer: its link can get a click. */
+  pointer-events: auto;
+}
+
+.tooltipLink {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.tooltipLink:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .tooltipLink:hover {
+    color: var(--text-accent);
+  }
 }
 
 /* The pointer anywhere on the feature cell opens the bubble. */
@@ -550,6 +569,20 @@
   .feature:hover .tooltip {
     visibility: visible;
     opacity: 1;
+    pointer-events: auto;
+  }
+
+  /*
+   * While the safe triangle keeps one bubble open (data-hold), the pointer
+   * crosses the cells of the next rows: their bubbles stay closed, thus they
+   * do not cover the bubble that the pointer goes to. The script puts
+   * data-holding on the root. This rule has more specificity than the rule
+   * above on purpose.
+   */
+  [data-holding] .info:not([data-hold]) .tooltip {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
 }
 

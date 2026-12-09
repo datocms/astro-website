@@ -22,8 +22,25 @@ interface Props extends PlanComparisonData {
   featureGroups?: FragmentOf<typeof PlanComparisonFeatureGroupFragment>[];
 }
 
-/** A row can have a tooltip from the CMS: a Structured Text field. */
-type Row = ComparisonRow & { infoText?: { value: unknown } };
+/**
+ * A row can have a tooltip from the CMS: a Structured Text field, and a
+ * link to a page with more details.
+ */
+type Row = ComparisonRow & { infoText?: { value: unknown }; moreUrl?: string };
+
+/**
+ * The CMS keeps full URLs (the field accepts only URLs). A URL of this site
+ * becomes a path, thus the link stays on the same host (the draft site too).
+ */
+function sitePath(url: string): string {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname !== 'www.datocms.com') return url;
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  } catch {
+    return url;
+  }
+}
 
 const { headline, differencesLabel, columns } = Astro.props;
 
@@ -42,6 +59,9 @@ const categories: (Omit<ComparisonCategory, 'rows'> & { rows: Row[] })[] = [
         return {
           feature: feature.name,
           infoText: (description && feature.description) || undefined,
+          moreUrl:
+            (description && feature.moreDetailsUrl && sitePath(feature.moreDetailsUrl)) ||
+            undefined,
           // A search finds a feature also by its description, its group and its tags.
           keywords: [description, group.name, ...tags].filter(Boolean).join(' '),
           pro: feature.availableOnProfessionalPlan,
@@ -150,13 +170,23 @@ const id = (s: string) =>
                           <span class="visuallyHidden">About {row.feature}</span>
                           <Icon icon={Info} width="16" height="16" />
                         </button>
+                        {/* A bubble with a link is not a tooltip: a tooltip has no interactive content. */}
                         <span
                           id={tipId}
-                          role="tooltip"
+                          role={row.moreUrl ? undefined : 'tooltip'}
                           class:list={[styles.tooltip, 'body']}
+                          data-bubble
                           data-datocms-as-tag="p"
                         >
                           {row.infoText ? <InlineParagraphs data={row.infoText} /> : row.info}
+                          {row.moreUrl && (
+                            <>
+                              {' '}
+                              <a class={styles.tooltipLink} href={row.moreUrl}>
+                                Learn more<span aria-hidden="true"> →</span>
+                              </a>
+                            </>
+                          )}
                         </span>
                       </span>
                     )}
@@ -206,6 +236,7 @@ const id = (s: string) =>
 </plan-comparison>
 
 <script>
+  import { safeTriangle } from '~/lib/safeTriangle';
   import { WebComponent } from '~/lib/WebComponent';
 
   customElements.define(
@@ -266,6 +297,24 @@ const id = (s: string) =>
       // Touch screens have no hover, thus they need this.
       setUpTips() {
         const signal = this.#documentListeners.signal;
+
+        // With a pointer, the bubble opens on the hover of the feature cell
+        // (CSS). On the way from the name to the bubble the pointer can cross
+        // the next row: the safe triangle keeps the bubble open, thus its
+        // link can get a click.
+        if (matchMedia('(hover: hover)').matches) {
+          // The markup is <cell><span data-info><button /><bubble /></span></cell>.
+          for (const bubble of this.$$('[data-bubble]')) {
+            const info = bubble.parentElement as HTMLElement;
+            const cell = info.parentElement as HTMLElement;
+            const stop = safeTriangle(cell, bubble, (on) => {
+              info.toggleAttribute('data-hold', on);
+              this.toggleAttribute('data-holding', Boolean(this.querySelector('[data-hold]')));
+            });
+            signal.addEventListener('abort', stop);
+          }
+        }
+
         const closeTips = (except?: Element) => {
           for (const el of this.$$('[data-open]')) {
             if (el === except) continue;

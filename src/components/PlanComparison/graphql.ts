@@ -12,6 +12,7 @@ export const PlanComparisonFeatureGroupFragment = graphql(/* GraphQL */ `
         value
       }
       tags
+      moreDetailsUrl
       availableOnProfessionalPlan
     }
   }
