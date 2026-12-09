@@ -6,6 +6,7 @@ import { TagFragment } from '~/lib/datocms/commonFragments';
 import { executeQueryOutsideAstro } from '~/lib/datocms/executeQuery';
 import {
   buildUrlForUserGuidesEpisode,
+  userGuidesEpisodeHasPage,
   UserGuidesEpisodeUrlFragment,
 } from '~/lib/datocms/gqlUrlBuilder/userGuidesEpisode';
 import { graphql } from '~/lib/datocms/graphql';
@@ -165,7 +166,7 @@ export const buildSitemapUrls: BuildSitemapUrlsFn = async (executeQueryOptions) 
     executeQueryOptions,
   );
 
-  return entries.map((entry) => ({
+  return entries.filter(userGuidesEpisodeHasPage).map((entry) => ({
     url: buildUrlForUserGuidesEpisode(entry),
     lastmod: entry._publishedAt ?? undefined,
   }));
