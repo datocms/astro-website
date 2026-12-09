@@ -123,6 +123,7 @@ export const redirects: Record<string, string> = {
   '/marketplace/starters/next-13-company-landing-page-demo': '/starters/next-js-starter-kit',
   '/docs/general-concepts/transfer': '/docs/plans-pricing-and-billing/transfer',
   '/marketplace/starters/nextjs-blog': '/starters/next-js-starter-kit',
+  '/marketplace/starters/nextjs-template-blog': '/starters/next-js-starter-kit',
   '/docs/other-ssgs/accessing-records': '/docs',
   '/docs/content-management-api/ruby-client': '/docs',
   '/marketplace/starters/react-js-lodging-spa': '/starters',
