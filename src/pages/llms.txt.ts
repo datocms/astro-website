@@ -52,7 +52,7 @@ ${OPTIONAL_SECTION(url)}
 
     return new Response(fallback, {
       headers: {
-        'Content-Type': 'text/plain; charset=utf-8',
+        'Content-Type': 'text/markdown; charset=utf-8',
         'Surrogate-Control': 'max-age=31536000',
       },
     });
@@ -70,7 +70,7 @@ ${OPTIONAL_SECTION(url)}
 
   return new Response(body, {
     headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
+      'Content-Type': 'text/markdown; charset=utf-8',
       'Surrogate-Control': 'max-age=31536000',
     },
   });
