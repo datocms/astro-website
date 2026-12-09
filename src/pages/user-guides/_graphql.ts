@@ -30,7 +30,6 @@ export const ChapterFragment = graphql(
           ...PartnerLinkFragment
           ...PluginLinkFragment
           ...ProductComparisonLinkFragment
-          ...RecipeLinkFragment
           ...ShowcaseProjectLinkFragment
           ...SuccessStoryLinkFragment
           ...TechPartnerLinkFragment
@@ -52,7 +51,6 @@ export const ChapterFragment = graphql(
           ...PartnerInlineFragment
           ...PluginInlineFragment
           ...ProductComparisonInlineFragment
-          ...RecipeInlineFragment
           ...ShowcaseProjectInlineFragment
           ...SuccessStoryInlineFragment
           ...TechPartnerInlineFragment

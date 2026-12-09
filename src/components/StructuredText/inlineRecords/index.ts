@@ -26,8 +26,6 @@ import { PluginInline } from '~/components/StructuredText/inlineRecords/PluginIn
 import { PluginInlineFragment } from '~/components/StructuredText/inlineRecords/PluginInline/graphql';
 import { ProductComparisonInline } from '~/components/StructuredText/inlineRecords/ProductComparisonInline';
 import { ProductComparisonInlineFragment } from '~/components/StructuredText/inlineRecords/ProductComparisonInline/graphql';
-import { RecipeInline } from '~/components/StructuredText/inlineRecords/RecipeInline';
-import { RecipeInlineFragment } from '~/components/StructuredText/inlineRecords/RecipeInline/graphql';
 import { ShowcaseProjectInline } from '~/components/StructuredText/inlineRecords/ShowcaseProjectInline';
 import { ShowcaseProjectInlineFragment } from '~/components/StructuredText/inlineRecords/ShowcaseProjectInline/graphql';
 import { SuccessStoryInline } from '~/components/StructuredText/inlineRecords/SuccessStoryInline';
@@ -56,7 +54,6 @@ export const defaultInlineRecordFragments = [
   PartnerInlineFragment,
   PluginInlineFragment,
   ProductComparisonInlineFragment,
-  RecipeInlineFragment,
   ShowcaseProjectInlineFragment,
   SuccessStoryInlineFragment,
   TechPartnerInlineFragment,
@@ -80,7 +77,6 @@ export const defaultInlineRecordComponents = {
   PartnerRecord: PartnerInline,
   PluginRecord: PluginInline,
   ProductComparisonRecord: ProductComparisonInline,
-  RecipeRecord: RecipeInline,
   ShowcaseProjectRecord: ShowcaseProjectInline,
   SuccessStoryRecord: SuccessStoryInline,
   TechPartnerRecord: TechPartnerInline,

@@ -2073,45 +2073,6 @@ export const ReasonToConsider = {
   REF: { type: 'item_type', id: 'NwCxRpLVQ3q-CoPiDVO-Iw' },
 } as const;
 
-export type Recipe = ItemTypeDefinition<
-  EnvironmentSettings,
-  'KqL8W3bSSSCZIZJgUEWPqQ',
-  {
-    card_image: {
-      type: 'file';
-    };
-    featured_image: {
-      type: 'file';
-    };
-    seo_settings: {
-      type: 'seo';
-    };
-    title: {
-      type: 'string';
-    };
-    card_description: {
-      type: 'string';
-    };
-    content: {
-      type: 'structured_text';
-      blocks: Image | InternalVideo;
-    };
-    recipe: {
-      type: 'file';
-    };
-    slug: {
-      type: 'slug';
-    };
-    position: {
-      type: 'integer';
-    };
-  }
->;
-export const Recipe = {
-  ID: 'KqL8W3bSSSCZIZJgUEWPqQ',
-  REF: { type: 'item_type', id: 'KqL8W3bSSSCZIZJgUEWPqQ' },
-} as const;
-
 export type ResearchProgramPage = ItemTypeDefinition<
   EnvironmentSettings,
   'Fty0JKs5Ql2Bvy-EjndP-Q',
@@ -3060,7 +3021,6 @@ export type AnyModel =
   | PricingPage
   | ProductAnnouncement
   | ProductComparison
-  | Recipe
   | ResearchProgramPage
   | Review
   | SchemaMigration
