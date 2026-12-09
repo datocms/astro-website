@@ -24,7 +24,6 @@ export const ReasonColumnsReasonFragment = graphql(
           ...DocGroupLinkFragment
           ...DocPageLinkFragment
           ...FeatureLinkFragment
-          ...LandingPageLinkFragment
           ...PartnerLinkFragment
           ...PluginLinkFragment
           ...ProductComparisonLinkFragment
@@ -43,7 +42,6 @@ export const ReasonColumnsReasonFragment = graphql(
           ...DocGroupInlineFragment
           ...DocPageInlineFragment
           ...FeatureInlineFragment
-          ...LandingPageInlineFragment
           ...PartnerInlineFragment
           ...PluginInlineFragment
           ...ProductComparisonInlineFragment

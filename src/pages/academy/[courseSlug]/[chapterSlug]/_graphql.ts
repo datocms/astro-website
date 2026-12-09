@@ -52,7 +52,6 @@ export const query = graphql(
             ...DocGroupLinkFragment
             ...DocPageLinkFragment
             ...FeatureLinkFragment
-            ...LandingPageLinkFragment
             ...PartnerLinkFragment
             ...PluginLinkFragment
             ...ProductComparisonLinkFragment
@@ -71,7 +70,6 @@ export const query = graphql(
             ...DocGroupInlineFragment
             ...DocPageInlineFragment
             ...FeatureInlineFragment
-            ...LandingPageInlineFragment
             ...PartnerInlineFragment
             ...PluginInlineFragment
             ...ProductComparisonInlineFragment

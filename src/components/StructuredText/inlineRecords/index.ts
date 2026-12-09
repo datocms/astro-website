@@ -14,8 +14,6 @@ import { DocPageInline } from '~/components/StructuredText/inlineRecords/DocPage
 import { DocPageInlineFragment } from '~/components/StructuredText/inlineRecords/DocPageInline/graphql';
 import { FeatureInline } from '~/components/StructuredText/inlineRecords/FeatureInline';
 import { FeatureInlineFragment } from '~/components/StructuredText/inlineRecords/FeatureInline/graphql';
-import { LandingPageInline } from '~/components/StructuredText/inlineRecords/LandingPageInline';
-import { LandingPageInlineFragment } from '~/components/StructuredText/inlineRecords/LandingPageInline/graphql';
 import { PartnerInline } from '~/components/StructuredText/inlineRecords/PartnerInline';
 import { PartnerInlineFragment } from '~/components/StructuredText/inlineRecords/PartnerInline/graphql';
 import { PluginInline } from '~/components/StructuredText/inlineRecords/PluginInline';
@@ -44,7 +42,6 @@ export const defaultInlineRecordFragments = [
   DocGroupInlineFragment,
   DocPageInlineFragment,
   FeatureInlineFragment,
-  LandingPageInlineFragment,
   PartnerInlineFragment,
   PluginInlineFragment,
   ProductComparisonInlineFragment,
@@ -65,7 +62,6 @@ export const defaultInlineRecordComponents = {
   DocGroupRecord: DocGroupInline,
   DocPageRecord: DocPageInline,
   FeatureRecord: FeatureInline,
-  LandingPageRecord: LandingPageInline,
   PartnerRecord: PartnerInline,
   PluginRecord: PluginInline,
   ProductComparisonRecord: ProductComparisonInline,
