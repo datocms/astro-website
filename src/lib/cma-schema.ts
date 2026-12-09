@@ -771,45 +771,6 @@ export const DocsPage = {
   REF: { type: 'item_type', id: '810898' },
 } as const;
 
-export type EnterpriseApp = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810915',
-  {
-    logo: {
-      type: 'file';
-    };
-    title: {
-      type: 'string';
-    };
-    slug: {
-      type: 'slug';
-    };
-    short_description: {
-      type: 'string';
-    };
-    description: {
-      type: 'string';
-    };
-    gallery: {
-      type: 'gallery';
-    };
-    content: {
-      type: 'structured_text';
-      blocks: Image | InternalVideo | Video;
-    };
-    seo: {
-      type: 'seo';
-    };
-    position: {
-      type: 'integer';
-    };
-  }
->;
-export const EnterpriseApp = {
-  ID: '810915',
-  REF: { type: 'item_type', id: '810915' },
-} as const;
-
 export type ExpertiseArea = ItemTypeDefinition<
   EnvironmentSettings,
   '1246759',
@@ -1076,45 +1037,6 @@ export type HomePage = ItemTypeDefinition<
 export const HomePage = {
   ID: '810896',
   REF: { type: 'item_type', id: '810896' },
-} as const;
-
-export type HostingApp = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810920',
-  {
-    logo: {
-      type: 'file';
-    };
-    title: {
-      type: 'string';
-    };
-    slug: {
-      type: 'slug';
-    };
-    short_description: {
-      type: 'string';
-    };
-    description: {
-      type: 'string';
-    };
-    gallery: {
-      type: 'gallery';
-    };
-    content: {
-      type: 'structured_text';
-      blocks: Image | InternalVideo | Video;
-    };
-    seo: {
-      type: 'seo';
-    };
-    position: {
-      type: 'integer';
-    };
-  }
->;
-export const HostingApp = {
-  ID: '810920',
-  REF: { type: 'item_type', id: '810920' },
 } as const;
 
 export type Image = ItemTypeDefinition<
@@ -2970,7 +2892,6 @@ export type AnyModel =
   | DocGroup
   | DocPage
   | DocsPage
-  | EnterpriseApp
   | ExpertiseArea
   | Faq
   | Feature
@@ -2978,7 +2899,6 @@ export type AnyModel =
   | GlossaryEntry
   | GlossaryPage
   | HomePage
-  | HostingApp
   | InDepthCta
   | Industry
   | Integration
