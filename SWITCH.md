@@ -29,12 +29,19 @@ Do these steps a few days before. They do not change the current site.
    - The country of the visitor (`client-geo-country`): the Worker now reads `request.cf.country` (`src/worker.ts`).
    - The host (`x-original-host`): the Worker reads the host of the request.
    - Surrogate keys: they are now `Cache-Tag`.
+   - The redirect of a path with a slash at the end: `trailingSlash: 'never'` in `astro.config.ts` (a 301).
+   - HTTPS and HSTS: the zone.
+   - The CORS and the cache of one year of `/fonts/*`: `public/_headers`.
+   - Gzip: Cloudflare compresses the responses.
+
+   The service has one more rule, the redirect of the apex: see step 6. Its origin is `www-draft.datocms.com` (the ELB): this is important for the rollback.
 
    Any other snippet (a redirect, a header, a different origin for a path, a rule for a bot) must move to `astro.config.ts`, `src/middleware.ts` or a zone rule. Do this before the switch.
 
 3. **Turnstile.** Add `www-draft.datocms.com` to the widget `[website] production` (`0x4AAAAAAErF5qflV0JALrvh`). It already has `www.datocms.com`.
 4. **Other apps.** The CMS, the dashboard, the status site, `sales-tools`, `try.datocms.com` and the assets worker load `https://www.datocms.com/fonts/`. `public/_headers` gives them CORS. Look for other URLs of `www.datocms.com` that the other repos load (`llms-txt`, `knowledge`), and check them on `www-next`.
 5. **A full crawl.** Fetch every URL of the sitemap on `www-next` and compare the status codes with `www`. Compare some `.md` pages with `https://www.datocms.com/<path>.md`.
+6. **The apex.** The A records of `datocms.com` point to the IPs of Fastly (`151.101.x.52`), and Fastly sends `datocms.com` to `www.datocms.com` with a 307. When Fastly stops, the apex stops too. In the zone `datocms.com`, add a Redirect Rule: the host `datocms.com`, a 301 to `https://www.datocms.com${path}`, with the query string. Then set the A records of the apex to _Proxied_: Cloudflare then answers, and Fastly no longer gets the requests. Check `curl -sI https://datocms.com/pricing` (a 301 to `https://www.datocms.com/pricing`) and `http://datocms.com/`.
 
 ## The switch
 
@@ -73,7 +80,7 @@ Use Worker routes, not custom domains. A custom domain makes a new certificate, 
 
 ## Rollback
 
-Remove the two `/*` routes: in the dashboard (Worker → Settings → Domains & Routes), or deploy the config of before. `www` and `www-draft` then go again to Fastly and the ELB, through the proxied records. Then set the records to _DNS only_ if you want the traffic of before exactly.
+Remove the two `/*` routes: in the dashboard (Worker → Settings → Domains & Routes), or deploy the config of before. Always remove the two routes together. The origin of Fastly is `www-draft.datocms.com`: if the route of `www-draft` stays, Fastly gets the pages of the draft Worker, and `www` shows the drafts or a 401. `www` and `www-draft` then go again to Fastly and the ELB, through the proxied records. Then set the records to _DNS only_ if you want the traffic of before exactly.
 
 Keep Fastly and the Kubernetes deployment running for at least one week after the switch, so that a rollback stays possible. They do not need the files of this branch: the deployment that runs stays. This branch has no `Dockerfile`, `cubo.json5` or deploy workflows. To deploy Kubernetes again, use a commit of `main` from before the merge.
 
@@ -88,7 +95,7 @@ When the Workers have served the site for a week with no problem:
 - **Cloudflare**:
   - Remove the `-next` routes from `wrangler.jsonc`, and the `-next` hosts from the Turnstile widget.
   - Optional: make the `/*` routes custom domains, so that the DNS records do not point to Fastly and the ELB any more.
-- **Fastly**: deactivate the service of `www.datocms.com`.
+- **Fastly**: first check that `https://datocms.com/` gets its 301 from Cloudflare, not from Fastly (no `server: Varnish`, see "Before the switch", step 6). Then deactivate the service of `www.datocms.com`.
 - **The privacy texts**: they say that Fastly serves the site. Change the section "Fastly" of `src/documents/gdpr.md` to Cloudflare, and change the service "Fastly CDN" in the iubenda policy (in the iubenda dashboard; `src/documents/privacy.json` is a copy of it).
 - **AWS and cubo**: stop the cubo app (production, staging1, staging2) and the ELB.
 - **GitHub**: delete the branches `production`, `staging1` and `staging2`, and the repository secrets of the cubo deploy.
