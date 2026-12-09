@@ -34,7 +34,7 @@ Do these steps a few days before. They do not change the current site.
    - The CORS and the cache of one year of `/fonts/*`: `public/_headers`.
    - Gzip: Cloudflare compresses the responses.
 
-   The service has one more rule, the redirect of the apex: see step 6. Its origin is `www-draft.datocms.com` (the ELB): this is important for the rollback.
+   The service has one more rule, the redirect of the apex: see step 6. Its origin is `www-draft.datocms.com` (the ELB): see "Rollback".
 
    Any other snippet (a redirect, a header, a different origin for a path, a rule for a bot) must move to `astro.config.ts`, `src/middleware.ts` or a zone rule. Do this before the switch.
 
@@ -45,10 +45,11 @@ Do these steps a few days before. They do not change the current site.
 
 ## The switch
 
-Use Worker routes, not custom domains. A custom domain makes a new certificate, and the host can fail until Cloudflare issues it. A route uses the certificate that the zone already has, and you can remove a route in one step.
+Use Worker routes, not custom domains. A custom domain makes a new certificate, and the host can fail until Cloudflare issues it. A route uses the certificate that the zone already has.
 
-1. **Proxy the DNS records.** In the zone `datocms.com`, set `www` (CNAME `t.sni.global.fastly.net`) and `www-draft` (CNAME to the ELB `dato-production-website-astro-al-…elb.amazonaws.com`) to _Proxied_. The traffic then goes Cloudflare → Fastly / ELB, as before. Check that `www` and `www-draft` still work. Fastly must accept the requests from Cloudflare: if it gives 4xx or 5xx, set the records back to _DNS only_ and look at the Fastly config before you continue.
-2. **Change the config** on `redesign`:
+A route gets only the traffic of a _Proxied_ record. Thus deploy the routes first, while `www` and `www-draft` are _DNS only_: the traffic still goes to Fastly and the ELB, and nothing changes. Then the switch is the change of the two records to _Proxied_, and the rollback is the change back to _DNS only_. Fastly is never behind Cloudflare.
+
+1. **Change the config** on `redesign`:
    - `cloudflare.build.env`: `PUBLIC_HOSTNAME=www.datocms.com`.
    - `wrangler.jsonc`, in the top level and in `env.draft`: `DEPLOYMENT_DESTINATION: "production"` and `DRAFT_MODE_HOSTNAME: "www-draft.datocms.com"`.
    - `wrangler.jsonc`, the routes:
@@ -65,9 +66,10 @@ Use Worker routes, not custom domains. A custom domain makes a new certificate, 
      ],
      ```
      Keep the `-next` hosts until the end of the switch. They show the drafts now (they are not `PUBLIC_HOSTNAME`), thus they ask for basic auth.
-3. **Merge and deploy.** In both Workers, set the branch of Workers Builds to `main` (Settings → Build). Then merge `redesign` into `main` and push: Workers Builds deploys both Workers (or deploy by hand, `AGENTS.md`, "Deployment"). From this moment, the Workers answer `www` and `www-draft`. The merge removes the `Dockerfile`, `cubo.json5` and the deploy workflows, thus the push does not deploy Kubernetes.
+2. **Merge and deploy.** Make sure that `www` and `www-draft` are _DNS only_. In both Workers, set the branch of Workers Builds to `main` (Settings → Build). Then merge `redesign` into `main` and push: Workers Builds deploys both Workers (or deploy by hand, `AGENTS.md`, "Deployment"). The visitors still get Fastly and the ELB. Only `www-next` changes: it now asks for basic auth. Thus do step 3 at once. The merge removes the `Dockerfile`, `cubo.json5` and the deploy workflows, thus the push does not deploy Kubernetes.
+3. **Proxy the DNS records.** In the zone `datocms.com`, set `www` (CNAME `t.sni.global.fastly.net`) and `www-draft` (CNAME to the ELB `dato-production-website-astro-al-…elb.amazonaws.com`) to _Proxied_. From this moment, the Workers answer `www` and `www-draft`. The DNS resolvers keep the old answer for up to 5 minutes (the TTL), thus some visitors get Fastly for a few minutes: this is not a problem. The SSL mode of the zone is _Full_.
 4. **Check**, at once:
-   - `curl -sI https://www.datocms.com/pricing` two times: `cf-cache-status: MISS`, then `HIT`. No `x-robots-tag`.
+   - `curl -sI https://www.datocms.com/pricing` two times: `cf-cache-status: MISS`, then `HIT`. No `x-robots-tag`, no `server: Varnish`.
    - `https://www.datocms.com/robots.txt` allows the crawlers, and the sitemap has `https://www.datocms.com/` URLs.
    - `https://www-draft.datocms.com/` gives 401 without auth, and the page with `?token=`.
    - `https://www.datocms.com/landing-pages/cookieConsent.js` starts with `/* c:<your country>,`.
@@ -80,7 +82,9 @@ Use Worker routes, not custom domains. A custom domain makes a new certificate, 
 
 ## Rollback
 
-Remove the two `/*` routes: in the dashboard (Worker → Settings → Domains & Routes), or deploy the config of before. Always remove the two routes together. The origin of Fastly is `www-draft.datocms.com`: if the route of `www-draft` stays, Fastly gets the pages of the draft Worker, and `www` shows the drafts or a 401. `www` and `www-draft` then go again to Fastly and the ELB, through the proxied records. Then set the records to _DNS only_ if you want the traffic of before exactly.
+Set `www` and `www-draft` back to _DNS only_, both together. After the TTL (up to 5 minutes), the traffic goes again to Fastly and the ELB, as before the switch. The routes can stay: with _DNS only_ records they get no traffic.
+
+Do not remove only the routes and keep the records _Proxied_: the traffic then goes Cloudflare → Fastly. The origin of Fastly is `www-draft.datocms.com`, thus if the route of `www-draft` stays, `www` shows the drafts or a 401.
 
 Keep Fastly and the Kubernetes deployment running for at least one week after the switch, so that a rollback stays possible. They do not need the files of this branch: the deployment that runs stays. This branch has no `Dockerfile`, `cubo.json5` or deploy workflows. To deploy Kubernetes again, use a commit of `main` from before the merge.
 
