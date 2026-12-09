@@ -6,9 +6,7 @@ import { buildUrlForChangelogEntry, type ChangelogEntryUrlFragment } from './cha
 import { buildUrlForCustomerStory, type CustomerStoryUrlFragment } from './customerStory';
 import { buildUrlForDocGroup, type DocGroupUrlFragment } from './docGroup';
 import { buildUrlForDocPage, type DocPageUrlFragment } from './docPage';
-import { buildUrlForEnterpriseApp, type EnterpriseAppUrlFragment } from './enterpriseApp';
 import { buildUrlForFeature, type FeatureUrlFragment } from './feature';
-import { buildUrlForHostingApp, type HostingAppUrlFragment } from './hostingApp';
 import { buildUrlForLandingPage, type LandingPageUrlFragment } from './landingPage';
 import { buildUrlForPartner, type PartnerUrlFragment } from './partner';
 import { buildUrlForPlugin, type PluginUrlFragment } from './plugin';
@@ -37,14 +35,8 @@ export function buildUrlFromGql(
     | (FragmentOf<typeof DocPageUrlFragment> & {
         __typename: 'DocPageRecord';
       })
-    | (FragmentOf<typeof EnterpriseAppUrlFragment> & {
-        __typename: 'EnterpriseAppRecord';
-      })
     | (FragmentOf<typeof FeatureUrlFragment> & {
         __typename: 'FeatureRecord';
-      })
-    | (FragmentOf<typeof HostingAppUrlFragment> & {
-        __typename: 'HostingAppRecord';
       })
     | (FragmentOf<typeof PluginUrlFragment> & {
         __typename: 'PluginRecord';
@@ -95,12 +87,8 @@ export function buildUrlFromGql(
       return buildUrlForDocGroup(thing);
     case 'DocPageRecord':
       return buildUrlForDocPage(thing);
-    case 'EnterpriseAppRecord':
-      return buildUrlForEnterpriseApp(thing);
     case 'FeatureRecord':
       return buildUrlForFeature(thing);
-    case 'HostingAppRecord':
-      return buildUrlForHostingApp(thing);
     case 'PluginRecord':
       return buildUrlForPlugin(thing);
     case 'ProductUpdateRecord':

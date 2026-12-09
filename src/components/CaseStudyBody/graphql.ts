@@ -63,9 +63,7 @@ export const CaseStudyBodyStoryFragment = graphql(
           ...CustomerStoryLinkFragment
           ...DocGroupLinkFragment
           ...DocPageLinkFragment
-          ...EnterpriseAppLinkFragment
           ...FeatureLinkFragment
-          ...HostingAppLinkFragment
           ...LandingPageLinkFragment
           ...PartnerLinkFragment
           ...PluginLinkFragment
@@ -84,9 +82,7 @@ export const CaseStudyBodyStoryFragment = graphql(
           ...CustomerStoryInlineFragment
           ...DocGroupInlineFragment
           ...DocPageInlineFragment
-          ...EnterpriseAppInlineFragment
           ...FeatureInlineFragment
-          ...HostingAppInlineFragment
           ...LandingPageInlineFragment
           ...PartnerInlineFragment
           ...PluginInlineFragment

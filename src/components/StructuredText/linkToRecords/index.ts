@@ -5,9 +5,7 @@ import { ChangelogEntryLink } from './ChangelogEntryLink';
 import { CustomerStoryLink } from './CustomerStoryLink';
 import { DocGroupLink } from './DocGroupLink';
 import { DocPageLink } from './DocPageLink';
-import { EnterpriseAppLink } from './EnterpriseAppLink';
 import { FeatureLink } from './FeatureLink';
-import { HostingAppLink } from './HostingAppLink';
 import { LandingPageLink } from './LandingPageLink';
 import { PartnerLink } from './PartnerLink';
 import { PluginLink } from './PluginLink';
@@ -27,9 +25,7 @@ import { ChangelogEntryLinkFragment } from './ChangelogEntryLink/graphql';
 import { CustomerStoryLinkFragment } from './CustomerStoryLink/graphql';
 import { DocGroupLinkFragment } from './DocGroupLink/graphql';
 import { DocPageLinkFragment } from './DocPageLink/graphql';
-import { EnterpriseAppLinkFragment } from './EnterpriseAppLink/graphql';
 import { FeatureLinkFragment } from './FeatureLink/graphql';
-import { HostingAppLinkFragment } from './HostingAppLink/graphql';
 import { LandingPageLinkFragment } from './LandingPageLink/graphql';
 import { PartnerLinkFragment } from './PartnerLink/graphql';
 import { PluginLinkFragment } from './PluginLink/graphql';
@@ -49,9 +45,7 @@ export const defaultLinkToRecordFragments = [
   CustomerStoryLinkFragment,
   DocGroupLinkFragment,
   DocPageLinkFragment,
-  EnterpriseAppLinkFragment,
   FeatureLinkFragment,
-  HostingAppLinkFragment,
   LandingPageLinkFragment,
   PartnerLinkFragment,
   PluginLinkFragment,
@@ -73,9 +67,7 @@ export const defaultLinkToRecordComponents = {
   CustomerStoryRecord: CustomerStoryLink,
   DocGroupRecord: DocGroupLink,
   DocPageRecord: DocPageLink,
-  EnterpriseAppRecord: EnterpriseAppLink,
   FeatureRecord: FeatureLink,
-  HostingAppRecord: HostingAppLink,
   LandingPageRecord: LandingPageLink,
   PartnerRecord: PartnerLink,
   PluginRecord: PluginLink,

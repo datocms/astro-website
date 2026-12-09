@@ -12,12 +12,8 @@ import { DocGroupInline } from '~/components/StructuredText/inlineRecords/DocGro
 import { DocGroupInlineFragment } from '~/components/StructuredText/inlineRecords/DocGroupInline/graphql';
 import { DocPageInline } from '~/components/StructuredText/inlineRecords/DocPageInline';
 import { DocPageInlineFragment } from '~/components/StructuredText/inlineRecords/DocPageInline/graphql';
-import { EnterpriseAppInline } from '~/components/StructuredText/inlineRecords/EnterpriseAppInline';
-import { EnterpriseAppInlineFragment } from '~/components/StructuredText/inlineRecords/EnterpriseAppInline/graphql';
 import { FeatureInline } from '~/components/StructuredText/inlineRecords/FeatureInline';
 import { FeatureInlineFragment } from '~/components/StructuredText/inlineRecords/FeatureInline/graphql';
-import { HostingAppInline } from '~/components/StructuredText/inlineRecords/HostingAppInline';
-import { HostingAppInlineFragment } from '~/components/StructuredText/inlineRecords/HostingAppInline/graphql';
 import { LandingPageInline } from '~/components/StructuredText/inlineRecords/LandingPageInline';
 import { LandingPageInlineFragment } from '~/components/StructuredText/inlineRecords/LandingPageInline/graphql';
 import { PartnerInline } from '~/components/StructuredText/inlineRecords/PartnerInline';
@@ -47,9 +43,7 @@ export const defaultInlineRecordFragments = [
   CustomerStoryInlineFragment,
   DocGroupInlineFragment,
   DocPageInlineFragment,
-  EnterpriseAppInlineFragment,
   FeatureInlineFragment,
-  HostingAppInlineFragment,
   LandingPageInlineFragment,
   PartnerInlineFragment,
   PluginInlineFragment,
@@ -70,9 +64,7 @@ export const defaultInlineRecordComponents = {
   CustomerStoryRecord: CustomerStoryInline,
   DocGroupRecord: DocGroupInline,
   DocPageRecord: DocPageInline,
-  EnterpriseAppRecord: EnterpriseAppInline,
   FeatureRecord: FeatureInline,
-  HostingAppRecord: HostingAppInline,
   LandingPageRecord: LandingPageInline,
   PartnerRecord: PartnerInline,
   PluginRecord: PluginInline,

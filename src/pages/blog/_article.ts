@@ -64,9 +64,7 @@ export const ArticlePostFragment = graphql(
           ...CustomerStoryLinkFragment
           ...DocGroupLinkFragment
           ...DocPageLinkFragment
-          ...EnterpriseAppLinkFragment
           ...FeatureLinkFragment
-          ...HostingAppLinkFragment
           ...LandingPageLinkFragment
           ...PartnerLinkFragment
           ...PluginLinkFragment
@@ -85,9 +83,7 @@ export const ArticlePostFragment = graphql(
           ...CustomerStoryInlineFragment
           ...DocGroupInlineFragment
           ...DocPageInlineFragment
-          ...EnterpriseAppInlineFragment
           ...FeatureInlineFragment
-          ...HostingAppInlineFragment
           ...LandingPageInlineFragment
           ...PartnerInlineFragment
           ...PluginInlineFragment
@@ -168,9 +164,7 @@ export const ArticleChatFragment = graphql(
           ...CustomerStoryLinkFragment
           ...DocGroupLinkFragment
           ...DocPageLinkFragment
-          ...EnterpriseAppLinkFragment
           ...FeatureLinkFragment
-          ...HostingAppLinkFragment
           ...LandingPageLinkFragment
           ...PartnerLinkFragment
           ...PluginLinkFragment
@@ -189,9 +183,7 @@ export const ArticleChatFragment = graphql(
           ...CustomerStoryInlineFragment
           ...DocGroupInlineFragment
           ...DocPageInlineFragment
-          ...EnterpriseAppInlineFragment
           ...FeatureInlineFragment
-          ...HostingAppInlineFragment
           ...LandingPageInlineFragment
           ...PartnerInlineFragment
           ...PluginInlineFragment
