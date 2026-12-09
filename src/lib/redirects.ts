@@ -25,6 +25,9 @@ export const redirects: Record<string, string> = {
   '/marketplace/hosting/vercel': '/docs/hosting-and-deployment/vercel',
   '/marketplace/hosting/gitlab': '/docs/hosting-and-deployment/gitlab',
   '/marketplace/hosting/custom-webhook': '/docs/hosting-and-deployment/custom-webhook',
+  // The recipes of the old marketplace have no page now. The blog post explains them.
+  '/marketplace/recipes': '/blog/schema-import-exports-and-recipes',
+  '/marketplace/recipes/[...rest]': '/blog/schema-import-exports-and-recipes',
   '/marketplace/enterprise': '/docs/enterprise-apps',
   '/marketplace/enterprise/aws-s3': '/docs/enterprise-apps/aws-s3',
   '/marketplace/enterprise/azure-blob-storage': '/docs/enterprise-apps/azure-blob-storage',
