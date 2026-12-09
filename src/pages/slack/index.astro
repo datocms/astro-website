@@ -8,7 +8,7 @@ import { Hero } from '~/components/Hero';
 import { Section } from '~/components/Section';
 import { form, hero, seo as slackSeo } from '~/data/slack';
 import Layout from '~/layouts/Layout.astro';
-import { overrideSeo, seoTitle } from '~/lib/datocms/seo';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
 import s from './_style.module.css';
 import { teamCard } from '~/lib/ogCards';
@@ -25,7 +25,7 @@ if (!info.channel) {
   return notFoundResponse();
 }
 
-const seo = overrideSeo([], seoTitle(slackSeo.title));
+const seo = overrideSeo([], seoTitle(slackSeo.title), seoDescription(slackSeo.description));
 // The people of the team who answer the page are on its OG card.
 const ogCard = await teamCard(
   Astro,

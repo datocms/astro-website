@@ -12,7 +12,7 @@ import {
 } from '~/data/starters';
 import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
-import { overrideSeo, seoTitle } from '~/lib/datocms/seo';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
 import { query } from './_graphql';
 import StarterCard from './_StarterCard.astro';
@@ -29,7 +29,7 @@ if (!starters) {
 const demos = starters.filter((starter) => starter.starterType === 'fully_fledged');
 const kits = starters.filter((starter) => starter.starterType === 'tech_starter');
 
-const seo = overrideSeo([], seoTitle(startersSeo.title));
+const seo = overrideSeo([], seoTitle(startersSeo.title), seoDescription(startersSeo.description));
 ---
 
 <Layout ogCard={heroCard(hero, 'blue')} theme="blue" seo={seo} headerVariant="accent">

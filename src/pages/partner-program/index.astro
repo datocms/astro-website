@@ -25,7 +25,7 @@ import {
 } from '~/data/partner-program';
 import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
-import { overrideSeo, seoTitle } from '~/lib/datocms/seo';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
 import Benefits from './_Benefits.astro';
 import { query } from './_graphql';
@@ -39,7 +39,7 @@ if (!page) {
   return notFoundResponse();
 }
 
-const seo = overrideSeo([], seoTitle(partnerSeo.title));
+const seo = overrideSeo([], seoTitle(partnerSeo.title), seoDescription(partnerSeo.description));
 
 const partnerLogos: LogoItem[] = page.highlightedPartners.map((partner) => ({
   mask: partner.logo.url,

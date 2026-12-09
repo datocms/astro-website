@@ -10,6 +10,8 @@ import type { HeroData } from '~/data/home';
 
 export const seo = {
   title: 'Support',
+  description:
+    'Get help with DatoCMS: popular guides and tutorials by topic, and a form to contact our support team.',
 };
 
 export const hero: HeroData = {

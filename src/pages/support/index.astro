@@ -9,7 +9,7 @@ import { Hero } from '~/components/Hero';
 import { hero, seo as supportSeo } from '~/data/support';
 import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
-import { overrideSeo, seoTitle } from '~/lib/datocms/seo';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
 import { query } from './_graphql';
 import TopicPicker from './_TopicPicker.astro';
@@ -22,7 +22,7 @@ if (topics.length === 0) {
   return notFoundResponse();
 }
 
-const seo = overrideSeo([], seoTitle(supportSeo.title));
+const seo = overrideSeo([], seoTitle(supportSeo.title), seoDescription(supportSeo.description));
 // The people of the team who answer the page are on its OG card.
 const ogCard = await teamCard(Astro, hero, 'purple', ['support']);
 ---

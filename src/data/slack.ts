@@ -8,6 +8,8 @@ import type { ContactFormData } from '~/data/contact';
 
 export const seo = {
   title: 'Join the DatoCMS Slack community',
+  description:
+    'Try out new product updates before they’re widely released, help us test and improve the product, and connect with other users.',
 };
 
 export const hero = {

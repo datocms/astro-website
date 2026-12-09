@@ -19,6 +19,8 @@ import type { CtaBannerData } from '~/data/home';
 
 export const seo = {
   title: 'Special pricing for agencies',
+  description:
+    'Agency plans from €39/month, 30% off for your clients and free access to every project you manage. No sales targets, no reselling requirements.',
 };
 
 export const hero = {

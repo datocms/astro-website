@@ -6,6 +6,8 @@ import type { HeroData } from '~/data/home';
 
 export const seo = {
   title: 'Project starters: free demo projects',
+  description:
+    'Start with a fully configured DatoCMS project, a best-practice frontend, and free hosting.',
 };
 
 export const hero: HeroData = {

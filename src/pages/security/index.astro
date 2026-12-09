@@ -5,10 +5,16 @@ import { Hero } from '~/components/Hero';
 import { tableOfContentsItems } from '~/components/TableOfContents';
 import { Content, getHeadings } from '~/documents/security.md';
 import Layout from '~/layouts/Layout.astro';
-import { overrideSeo, seoTitle } from '~/lib/datocms/seo';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import { heroCard } from '~/lib/ogCards';
 
-const seo = overrideSeo([], seoTitle('DatoCMS Security'));
+const seo = overrideSeo(
+  [],
+  seoTitle('DatoCMS Security'),
+  seoDescription(
+    'How DatoCMS protects your data: infrastructure, encryption, backups, access control, single sign-on and the processes of our team.',
+  ),
+);
 // Astro gives each heading an id. The table lists the h2 and h3 headings.
 const items = tableOfContentsItems(
   getHeadings()
