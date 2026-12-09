@@ -2301,18 +2301,15 @@ export type SuccessStory = ItemTypeDefinition<
     cover_image: {
       type: 'file';
     };
-    main_results_image: {
-      type: 'file';
+    numbers: {
+      type: 'rich_text';
+      blocks: SuccessStoryNumber;
     };
     project_url: {
       type: 'string';
     };
     tags: {
       type: 'links';
-    };
-    main_results: {
-      type: 'rich_text';
-      blocks: SuccessStoryResult;
     };
     name: {
       type: 'string';
@@ -2334,10 +2331,6 @@ export type SuccessStory = ItemTypeDefinition<
     };
     logo: {
       type: 'file';
-    };
-    numbers: {
-      type: 'rich_text';
-      blocks: SuccessStoryNumber;
     };
     subtitle: {
       type: 'structured_text';
@@ -2373,23 +2366,6 @@ export type SuccessStoryNumber = ItemTypeDefinition<
 export const SuccessStoryNumber = {
   ID: '810953',
   REF: { type: 'item_type', id: '810953' },
-} as const;
-
-export type SuccessStoryResult = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810954',
-  {
-    title: {
-      type: 'string';
-    };
-    description: {
-      type: 'structured_text';
-    };
-  }
->;
-export const SuccessStoryResult = {
-  ID: '810954',
-  REF: { type: 'item_type', id: '810954' },
 } as const;
 
 export type SuccessStoryTag = ItemTypeDefinition<
@@ -3021,7 +2997,6 @@ export type AnyBlock =
   | ShopifyProduct
   | ShowcaseProjectBlock
   | SuccessStoryNumber
-  | SuccessStoryResult
   | TabBlock
   | Table
   | TabsBlock
