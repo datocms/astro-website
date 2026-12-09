@@ -226,7 +226,20 @@ Two Workers come from the same code and the same `wrangler.jsonc`:
 
 They are two Workers because the cache of a Worker does not separate its hostnames. Draft mode comes from the host of the request (`src/lib/draftMode.ts`). The hosts and the procedure of the release are in `SWITCH.md`.
 
-Workers Builds deploys both Workers on each push to the branch of the site. To deploy by hand:
+Workers Builds deploys both Workers on each push to the branch of the site (`redesign`, then `main` after the switch: `SWITCH.md`). Both Workers are connected to the repository `datocms/astro-website` (Workers & Pages → the Worker → Settings → Build):
+
+| Setting                   | `astro-website`            | `astro-website-draft`                     |
+| ------------------------- | -------------------------- | ----------------------------------------- |
+| Build command             | `npm run build:cloudflare` | `npm run build:cloudflare`                |
+| Deploy command            | `npx wrangler deploy`      | `npx wrangler deploy`                     |
+| Root directory            | `/`                        | `/`                                       |
+| Build variables           | `NODE_VERSION=22`          | `NODE_VERSION=22`, `CLOUDFLARE_ENV=draft` |
+| Builds for other branches | off                        | off                                       |
+
+- The build needs no secret.
+- Wrangler deploys the config that the build writes (`dist/server/wrangler.json`). A Worker refuses a build whose config has a different `name`: thus the draft Worker needs `CLOUDFLARE_ENV=draft`.
+
+To deploy by hand:
 
 ```
 npm run build:cloudflare && npx wrangler deploy

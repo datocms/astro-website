@@ -7,45 +7,18 @@ The site runs on Cloudflare Workers in two steps:
 
 This file is the procedure of step 2. Delete it after the switch.
 
-## How it works
+## The hosts
 
-Two Workers come from the same code and the same `wrangler.jsonc`:
+The two Workers (`AGENTS.md`, "Deployment") change their hosts at the switch:
 
-| Worker                | Host now                     | Host after the switch   | Cache | Cron |
-| --------------------- | ---------------------------- | ----------------------- | ----- | ---- |
-| `astro-website`       | `www-next.datocms.com`       | `www.datocms.com`       | yes   | yes  |
-| `astro-website-draft` | `www-draft-next.datocms.com` | `www-draft.datocms.com` | no    | no   |
+| Worker                | Host now                     | Host after the switch   |
+| --------------------- | ---------------------------- | ----------------------- |
+| `astro-website`       | `www-next.datocms.com`       | `www.datocms.com`       |
+| `astro-website-draft` | `www-draft-next.datocms.com` | `www-draft.datocms.com` |
 
-- They are two Workers because the cache of a Worker does not separate its hostnames. With one Worker, the draft host gives the public page from the cache, with no basic auth.
-- `CLOUDFLARE_ENV=draft` at build time selects the draft Worker (`env.draft` in `wrangler.jsonc`).
-- Draft mode comes from the host of the request: each host that is not `PUBLIC_HOSTNAME` shows the drafts and asks for basic auth (`src/lib/draftMode.ts`).
-- `PUBLIC_HOSTNAME` and the other public values that go in the bundle are in `cloudflare.build.env`. The secrets are secrets of each Worker (`wrangler secret bulk`): both Workers have the secrets that `astro.config.ts` declares, and no other.
-- DatoCMS purges the pages by cache tag through `/api/cache-tags-invalidate`. The cron purges the data sources every 10 minutes (`src/lib/dataSource.ts`, the KV `DATA_SOURCES`).
-- A deploy makes a new version id. The cache provider puts that id in a tag of each page, so after a deploy every page is a MISS one time.
-
-## Workers Builds
-
-Both Workers are connected to the repository `datocms/astro-website` (Workers & Pages → the Worker → Settings → Build), with these settings:
-
-| Setting                   | `astro-website`                | `astro-website-draft`                     |
-| ------------------------- | ------------------------------ | ----------------------------------------- |
-| Branch                    | the release branch (see below) | the same branch                           |
-| Build command             | `npm run build:cloudflare`     | `npm run build:cloudflare`                |
-| Deploy command            | `npx wrangler deploy`          | `npx wrangler deploy`                     |
-| Root directory            | `/`                            | `/`                                       |
-| Build variables           | `NODE_VERSION=22`              | `NODE_VERSION=22`, `CLOUDFLARE_ENV=draft` |
-| Builds for other branches | off                            | off                                       |
-
-- The branch: `redesign` now, then `main` at the release. Change it in both Workers.
-- The build needs no secret.
-- Wrangler deploys the config that the build writes (`dist/server/wrangler.json`). A Worker refuses a build whose config has a different `name`. Thus the draft Worker needs `CLOUDFLARE_ENV=draft`.
-
-A deploy by hand does the same:
-
-```sh
-npm run build:cloudflare && npx wrangler deploy
-CLOUDFLARE_ENV=draft npm run build:cloudflare && npx wrangler deploy
-```
+- Draft mode comes from the host of the request: each host that is not `PUBLIC_HOSTNAME` shows the drafts and asks for basic auth (`src/lib/draftMode.ts`). Thus the switch changes `PUBLIC_HOSTNAME`.
+- DatoCMS purges the pages by cache tag through `/api/cache-tags-invalidate`. The cron of the public Worker purges the data sources every 10 minutes (`src/lib/dataSource.ts`, the KV `DATA_SOURCES`).
+- Workers Builds deploys both Workers from the branch `redesign`. At the switch, the branch becomes `main`: change it in both Workers.
 
 ## Before the switch
 
