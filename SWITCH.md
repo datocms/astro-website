@@ -83,6 +83,15 @@ A route gets only the traffic of a _Proxied_ record. Thus deploy the routes firs
 
 ## Rollback
 
+The switch was done on 2026-12-09, at about 11:45 CET.
+
+`www-draft` is a record of external-dns (the cluster `dato-production`, ingress `dato-production-website/astro-ingress`): external-dns set it back to _DNS only_ after the switch. Thus on 2026-12-09 the two TXT records that make external-dns its owner were deleted. With no owner record, external-dns does not change the record. To give the record back to external-dns, create the two records again (TXT, TTL Auto):
+
+```
+www-draft.datocms.com        "heritage=external-dns,external-dns/owner=dato-production,external-dns/resource=ingress/dato-production-website/astro-ingress"
+cname-www-draft.datocms.com  "heritage=external-dns,external-dns/owner=dato-production,external-dns/resource=ingress/dato-production-website/astro-ingress"
+```
+
 Set `www` and `www-draft` back to _DNS only_, both together. After the TTL (up to 5 minutes), the traffic goes again to Fastly and the ELB, as before the switch. The routes can stay: with _DNS only_ records they get no traffic.
 
 Do not remove only the routes and keep the records _Proxied_: the traffic then goes Cloudflare → Fastly. The origin of Fastly is `www-draft.datocms.com`, thus if the route of `www-draft` stays, `www` shows the drafts or a 401.
