@@ -16,7 +16,7 @@ export const SIDEBAR_OTHER_FOLDERS = ['Pages', 'Journal', 'Legal'] as const;
 export const TRIP = {
   title: 'Wadi Rum on foot',
   slug: 'wadi-rum-on-foot',
-  slugPrefix: 'https://fartrack.com/trips/',
+  slugPrefix: 'https://fartrack.example/trips/',
 } as const;
 
 /**
@@ -42,7 +42,7 @@ export const GALLERY = [
 ] as const;
 
 export const TRAILER = {
-  url: 'https://www.youtube.com/watch?v=q8Rk2LwXa4E',
+  url: 'https://www.youtube.com/watch?v=qgihy_81x-U',
   title: 'Wadi Rum on foot: four days in the desert',
   hint: 'The YouTube or Vimeo link of the trailer.',
 } as const;

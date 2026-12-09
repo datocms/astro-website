@@ -15,7 +15,7 @@ export const SIDEBAR_OTHER_FOLDERS = ['Pages', 'Tickets', 'Legal'] as const;
 
 export const EVENT = {
   title: 'Jazz on the pier at sunset',
-  slugPrefix: 'https://harbourfest.org/events/',
+  slugPrefix: 'https://harbourfest.example/events/',
   slug: 'jazz-on-the-pier',
 } as const;
 
@@ -41,11 +41,10 @@ export const SEO = {
 
 export const POST = 'Our sunset jazz night is back on the pier this June. Tickets are out now:';
 
-export const SHARE_IMAGE_URL =
-  'https://www.datocms-assets.com/10571/1709546820-jazz-on-the-pier.png';
+export const SHARE_IMAGE_URL = 'https://www.datocms-assets.com/205/1709546820-jazz-on-the-pier.png';
 
 export const FAVICON_URL =
-  'https://www.datocms-assets.com/10571/1709546702-harbourfest-icon.png?h=32&w=32';
+  'https://www.datocms-assets.com/205/1709546702-harbourfest-icon.png?h=32&w=32';
 
 /**
  * The previews of the SEO field, in the bar, in the order of the cms. The

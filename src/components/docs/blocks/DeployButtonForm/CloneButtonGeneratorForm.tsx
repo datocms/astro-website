@@ -151,13 +151,13 @@ export default function CloneButtonGeneratorForm() {
             <FieldReactComponent
               name="previewImage"
               label="Frontend preview screenshot"
-              placeholder="https://acme.com/preview.png"
+              placeholder="https://example.com/preview.png"
             />
 
             <FieldReactComponent
               name="livePreviewUrl"
               label="URL of an example of a successful deployment"
-              placeholder="https://my-project-starter.netlify.app/"
+              placeholder="https://example.com/"
             />
 
             <FieldReactComponent

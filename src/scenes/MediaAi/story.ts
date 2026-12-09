@@ -10,7 +10,7 @@ export const PHOTO = {
   title: 'Loaded tourer on the Stelvio',
   filename: 'loaded-tourer-stelvio.jpg',
   id: 'Mr26LtStV9qK3wXp7YbZc',
-  url: 'www.datocms-assets.com/162534/1761900000-loaded-tourer-stelvio.jpg',
+  url: 'www.datocms-assets.com/205/1761900000-loaded-tourer-stelvio.jpg',
   createdAt: '07/14/2026, 18:22',
   updatedAt: '10/21/2026, 09:05',
   createdBy: 'Demo User',

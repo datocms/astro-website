@@ -69,7 +69,7 @@ export const request: CodeTab = {
     Authorization: \`Bearer \${token}\`,
     'X-Include-Drafts': 'true',
     'X-Visual-Editing': 'v1',
-    'X-Base-Editing-Url': 'https://field-notes.admin.datocms.com',
+    'X-Base-Editing-Url': 'https://example.admin.datocms.com',
   },
   body: JSON.stringify({ query }),
 });`,

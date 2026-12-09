@@ -167,7 +167,7 @@ export const form: ContactFormData = {
         type: 'text',
         name: 'agencyUrl',
         label: 'Do you have a website?',
-        placeholder: 'https://www.acme.com',
+        placeholder: 'https://www.example.com',
         autocomplete: 'url',
       },
     ],
@@ -196,7 +196,7 @@ export const form: ContactFormData = {
         type: 'email',
         name: 'email',
         label: 'What’s your DatoCMS account email?',
-        placeholder: 'info@acme.com',
+        placeholder: 'info@example.com',
         autocomplete: 'email',
         // A simple pattern for an e-mail address.
         pattern: '[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,20}',

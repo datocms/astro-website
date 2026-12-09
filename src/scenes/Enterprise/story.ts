@@ -105,8 +105,8 @@ export const STORAGE = {
   assets: ['hero.jpg', 'catalogue.pdf', 'intro.mp4'],
   bucket: 'northwind-media',
   providers: 'AWS S3 · Cloudflare R2 · Google Cloud Storage · Azure Blob Storage',
-  url: 'assets.northwind.com/hero.jpg',
-  description: `A diagram of the storage of the assets of ${GROUP_NAME}. The assets of the project, such as hero.jpg, catalogue.pdf and intro.mp4, are stored in the bucket northwind-media, which belongs to the customer. The bucket can be on AWS S3, Cloudflare R2, Google Cloud Storage or Azure Blob Storage. The files are served from the domain of the customer, assets.northwind.com.`,
+  url: 'assets.northwind.example/hero.jpg',
+  description: `A diagram of the storage of the assets of ${GROUP_NAME}. The assets of the project, such as hero.jpg, catalogue.pdf and intro.mp4, are stored in the bucket northwind-media, which belongs to the customer. The bucket can be on AWS S3, Cloudflare R2, Google Cloud Storage or Azure Blob Storage. The files are served from the domain of the customer, assets.northwind.example.`,
 } as const;
 
 /**
@@ -114,17 +114,17 @@ export const STORAGE = {
  * navigation bar. A landing page of the German market is open.
  */
 export const WHITE_LABEL = {
-  address: 'cms.northwind.com',
+  address: 'cms.northwind.example',
   landingPage: {
     title: 'Autumn collection 2026',
-    slugPrefix: 'northwind.com/de/',
+    slugPrefix: 'northwind.example/de/',
     slug: 'autumn-collection-2026',
     intro: 'Twelve brands, one season: the coats, the boots and the bags of the new collection.',
   },
 } as const;
 
 /** The email in the sign-in page of the cms of the group */
-export const SIGN_IN_EMAIL = 'lena.vogel@northwind.com';
+export const SIGN_IN_EMAIL = 'lena.vogel@northwind.example';
 
 /**
  * The single sign-on of the group: SAML with an Okta app, and SCIM with the
@@ -138,7 +138,7 @@ export const SSO = {
     samlToken: 'a7c41e9d2b6f8035',
     scimBaseUrl: 'https://sso.datocms.com/scim/northwind/v2',
   },
-  identityProviderMetadataUrl: 'https://northwind.okta.com/app/exk4n7w2d/sso/saml/metadata',
+  identityProviderMetadataUrl: 'https://idp.northwind.example/app/exk4n7w2d/sso/saml/metadata',
   scimToken: 'scim_2c8e5a17f9b04d6e9a3c',
   defaultRole: 'Editor',
 } as const;
@@ -151,7 +151,7 @@ export const SSO = {
 export const AUDIT_LOG = [
   {
     occurredAt: '2026-10-15T09:41:12Z',
-    actor: { name: 'Lena Vogel', email: 'lena.vogel@northwind.com' },
+    actor: { name: 'Lena Vogel', email: 'lena.vogel@northwind.example' },
     action: 'items.bulk_move_to_stage',
     path: '/items/bulk/move-to-stage',
     environment: 'main',
@@ -159,7 +159,7 @@ export const AUDIT_LOG = [
   },
   {
     occurredAt: '2026-10-15T09:32:05Z',
-    actor: { name: 'Tomás Herrera', email: 'tomas.herrera@northwind.com' },
+    actor: { name: 'Tomás Herrera', email: 'tomas.herrera@northwind.example' },
     action: 'roles.update',
     path: '/roles/38211',
     environment: 'main',
@@ -167,7 +167,7 @@ export const AUDIT_LOG = [
   },
   {
     occurredAt: '2026-10-15T09:18:47Z',
-    actor: { name: 'Aiko Tanaka', email: 'aiko.tanaka@northwind.com' },
+    actor: { name: 'Aiko Tanaka', email: 'aiko.tanaka@northwind.example' },
     action: 'items.publish',
     path: '/items/Gd8Qnm7pRUKPjnCVhCYOZw/publish',
     environment: 'main',
@@ -175,7 +175,7 @@ export const AUDIT_LOG = [
   },
   {
     occurredAt: '2026-10-15T09:02:31Z',
-    actor: { name: 'Claire Dubois', email: 'claire.dubois@northwind.com' },
+    actor: { name: 'Claire Dubois', email: 'claire.dubois@northwind.example' },
     action: 'items.update',
     path: '/items/T4kR9vXbQ0yLm2pZcW8sAa',
     environment: 'main',
@@ -183,7 +183,7 @@ export const AUDIT_LOG = [
   },
   {
     occurredAt: '2026-10-15T08:47:59Z',
-    actor: { name: 'Tomás Herrera', email: 'tomas.herrera@northwind.com' },
+    actor: { name: 'Tomás Herrera', email: 'tomas.herrera@northwind.example' },
     action: 'environments.promote',
     path: '/environments/autumn-launch/promote',
     environment: 'autumn-launch',
@@ -191,7 +191,7 @@ export const AUDIT_LOG = [
   },
   {
     occurredAt: '2026-10-15T08:31:40Z',
-    actor: { name: 'Jonas Weber', email: 'marco.bellini@northwind.com' },
+    actor: { name: 'Jonas Weber', email: 'marco.bellini@northwind.example' },
     action: 'item_types.update',
     path: '/item-types/Kz3mQp9sT1aVx7LrBn4HcE',
     environment: 'autumn-launch',
@@ -199,7 +199,7 @@ export const AUDIT_LOG = [
   },
   {
     occurredAt: '2026-10-15T08:12:03Z',
-    actor: { name: 'Tomás Herrera', email: 'tomas.herrera@northwind.com' },
+    actor: { name: 'Tomás Herrera', email: 'tomas.herrera@northwind.example' },
     action: 'sso_settings.update',
     path: '/sso-settings',
     environment: 'main',
@@ -207,7 +207,7 @@ export const AUDIT_LOG = [
   },
   {
     occurredAt: '2026-10-15T07:58:26Z',
-    actor: { name: 'Jonas Weber', email: 'marco.bellini@northwind.com' },
+    actor: { name: 'Jonas Weber', email: 'marco.bellini@northwind.example' },
     action: 'workflows.update',
     path: '/workflows/Wd5yNf2uR8eJb6GtMq0XoA',
     environment: 'autumn-launch',
@@ -215,7 +215,7 @@ export const AUDIT_LOG = [
   },
   {
     occurredAt: '2026-10-15T07:44:51Z',
-    actor: { name: 'Tomás Herrera', email: 'tomas.herrera@northwind.com' },
+    actor: { name: 'Tomás Herrera', email: 'tomas.herrera@northwind.example' },
     action: 'access_tokens.create',
     path: '/access_tokens',
     environment: 'main',
@@ -223,7 +223,7 @@ export const AUDIT_LOG = [
   },
   {
     occurredAt: '2026-10-15T07:30:18Z',
-    actor: { name: 'Tomás Herrera', email: 'tomas.herrera@northwind.com' },
+    actor: { name: 'Tomás Herrera', email: 'tomas.herrera@northwind.example' },
     action: 'white_label_settings.update',
     path: '/white-label-settings',
     environment: 'main',

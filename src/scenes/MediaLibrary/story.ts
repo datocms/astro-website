@@ -72,7 +72,7 @@ export const ASSET = {
   title: 'Vessel with dry grasses',
   filename: 'clay-vessel.jpg',
   id: 'Sm26TlDtKn4oT9rWq3xVb',
-  url: 'www.datocms-assets.com/142857/1761553200-clay-vessel.jpg',
+  url: 'www.datocms-assets.com/205/1761553200-clay-vessel.jpg',
   createdAt: '03/02/2026, 10:15',
   updatedAt: '10/26/2026, 16:48',
   createdBy: 'Demo User',

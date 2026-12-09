@@ -1,6 +1,6 @@
 /*
  * The fake data of the Plugins chapter of /developers: the project Alpine
- * Trails (a site of hikes, alpinetrails.app), the trail "Lac Blanc loop"
+ * Trails (a site of hikes, alpinetrails.example), the trail "Lac Blanc loop"
  * in its record editor, and the private plugin Trail tools of the
  * project. Each part of the plugin has the name of its hook in
  * datocms-plugin-sdk on a tag. The copy of the chapter is in
@@ -51,7 +51,7 @@ export const ROUTE = {
 /** The outlet above the fields (renderItemFormOutlet): the live page and two stats */
 export const OUTLET = {
   live: 'Live',
-  url: 'alpinetrails.app/lac-blanc',
+  url: 'alpinetrails.example/lac-blanc',
   stats: [
     { value: '1,284', label: 'views, 7 days' },
     { value: '312', label: 'GPX downloads' },

@@ -26,7 +26,7 @@ export const form: ContactFormData = {
         type: 'email',
         name: 'email',
         label: 'Your email',
-        placeholder: 'm.smith@gmail.com',
+        placeholder: 'm.smith@example.com',
         autocomplete: 'email',
         // A simple pattern for an e-mail address.
         pattern: '[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,20}',

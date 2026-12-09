@@ -267,7 +267,7 @@ export const userExperience: UserExperienceData = {
   record: {
     title: 'Infrastructure with human skills',
     subtitle: 'Brand and Website for Human Interface',
-    url: 'humaninterface.studio/work/infrastructure',
+    url: 'humaninterface.example/work/infrastructure',
   },
   site: { brand: 'Human Interface', links: ['Work', 'Studio', 'Contact'] },
   query: {

@@ -14,7 +14,7 @@ import { dashboardUrl } from '~/lib/datocms/dashboardUrl';
  * and this file imports none of them.
  *
  * The pictures of the pages tell one story: Tidewater, a coastal journal
- * (tidewater.press), with posts (a cover, a standfirst, a body, a video)
+ * (tidewater.example), with posts (a cover, a standfirst, a body, a video)
  * and landing pages made of sections.
  */
 

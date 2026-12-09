@@ -4,7 +4,7 @@ import { dast, renderers } from '~/data/structured-content';
 
 /*
  * The code of the pictures of /cms/svelte-cms (`src/data/cms-sveltekit.ts`).
- * The story is Tidewater, a coastal journal (tidewater.press). SvelteKit 2
+ * The story is Tidewater, a coastal journal (tidewater.example). SvelteKit 2
  * and Svelte 5 with runes. The names of the helpers and of the routes are
  * the ones of datocms/sveltekit-starter-kit; the snippets are shorter than
  * its files.
@@ -185,7 +185,7 @@ executeQuery(query, {
   includeDrafts: draftModeEnabled,
   excludeInvalid: true,
   contentLink: draftModeEnabled ? 'v1' : undefined,
-  baseEditingUrl: 'https://tidewater.admin.datocms.com',
+  baseEditingUrl: 'https://example.admin.datocms.com',
 });`,
   },
 ];

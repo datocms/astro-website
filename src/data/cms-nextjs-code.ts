@@ -4,7 +4,7 @@ import { dast, renderers } from '~/data/structured-content';
 
 /*
  * The code of the pictures of /cms/nextjs-cms (`src/data/cms-nextjs.ts`).
- * The story is Tidewater, a coastal journal (tidewater.press): posts with a
+ * The story is Tidewater, a coastal journal (tidewater.example): posts with a
  * cover, a standfirst, a body and a video, and landing pages made of
  * sections. Next.js 16 and the App Router. The names of the helpers are
  * the ones of datocms/nextjs-starter-kit and of
@@ -175,7 +175,7 @@ export default async function RootLayout({ children }) {
 executeQuery(POST_QUERY, {
   includeDrafts: isEnabled,
   contentLink: isEnabled ? 'v1' : undefined,
-  baseEditingUrl: 'https://tidewater.admin.datocms.com',
+  baseEditingUrl: 'https://example.admin.datocms.com',
 });`,
   },
   {

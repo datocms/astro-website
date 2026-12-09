@@ -31,7 +31,7 @@ export const BUILDS: Build[] = [
     time: '09:14',
     pipeline: 'Vercel',
     log: [
-      'Cloning github.com/northlight/shop (Branch: main)',
+      'Cloning git.northlight.example/shop (Branch: main)',
       'Running "npm run build"',
       '✓ Generating static pages (248/248)',
       'Build Completed in /vercel/output [38s]',

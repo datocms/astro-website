@@ -19,7 +19,7 @@ export const GUIDE_TITLE = 'Three days in Lisbon on foot';
 
 export const GUIDE_SLUG = 'three-days-in-lisbon-on-foot';
 
-export const GUIDE_SLUG_PREFIX = 'https://terraguides.com/guides/';
+export const GUIDE_SLUG_PREFIX = 'https://terraguides.example/guides/';
 
 export const COVER_CAPTION = 'No metadata set';
 

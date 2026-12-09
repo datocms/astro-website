@@ -4,7 +4,7 @@ import { dast, renderers } from '~/data/structured-content';
 
 /*
  * The code of the pictures of /cms/astro-cms (`src/data/cms-astro.ts`).
- * The story is Tidewater, a coastal journal (tidewater.press). The names
+ * The story is Tidewater, a coastal journal (tidewater.example). The names
  * of the helpers and of the routes are the ones of
  * datocms/astro-starter-kit and of the docs page "Using cache tags"
  * (Astro 7 or later, with output: 'server').
@@ -182,7 +182,7 @@ const draftModeEnabled = isDraftModeEnabled(Astro.cookies);
 executeQuery(POST_QUERY, {
   includeDrafts: draftModeEnabled,
   contentLink: draftModeEnabled ? 'v1' : undefined,
-  baseEditingUrl: 'https://tidewater.admin.datocms.com',
+  baseEditingUrl: 'https://example.admin.datocms.com',
 });`,
   },
 ];

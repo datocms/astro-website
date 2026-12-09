@@ -168,7 +168,7 @@ export const contact: ContactSectionData = {
           type: 'email',
           name: 'email',
           label: 'Work email',
-          placeholder: 'name@company.com',
+          placeholder: 'name@example.com',
           autocomplete: 'email',
           // The pattern of the e-mail addresses that the sales team accepts.
           pattern: '[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,20}',

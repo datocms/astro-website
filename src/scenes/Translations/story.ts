@@ -48,7 +48,7 @@ export const ACTIVE_LOCALE = 'it';
 
 export const TARGET_LOCALES = LOCALES.slice(1);
 
-export const SLUG_PREFIX = 'https://marram.cc/products/';
+export const SLUG_PREFIX = 'https://marram.example/products/';
 
 export const PRODUCT_TITLE = 'Rolltop pannier 20 L';
 

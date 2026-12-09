@@ -17,9 +17,9 @@ import stairs from './stairs-400w.webp';
  */
 
 export const DESCRIPTION =
-  'Two windows side by side, a code editor and a browser. In the editor, the page of an exhibition in React: it imports Image from react-datocms and gives it the responsiveImage of the cover and of each photo of the gallery. In the browser, the page on harwickmaritime.org: the cover, the title Keepers of the Light, the dates and a gallery of six photos. Each photo shows first as a blurred placeholder, then the photos come in one by one, and the layout does not move.';
+  'Two windows side by side, a code editor and a browser. In the editor, the page of an exhibition in React: it imports Image from react-datocms and gives it the responsiveImage of the cover and of each photo of the gallery. In the browser, the page on harwickmaritime.example: the cover, the title Keepers of the Light, the dates and a gallery of six photos. Each photo shows first as a blurred placeholder, then the photos come in one by one, and the layout does not move.';
 
-export const ADDRESS = 'harwickmaritime.org/exhibitions/keepers-of-the-light';
+export const ADDRESS = 'harwickmaritime.example/exhibitions/keepers-of-the-light';
 
 export const SITE = {
   brand: 'Harwick Maritime Museum',

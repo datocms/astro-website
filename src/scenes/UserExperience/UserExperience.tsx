@@ -80,7 +80,7 @@ export function UserExperienceScene({ width, height, video, theme }: UserExperie
         </RecordForm.Field>
         <RecordForm.Field label="Slug" required>
           <RecordForm.SlugInput
-            prefix="https://humaninterface.studio/work/"
+            prefix="https://humaninterface.example/work/"
             value="infrastructure"
           />
         </RecordForm.Field>

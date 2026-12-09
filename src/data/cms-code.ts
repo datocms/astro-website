@@ -4,7 +4,7 @@ import type { CodeTab } from '~/components/CodeSnippetPreview';
  * The code that the four pages of /cms/[slug] share (`src/data/cms.ts`):
  * the response of the query of the first chapter, and the query of the
  * field Sections. The story is Tidewater, a coastal journal
- * (tidewater.press).
+ * (tidewater.example).
  */
 
 // Chapter 1: the response of the query of the frame. It is the same on the

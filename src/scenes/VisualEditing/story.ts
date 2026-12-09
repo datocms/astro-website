@@ -14,7 +14,7 @@ export const MAGAZINE_MODELS = ['📝 Articles', '🧭 Destinations', '✍️ Au
 
 export const ARTICLE = {
   title: 'Night trains are back',
-  slugPrefix: 'https://fieldnotes.travel/stories/',
+  slugPrefix: 'https://fieldnotes.example/stories/',
   slug: 'night-trains-are-back',
   destination: 'Vienna to Rome',
   excerpt:

@@ -4,7 +4,7 @@ import { dast, renderers } from '~/data/structured-content';
 
 /*
  * The code of the pictures of /cms/nuxtjs-cms (`src/data/cms-nuxt.ts`).
- * The story is Tidewater, a coastal journal (tidewater.press). Nuxt 4. The
+ * The story is Tidewater, a coastal journal (tidewater.example). Nuxt 4. The
  * names of the composables, of the routes and of the cookie are the ones
  * of datocms/nuxt-starter-kit; the snippets are shorter than its files.
  */

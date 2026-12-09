@@ -15,7 +15,7 @@ export const STREAM = 'text/event-stream';
  * during a football final. A match is the most usual case of a page that
  * changes each minute, thus the eye knows it at once.
  */
-export const ADDRESS = 'matchday.news/live/cup-final';
+export const ADDRESS = 'matchday.example/live/cup-final';
 
 export const TITLE = 'Cup final: live';
 

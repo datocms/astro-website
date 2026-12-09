@@ -25,7 +25,7 @@ export const RECIPE = {
  */
 export const COLLABORATOR = {
   name: 'Inès Moreau',
-  email: 'ines@simmer.kitchen',
+  email: 'ines@simmer.example',
   since: '10:42',
 } as const;
 

@@ -65,7 +65,7 @@ export const ACTIVE_LOCALE = 'it';
 export const PRODUCT_IT = {
   name: 'Padella in ghisa, 28 cm',
   slug: 'padella-in-ghisa-28-cm',
-  slugPrefix: 'https://lumekitchen.com/it/prodotti/',
+  slugPrefix: 'https://lumekitchen.example/it/prodotti/',
   description:
     'Ghisa pre-stagionata, dal fornello al forno. Si scalda piano e tiene il calore a lungo.',
   /** Empty in Italian */

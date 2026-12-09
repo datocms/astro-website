@@ -20,7 +20,7 @@ export const SIDEBAR_OTHER_FOLDERS = ['Products', 'Support', 'Legal'] as const;
 
 export const PRESS_RELEASE = {
   title: 'Kestrel opens its first factory in Portugal',
-  slugPrefix: 'https://kestrel.bike/press/',
+  slugPrefix: 'https://kestrel.example/press/',
   slug: 'first-factory-in-portugal',
   embargo: '03/16/2026, 09:00',
   summary:

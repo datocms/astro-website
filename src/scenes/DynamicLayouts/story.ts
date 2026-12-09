@@ -18,7 +18,7 @@ export const PAGE_TITLE = 'Plover for agencies';
 
 export const PAGE_SLUG = 'agencies';
 
-export const PAGE_SLUG_PREFIX = 'https://plover.app/for/';
+export const PAGE_SLUG_PREFIX = 'https://plover.example/for/';
 
 export const RECORD_INFO = {
   id: 'Pv4AgncsLp7tRq2ZkWn9eX',
@@ -88,7 +88,7 @@ export const TESTIMONIAL_QUOTE = 'We stopped double-booking our designers in the
 export const CALL_TO_ACTION_FIELDS = {
   title: 'Try Plover free for 14 days',
   button: 'Start your trial',
-  url: 'https://plover.app/signup?from=agencies',
+  url: 'https://plover.example/signup?from=agencies',
 } as const;
 
 export const CALL_TO_ACTION_TITLE = CALL_TO_ACTION_FIELDS.title;

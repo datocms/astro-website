@@ -50,7 +50,7 @@ export const assetResponse: CodeTab = {
     "trailer": {
       "provider": "youtube",
       "title": "Wadi Rum on foot: four days in the desert",
-      "thumbnailUrl": "…/vi/q8Rk2LwXa4E/hqdefault.jpg"
+      "thumbnailUrl": "…/vi/qgihy_81x-U/hqdefault.jpg"
     }
   }
 }`,
