@@ -13,7 +13,6 @@ import { ShowcaseProjectLink } from './ShowcaseProjectLink';
 import { SuccessStoryLink } from './SuccessStoryLink';
 import { TechPartnerLink } from './TechPartnerLink';
 import { TemplateDemoLink } from './TemplateDemoLink';
-import { UseCasePageLink } from './UseCasePageLink';
 import { UserGuidesEpisodeLink } from './UserGuidesEpisodeLink';
 
 import type { MetaEntry } from 'datocms-structured-text-utils';
@@ -32,7 +31,6 @@ import { ShowcaseProjectLinkFragment } from './ShowcaseProjectLink/graphql';
 import { SuccessStoryLinkFragment } from './SuccessStoryLink/graphql';
 import { TechPartnerLinkFragment } from './TechPartnerLink/graphql';
 import { TemplateDemoLinkFragment } from './TemplateDemoLink/graphql';
-import { UseCasePageLinkFragment } from './UseCasePageLink/graphql';
 import { UserGuidesEpisodeLinkFragment } from './UserGuidesEpisodeLink/graphql';
 
 export const defaultLinkToRecordFragments = [
@@ -51,7 +49,6 @@ export const defaultLinkToRecordFragments = [
   SuccessStoryLinkFragment,
   TechPartnerLinkFragment,
   TemplateDemoLinkFragment,
-  UseCasePageLinkFragment,
   UserGuidesEpisodeLinkFragment,
   AcademyChapterLinkFragment,
 ] as const;
@@ -72,7 +69,6 @@ export const defaultLinkToRecordComponents = {
   SuccessStoryRecord: SuccessStoryLink,
   TechPartnerRecord: TechPartnerLink,
   TemplateDemoRecord: TemplateDemoLink,
-  UseCasePageRecord: UseCasePageLink,
   UserGuidesEpisodeRecord: UserGuidesEpisodeLink,
 };
 

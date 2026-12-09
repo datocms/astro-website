@@ -32,7 +32,6 @@ export const TabBlockFragment = graphql(
           ...SuccessStoryLinkFragment
           ...TechPartnerLinkFragment
           ...TemplateDemoLinkFragment
-          ...UseCasePageLinkFragment
           ...UserGuidesEpisodeLinkFragment
 
           ...AcademyChapterInlineFragment
@@ -50,7 +49,6 @@ export const TabBlockFragment = graphql(
           ...SuccessStoryInlineFragment
           ...TechPartnerInlineFragment
           ...TemplateDemoInlineFragment
-          ...UseCasePageInlineFragment
           ...UserGuidesEpisodeInlineFragment
         }
         blocks {

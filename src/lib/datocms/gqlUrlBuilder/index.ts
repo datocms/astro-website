@@ -13,7 +13,6 @@ import { buildUrlForProductUpdate, ProductUpdateUrlFragment } from './productUpd
 import { buildUrlForShowcaseProject, type ShowcaseProjectUrlFragment } from './showcaseProject';
 import { buildUrlForSuccessStory, type SuccessStoryUrlFragment } from './successStory';
 import { buildUrlForTemplateDemo, type TemplateDemoUrlFragment } from './templateDemo';
-import { buildUrlForUseCasePage, type UseCasePageUrlFragment } from './useCasePage';
 import { buildUrlForUserGuidesChapter, UserGuidesChapterUrlFragment } from './userGuidesChapter';
 import {
   buildUrlForUserGuidesEpisode,
@@ -69,9 +68,6 @@ export function buildUrlFromGql(
       })
     | (FragmentOf<typeof CustomerStoryUrlFragment> & {
         __typename: 'CustomerStoryRecord';
-      })
-    | (FragmentOf<typeof UseCasePageUrlFragment> & {
-        __typename: 'UseCasePageRecord';
       }),
 ) {
   switch (thing.__typename) {
@@ -107,8 +103,6 @@ export function buildUrlFromGql(
       return buildUrlForSuccessStory(thing);
     case 'CustomerStoryRecord':
       return buildUrlForCustomerStory(thing);
-    case 'UseCasePageRecord':
-      return buildUrlForUseCasePage(thing);
     default:
       throw new Error(`Invalid type: ${(thing as any).__typename}`);
   }

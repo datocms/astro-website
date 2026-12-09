@@ -71,7 +71,6 @@ export const PageLayoutFragment = graphql(
           ...SuccessStoryLinkFragment
           ...TechPartnerLinkFragment
           ...TemplateDemoLinkFragment
-          ...UseCasePageLinkFragment
           ...UserGuidesEpisodeLinkFragment
 
           ...AcademyChapterInlineFragment
@@ -89,7 +88,6 @@ export const PageLayoutFragment = graphql(
           ...SuccessStoryInlineFragment
           ...TechPartnerInlineFragment
           ...TemplateDemoInlineFragment
-          ...UseCasePageInlineFragment
           ...UserGuidesEpisodeInlineFragment
         }
         blocks {

@@ -28,7 +28,6 @@ export const QuestionAnswerFragment = graphql(
           ...SuccessStoryLinkFragment
           ...TechPartnerLinkFragment
           ...TemplateDemoLinkFragment
-          ...UseCasePageLinkFragment
           ...UserGuidesEpisodeLinkFragment
 
           ...AcademyChapterInlineFragment
@@ -46,7 +45,6 @@ export const QuestionAnswerFragment = graphql(
           ...SuccessStoryInlineFragment
           ...TechPartnerInlineFragment
           ...TemplateDemoInlineFragment
-          ...UseCasePageInlineFragment
           ...UserGuidesEpisodeInlineFragment
         }
       }
@@ -73,7 +71,6 @@ export const QuestionAnswerFragment = graphql(
           ...SuccessStoryLinkFragment
           ...TechPartnerLinkFragment
           ...TemplateDemoLinkFragment
-          ...UseCasePageLinkFragment
           ...UserGuidesEpisodeLinkFragment
 
           ...AcademyChapterInlineFragment
@@ -91,7 +88,6 @@ export const QuestionAnswerFragment = graphql(
           ...SuccessStoryInlineFragment
           ...TechPartnerInlineFragment
           ...TemplateDemoInlineFragment
-          ...UseCasePageInlineFragment
           ...UserGuidesEpisodeInlineFragment
         }
       }

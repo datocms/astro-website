@@ -28,8 +28,6 @@ import { TechPartnerInline } from '~/components/StructuredText/inlineRecords/Tec
 import { TechPartnerInlineFragment } from '~/components/StructuredText/inlineRecords/TechPartnerInline/graphql';
 import { TemplateDemoInline } from '~/components/StructuredText/inlineRecords/TemplateDemoInline';
 import { TemplateDemoInlineFragment } from '~/components/StructuredText/inlineRecords/TemplateDemoInline/graphql';
-import { UseCasePageInline } from '~/components/StructuredText/inlineRecords/UseCasePageInline';
-import { UseCasePageInlineFragment } from '~/components/StructuredText/inlineRecords/UseCasePageInline/graphql';
 import { UserGuidesEpisodeInline } from '~/components/StructuredText/inlineRecords/UserGuidesEpisodeInline';
 import { UserGuidesEpisodeInlineFragment } from '~/components/StructuredText/inlineRecords/UserGuidesEpisodeInline/graphql';
 
@@ -49,7 +47,6 @@ export const defaultInlineRecordFragments = [
   SuccessStoryInlineFragment,
   TechPartnerInlineFragment,
   TemplateDemoInlineFragment,
-  UseCasePageInlineFragment,
   UserGuidesEpisodeInlineFragment,
 ] as const;
 
@@ -69,6 +66,5 @@ export const defaultInlineRecordComponents = {
   SuccessStoryRecord: SuccessStoryInline,
   TechPartnerRecord: TechPartnerInline,
   TemplateDemoRecord: TemplateDemoInline,
-  UseCasePageRecord: UseCasePageInline,
   UserGuidesEpisodeRecord: UserGuidesEpisodeInline,
 };

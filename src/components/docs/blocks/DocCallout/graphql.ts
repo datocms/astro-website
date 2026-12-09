@@ -30,7 +30,6 @@ export const DocCalloutFragment = graphql(
           ...SuccessStoryLinkFragment
           ...TechPartnerLinkFragment
           ...TemplateDemoLinkFragment
-          ...UseCasePageLinkFragment
           ...UserGuidesEpisodeLinkFragment
 
           ...AcademyChapterInlineFragment
@@ -48,7 +47,6 @@ export const DocCalloutFragment = graphql(
           ...SuccessStoryInlineFragment
           ...TechPartnerInlineFragment
           ...TemplateDemoInlineFragment
-          ...UseCasePageInlineFragment
           ...UserGuidesEpisodeInlineFragment
         }
       }

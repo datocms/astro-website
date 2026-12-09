@@ -87,7 +87,6 @@ export const query = graphql(
             ...SuccessStoryLinkFragment
             ...TechPartnerLinkFragment
             ...TemplateDemoLinkFragment
-            ...UseCasePageLinkFragment
             ...UserGuidesEpisodeLinkFragment
 
             ...AcademyChapterInlineFragment
@@ -105,7 +104,6 @@ export const query = graphql(
             ...SuccessStoryInlineFragment
             ...TechPartnerInlineFragment
             ...TemplateDemoInlineFragment
-            ...UseCasePageInlineFragment
             ...UserGuidesEpisodeInlineFragment
           }
           blocks {

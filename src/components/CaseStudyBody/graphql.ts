@@ -6,7 +6,6 @@ import { defaultInlineRecordFragments } from '~/components/StructuredText/inline
 import { defaultLinkToRecordFragments } from '~/components/StructuredText/linkToRecords';
 import { FeatureUrlFragment } from '~/lib/datocms/gqlUrlBuilder/feature';
 import { PartnerUrlFragment } from '~/lib/datocms/gqlUrlBuilder/partner';
-import { UseCasePageUrlFragment } from '~/lib/datocms/gqlUrlBuilder/useCasePage';
 import { graphql } from '~/lib/datocms/graphql';
 
 /**
@@ -19,10 +18,6 @@ export const CaseStudyBodyStoryFragment = graphql(
       projectUrl
       industry {
         name
-      }
-      useCase {
-        navigationBarTitle
-        ...UseCasePageUrlFragment
       }
       tags {
         name
@@ -71,7 +66,6 @@ export const CaseStudyBodyStoryFragment = graphql(
           ...SuccessStoryLinkFragment
           ...TechPartnerLinkFragment
           ...TemplateDemoLinkFragment
-          ...UseCasePageLinkFragment
           ...UserGuidesEpisodeLinkFragment
 
           ...AcademyChapterInlineFragment
@@ -89,7 +83,6 @@ export const CaseStudyBodyStoryFragment = graphql(
           ...SuccessStoryInlineFragment
           ...TechPartnerInlineFragment
           ...TemplateDemoInlineFragment
-          ...UseCasePageInlineFragment
           ...UserGuidesEpisodeInlineFragment
         }
       }
@@ -100,7 +93,6 @@ export const CaseStudyBodyStoryFragment = graphql(
     VideoFragment,
     InternalVideoFragment,
     InDepthCtaBlockFragment,
-    UseCasePageUrlFragment,
     FeatureUrlFragment,
     PartnerUrlFragment,
     ...defaultLinkToRecordFragments,

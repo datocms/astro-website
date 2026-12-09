@@ -13,7 +13,6 @@ import { defaultLinkToRecordComponents } from '~/components/StructuredText/linkT
 import { cleanDomain } from '~/lib/cleanDomain';
 import { buildUrlForFeature } from '~/lib/datocms/gqlUrlBuilder/feature';
 import { buildUrlForPartner } from '~/lib/datocms/gqlUrlBuilder/partner';
-import { buildUrlForUseCasePage } from '~/lib/datocms/gqlUrlBuilder/useCasePage';
 import { readFragment, type FragmentOf } from '~/lib/datocms/graphql';
 import type { Theme } from '~/lib/theme';
 import { CaseStudyBodyStoryFragment } from './graphql';
@@ -63,13 +62,6 @@ const keyFeatures: FactValue[] = story.keyFeatures.flatMap((feature) =>
           <a href={story.projectUrl} target="_blank" rel="noopener noreferrer">
             {cleanDomain(story.projectUrl)}
           </a>
-        </Fact>
-      )
-    }
-    {
-      story.useCase && (
-        <Fact label="Use case">
-          <a href={buildUrlForUseCasePage(story.useCase)}>{story.useCase.navigationBarTitle}</a>
         </Fact>
       )
     }
