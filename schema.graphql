@@ -7751,7 +7751,6 @@ input IntegrationModelFilter {
   _updatedAt: UpdatedAtFilter
   updatedAt: UpdatedAtFilter
   _isValid: BooleanFilter
-  integrationType: LinkFilter
   logo: FileFilter
   logoDark: FileFilter
   name: StringFilter
@@ -7759,7 +7758,6 @@ input IntegrationModelFilter {
   slug: SlugFilter
   squareLogo: FileFilter
   squareLogoDark: FileFilter
-  websites: JsonFilter
   OR: [IntegrationModelFilter]
   AND: [IntegrationModelFilter]
 }
@@ -7947,36 +7945,6 @@ type IntegrationRecord implements RecordInterface {
     locale: SiteLocale
     filter: TemplateDemoModelFilter
   ): CollectionMetadata!
-  _allReferencingWebsites(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenWebsiteAndIntegration
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: WebsiteModelFilter
-    orderBy: [WebsiteModelOrderBy] = [position_ASC]
-  ): [WebsiteRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingWebsitesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenWebsiteAndIntegration
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: WebsiteModelFilter
-  ): CollectionMetadata!
   _createdAt: DateTime!
 
   """Editing URL"""
@@ -7997,7 +7965,6 @@ type IntegrationRecord implements RecordInterface {
   _updatedAt: DateTime!
   createdAt: DateTime!
   id: ItemId!
-  integrationType: IntegrationTypeRecord!
   logo: FileField!
   logoDark: FileField
   name: String!
@@ -8006,83 +7973,6 @@ type IntegrationRecord implements RecordInterface {
   slug: String
   squareLogo: FileField
   squareLogoDark: FileField
-  updatedAt: DateTime!
-  websites: JsonField
-}
-
-input IntegrationTypeModelFilter {
-  _createdAt: CreatedAtFilter
-  createdAt: CreatedAtFilter
-  id: ItemIdFilter
-  _firstPublishedAt: PublishedAtFilter
-  position: PositionFilter
-  _publicationScheduledAt: PublishedAtFilter
-  _unpublishingScheduledAt: PublishedAtFilter
-  _publishedAt: PublishedAtFilter
-  _status: StatusFilter
-  _updatedAt: UpdatedAtFilter
-  updatedAt: UpdatedAtFilter
-  _isValid: BooleanFilter
-  name: StringFilter
-  slug: SlugFilter
-  OR: [IntegrationTypeModelFilter]
-  AND: [IntegrationTypeModelFilter]
-}
-
-enum IntegrationTypeModelOrderBy {
-  _createdAt_ASC
-  _createdAt_DESC
-  createdAt_ASC
-  createdAt_DESC
-  id_ASC
-  id_DESC
-  _firstPublishedAt_ASC
-  _firstPublishedAt_DESC
-  position_ASC
-  position_DESC
-  _publicationScheduledAt_ASC
-  _publicationScheduledAt_DESC
-  _unpublishingScheduledAt_ASC
-  _unpublishingScheduledAt_DESC
-  _publishedAt_ASC
-  _publishedAt_DESC
-  _status_ASC
-  _status_DESC
-  _updatedAt_ASC
-  _updatedAt_DESC
-  updatedAt_ASC
-  updatedAt_DESC
-  _isValid_ASC
-  _isValid_DESC
-  name_ASC
-  name_DESC
-}
-
-"""Record of type 🗜 Integration type (integration_type)"""
-type IntegrationTypeRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  createdAt: DateTime!
-  id: ItemId!
-  name: String!
-  position: IntType
-  slug: String!
   updatedAt: DateTime!
 }
 
@@ -9577,32 +9467,6 @@ input InverseRelationshipFieldFilterBetweenUserGuidesEpisodeAndUserGuidesEpisode
   notIn: [UserGuidesEpisodeModelFieldsReferencingUserGuidesEpisodeModel!]
 }
 
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenWebsiteAndIntegration {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [WebsiteModelFieldsReferencingIntegrationModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [WebsiteModelFieldsReferencingIntegrationModel!]
-}
-
-"""Specifies how to filter by linking fields"""
-input InverseRelationshipFieldFilterBetweenWebsiteAndPartner {
-  """
-  Filter linking records that reference current record in at least one of the specified fields
-  """
-  anyIn: [WebsiteModelFieldsReferencingPartnerModel!]
-
-  """
-  Filter linking records that do not reference current record in any of the specified fields
-  """
-  notIn: [WebsiteModelFieldsReferencingPartnerModel!]
-}
-
 """Specifies how to filter linking records"""
 input InverseRelationshipFilterBetweenAcademyChapterAndAcademyChapter {
   """Specifies how to filter by linking fields"""
@@ -10606,24 +10470,6 @@ input InverseRelationshipFilterBetweenUserGuidesEpisodeAndPlugin {
 input InverseRelationshipFilterBetweenUserGuidesEpisodeAndUserGuidesEpisode {
   """Specifies how to filter by linking fields"""
   fields: InverseRelationshipFieldFilterBetweenUserGuidesEpisodeAndUserGuidesEpisode
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenWebsiteAndIntegration {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenWebsiteAndIntegration
-
-  """Specifies how to filter by linking locales"""
-  locales: LinkingLocalesFilter
-}
-
-"""Specifies how to filter linking records"""
-input InverseRelationshipFilterBetweenWebsiteAndPartner {
-  """Specifies how to filter by linking fields"""
-  fields: InverseRelationshipFieldFilterBetweenWebsiteAndPartner
 
   """Specifies how to filter by linking locales"""
   locales: LinkingLocalesFilter
@@ -12003,36 +11849,6 @@ type PartnerRecord implements RecordInterface {
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
     filter: UserGuidesEpisodeModelFilter
-  ): CollectionMetadata!
-  _allReferencingWebsites(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenWebsiteAndPartner
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: WebsiteModelFilter
-    orderBy: [WebsiteModelOrderBy] = [position_ASC]
-  ): [WebsiteRecord!]!
-
-  """Returns meta information regarding a record collection"""
-  _allReferencingWebsitesMeta(
-    """Specifies how to filter linking records"""
-    through: InverseRelationshipFilterBetweenWebsiteAndPartner
-
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: WebsiteModelFilter
   ): CollectionMetadata!
   _createdAt: DateTime!
 
@@ -14438,13 +14254,6 @@ type Query {
   ): CollectionMetadata!
 
   """Returns meta information regarding a record collection"""
-  _allIntegrationTypesMeta(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: IntegrationTypeModelFilter
-  ): CollectionMetadata!
-
-  """Returns meta information regarding a record collection"""
   _allIntegrationsMeta(
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
@@ -14673,13 +14482,6 @@ type Query {
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
     filter: VideoTutorialModelFilter
-  ): CollectionMetadata!
-
-  """Returns meta information regarding a record collection"""
-  _allWebsitesMeta(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-    filter: WebsiteModelFilter
   ): CollectionMetadata!
 
   """Returns the single instance record"""
@@ -15177,25 +14979,6 @@ type Query {
     filter: IndustryModelFilter
     orderBy: [IndustryModelOrderBy] = [_updatedAt_DESC]
   ): [IndustryRecord!]!
-
-  """Returns a collection of records"""
-  allIntegrationTypes(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: IntegrationTypeModelFilter
-    orderBy: [IntegrationTypeModelOrderBy] = [position_ASC]
-  ): [IntegrationTypeRecord!]!
 
   """Returns a collection of records"""
   allIntegrations(
@@ -15824,25 +15607,6 @@ type Query {
     orderBy: [VideoTutorialModelOrderBy] = [_updatedAt_DESC]
   ): [VideoTutorialRecord!]!
 
-  """Returns a collection of records"""
-  allWebsites(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-
-    """Skip the first results"""
-    skip: IntType
-
-    """Limit the number of results"""
-    first: IntType = 20
-    filter: WebsiteModelFilter
-    orderBy: [WebsiteModelOrderBy] = [position_ASC]
-  ): [WebsiteRecord!]!
-
   """Returns the single instance record"""
   assetsHardcodedInWebsite(
     """The locale to use to fetch the field's content"""
@@ -16216,19 +15980,6 @@ type Query {
     filter: IntegrationModelFilter
     orderBy: [IntegrationModelOrderBy] = [position_ASC]
   ): IntegrationRecord
-
-  """Returns a specific record"""
-  integrationType(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-    filter: IntegrationTypeModelFilter
-    orderBy: [IntegrationTypeModelOrderBy] = [position_ASC]
-  ): IntegrationTypeRecord
 
   """Returns a specific record"""
   landingPage(
@@ -16722,19 +16473,6 @@ type Query {
     filter: VideoTutorialModelFilter
     orderBy: [VideoTutorialModelOrderBy] = [_updatedAt_DESC]
   ): VideoTutorialRecord
-
-  """Returns a specific record"""
-  website(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-
-    """
-    If you want to fallback to a default translation when a translation has not been found
-    """
-    fallbackLocales: [SiteLocale!]
-    filter: WebsiteModelFilter
-    orderBy: [WebsiteModelOrderBy] = [position_ASC]
-  ): WebsiteRecord
 }
 
 type QuestionAnswerModelAnswerField {
@@ -20893,100 +20631,6 @@ type VideoTutorialRecord implements RecordInterface {
   title: String!
   updatedAt: DateTime!
   videoTutorialResource: VideoTutorialModelVideoTutorialResourceField!
-}
-
-"""Linking fields"""
-enum WebsiteModelFieldsReferencingIntegrationModel {
-  website_technologies
-}
-
-"""Linking fields"""
-enum WebsiteModelFieldsReferencingPartnerModel {
-  website_madeBy
-}
-
-input WebsiteModelFilter {
-  _createdAt: CreatedAtFilter
-  createdAt: CreatedAtFilter
-  id: ItemIdFilter
-  _firstPublishedAt: PublishedAtFilter
-  position: PositionFilter
-  _publicationScheduledAt: PublishedAtFilter
-  _unpublishingScheduledAt: PublishedAtFilter
-  _publishedAt: PublishedAtFilter
-  _status: StatusFilter
-  _updatedAt: UpdatedAtFilter
-  updatedAt: UpdatedAtFilter
-  _isValid: BooleanFilter
-  image: FileFilter
-  madeBy: LinkFilter
-  technologies: LinksFilter
-  title: StringFilter
-  url: StringFilter
-  OR: [WebsiteModelFilter]
-  AND: [WebsiteModelFilter]
-}
-
-enum WebsiteModelOrderBy {
-  _createdAt_ASC
-  _createdAt_DESC
-  createdAt_ASC
-  createdAt_DESC
-  id_ASC
-  id_DESC
-  _firstPublishedAt_ASC
-  _firstPublishedAt_DESC
-  position_ASC
-  position_DESC
-  _publicationScheduledAt_ASC
-  _publicationScheduledAt_DESC
-  _unpublishingScheduledAt_ASC
-  _unpublishingScheduledAt_DESC
-  _publishedAt_ASC
-  _publishedAt_DESC
-  _status_ASC
-  _status_DESC
-  _updatedAt_ASC
-  _updatedAt_DESC
-  updatedAt_ASC
-  updatedAt_DESC
-  _isValid_ASC
-  _isValid_DESC
-  title_ASC
-  title_DESC
-  url_ASC
-  url_DESC
-}
-
-"""Record of type 🔗 Website (website)"""
-type WebsiteRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  createdAt: DateTime!
-  id: ItemId!
-  image: ImageFileField!
-  madeBy: PartnerRecord
-  position: IntType
-  technologies: [IntegrationRecord!]!
-  title: String!
-  updatedAt: DateTime!
-  url: String!
 }
 
 """Block of type YouTube video resource (youtube_video_resource)"""

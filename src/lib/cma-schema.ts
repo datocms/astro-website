@@ -1311,23 +1311,17 @@ export type Integration = ItemTypeDefinition<
     logo_dark: {
       type: 'file';
     };
-    integration_type: {
-      type: 'link';
-    };
-    square_logo: {
-      type: 'file';
-    };
     project_url: {
       type: 'string';
     };
-    square_logo_dark: {
+    square_logo: {
       type: 'file';
     };
     slug: {
       type: 'slug';
     };
-    websites: {
-      type: 'json';
+    square_logo_dark: {
+      type: 'file';
     };
     position: {
       type: 'integer';
@@ -1337,26 +1331,6 @@ export type Integration = ItemTypeDefinition<
 export const Integration = {
   ID: '810918',
   REF: { type: 'item_type', id: '810918' },
-} as const;
-
-export type IntegrationType = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810930',
-  {
-    name: {
-      type: 'string';
-    };
-    slug: {
-      type: 'slug';
-    };
-    position: {
-      type: 'integer';
-    };
-  }
->;
-export const IntegrationType = {
-  ID: '810930',
-  REF: { type: 'item_type', id: '810930' },
 } as const;
 
 export type InternalVideo = ItemTypeDefinition<
@@ -3033,35 +3007,6 @@ export const VideoTutorial = {
   REF: { type: 'item_type', id: '1989693' },
 } as const;
 
-export type Website = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810892',
-  {
-    title: {
-      type: 'string';
-    };
-    url: {
-      type: 'string';
-    };
-    image: {
-      type: 'file';
-    };
-    technologies: {
-      type: 'links';
-    };
-    made_by: {
-      type: 'link';
-    };
-    position: {
-      type: 'integer';
-    };
-  }
->;
-export const Website = {
-  ID: '810892',
-  REF: { type: 'item_type', id: '810892' },
-} as const;
-
 export type YoutubeVideoResource = ItemTypeDefinition<
   EnvironmentSettings,
   '1989694',
@@ -3164,7 +3109,6 @@ export type AnyModel =
   | InDepthCta
   | Industry
   | Integration
-  | IntegrationType
   | LandingPage
   | Partner
   | PartnerTestimonial
@@ -3202,6 +3146,5 @@ export type AnyModel =
   | UserGuidesChapter
   | UserGuidesEpisode
   | UserGuidesHome
-  | VideoTutorial
-  | Website;
+  | VideoTutorial;
 export type AnyBlockOrModel = AnyBlock | AnyModel;
