@@ -20,6 +20,52 @@ function level(node: Element) {
   return Number(HEADING.exec(node.tagName)?.[1] ?? 0);
 }
 
+interface GitHubRepository {
+  /** `owner/name` */
+  path: string;
+  /** The branch, or `HEAD` when the URL does not give one. */
+  ref: string;
+  /** The directory of the README in the repository, with no slash at the ends. */
+  directory: string;
+}
+
+/**
+ * The repository of a GitHub URL: `https://github.com/owner/name`, with an
+ * optional `/tree/<branch>/<directory>` and `#readme`. Null for other URLs.
+ */
+export function githubRepository(url: string | null | undefined): GitHubRepository | null {
+  if (!url) return null;
+  // In draft mode a string of the CMS ends with the characters of Content Link.
+  const clean = stripStega(url);
+  const match =
+    /^https?:\/\/(?:www\.)?github\.com\/([^/#?]+\/[^/#?]+?)(?:\.git)?(?:\/tree\/([^/#?]+)((?:\/[^#?]*)?))?\/?(?:[#?].*)?$/.exec(
+      clean,
+    );
+  if (!match) return null;
+  return {
+    path: match[1]!,
+    ref: match[2] ?? 'HEAD',
+    directory: (match[3] ?? '').replace(/^\/+|\/+$/g, ''),
+  };
+}
+
+/** True for a path such as `docs/x.md` or `./LICENSE`: not a URL, an anchor or an absolute path. */
+function isRelative(url: string) {
+  return !/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(url);
+}
+
+/** The GitHub URL of a relative path of a README: `blob` shows the file, `raw` gives its bytes. */
+function repositoryFileUrl(
+  repository: GitHubRepository,
+  kind: 'blob' | 'raw',
+  relativePath: string,
+) {
+  const base = `https://github.com/${repository.path}/${kind}/${repository.ref}/${
+    repository.directory ? `${repository.directory}/` : ''
+  }`;
+  return new URL(relativePath, base).href;
+}
+
 /** The first element of the tree, at the top level. */
 function firstElement(tree: Root) {
   return tree.children.find((child): child is Element => child.type === 'element');
@@ -35,8 +81,14 @@ function firstElement(tree: Root) {
  *   stays the name of the project.
  * - The table of contents gets the h2 and h3 headings.
  * - The images load lazily.
+ * - A relative link or image goes to the file in the repository, when
+ *   `repositoryUrl` is a GitHub URL. On the page, the browser resolves it
+ *   against the URL of the page, and it gives a 404.
  */
-export async function prepareReadme(markdown: string | null | undefined): Promise<Readme> {
+export async function prepareReadme(
+  markdown: string | null | undefined,
+  { repositoryUrl }: { repositoryUrl?: string | null } = {},
+): Promise<Readme> {
   if (!markdown?.trim()) return { html: '', toc: [] };
 
   const tree = fromHtml(await untrustedMarkdownToHtml(markdown), { fragment: true });
@@ -67,6 +119,22 @@ export async function prepareReadme(markdown: string | null | undefined): Promis
   for (const image of selectAll('img', tree)) {
     image.properties['loading'] = 'lazy';
     image.properties['decoding'] = 'async';
+  }
+
+  const repository = githubRepository(repositoryUrl);
+  if (repository) {
+    for (const link of selectAll('a[href]', tree)) {
+      const href = link.properties['href'];
+      if (typeof href === 'string' && isRelative(href)) {
+        link.properties['href'] = repositoryFileUrl(repository, 'blob', href);
+      }
+    }
+    for (const image of selectAll('img[src]', tree)) {
+      const src = image.properties['src'];
+      if (typeof src === 'string' && isRelative(src)) {
+        image.properties['src'] = repositoryFileUrl(repository, 'raw', src);
+      }
+    }
   }
 
   // In draft mode the README ends with the invisible characters of Content
