@@ -5,10 +5,16 @@ import { Hero } from '~/components/Hero';
 import { tableOfContentsItems } from '~/components/TableOfContents';
 import { Content, getHeadings } from '~/documents/profit-sharing.md';
 import Layout from '~/layouts/Layout.astro';
-import { overrideSeo, seoTitle } from '~/lib/datocms/seo';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import { heroCard } from '~/lib/ogCards';
 
-const seo = overrideSeo([], seoTitle('Profit Sharing Program'));
+const seo = overrideSeo(
+  [],
+  seoTitle('Profit Sharing Program'),
+  seoDescription(
+    'How the DatoCMS profit sharing program works: each quarter, 6% of adjusted profits goes to the team, 25% split equally and 75% by seniority.',
+  ),
+);
 // Astro gives each heading an id. The table lists the h2 and h3 headings.
 const items = tableOfContentsItems(
   getHeadings()

@@ -12,6 +12,7 @@ import { PageBar } from '~/components/docs/PageBar';
 import { Prose } from '~/components/docs/DocsProse';
 import { Space } from '~/components/docs/Space';
 import { heroCard } from '~/lib/ogCards';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 
 const { tutorials } = await executeQuery(Astro, query);
 
@@ -23,12 +24,14 @@ if (tutorials.length === 0) {
 
 <BaseLayout
   ogCard={heroCard({ label: 'Docs', headline: 'DatoCMS Community Videos' }, 'docs')}
-  seo={[]}
+  seo={overrideSeo(
+    [],
+    seoTitle('Community Video Tutorials'),
+    seoDescription(
+      'Videos about DatoCMS made by members of the community, from beginner to advanced: landing pages, content modeling, frameworks and more.',
+    ),
+  )}
 >
-  <Fragment slot="head">
-    <title>Community Video Tutorials — DatoCMS</title>
-  </Fragment>
-
   <Fragment slot="sidebar">
     <HomeSidebar />
   </Fragment>
