@@ -68,17 +68,17 @@ The information is:
 
 [Chargebee GDPR Compliance](https://www.chargebee.com/security/gdpr/)
 
-### Cloudflare
+### Fastly
 
-When visiting the public website, it is served by Cloudflare.
+When visiting the public website, it is served by the Fastly CDN.
 
-The information collected by Cloudflare is:
+The information collected by Fastly is:
 
 - IP address,
 - user agent
 - URL visited
 
-[Cloudflare GDPR compliance](https://www.cloudflare.com/trust-hub/gdpr/)
+[Fastly GDPR Compliance](https://www.fastly.com/data-processing)
 
 ### Front
 
