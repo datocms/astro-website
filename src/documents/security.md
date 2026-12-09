@@ -93,11 +93,11 @@ Risk of fire has been reduced with automatic fire detection and suppression equi
 
 #### Network
 
-All our servers and services are protected by firewalls that let traffic through explicitely allowed ports and protocols. Even applications on the same host cannot communicate via localhost, to further improve network separation from other virtual machines.
+All our servers and services are protected by firewalls that let traffic through explicitly allowed ports and protocols. Even applications on the same host cannot communicate via localhost, to further improve network separation from other virtual machines.
 
 **Our global CDN provides DDoS mitigation techniques** to spread the load across the globe and minimize the impact of those attacks.
 
-**Automatic Web Application Firewalls are enabled in front of our applications**, to prevent the most common attacks to be performed. In particular the top 10 OWASP vulnerabilities are always tested plus a set of custom dynamic rules are enforced to maximise the protection while adding less than 1ms of latency.
+**Automatic Web Application Firewalls are enabled in front of our applications**, to prevent the most common attacks to be performed. In particular the top 10 OWASP vulnerabilities are always tested plus a set of custom dynamic rules are enforced to maximize the protection while adding less than 1ms of latency.
 
 **Every connection to our service and in between services is encrypted using TLS**. This guarantees that all the traffic securely traverse our services and reach our users without being snooped or compromised.
 
@@ -144,7 +144,7 @@ The user passwords are hashed using Bcrypt and then stored in our database.
 
 #### What the users can do to protect their account
 
-**We provide Single Sign-On capabilites** using SAML via Okta and OneLogin. This allows Enterprise users to safely provision and deprovision users while doing their usual workflow. We also allow group/role management integrated with the SSO providers.
+**We provide Single Sign-On capabilities** using SAML via Okta and OneLogin. This allows Enterprise users to safely provision and deprovision users while doing their usual workflow. We also allow group/role management integrated with the SSO providers.
 
 **2 Factor Authentication is available for everyone**, adding a layer of security to prevent unintended access to someone's account. On a project basis you can enforce collaborators to have 2FA enabled, to prevent one compromised password to gain access to an entire project.
 
@@ -154,7 +154,7 @@ From the CMS interface you can very **easily rotate the API tokens** used to acc
 
 **Each user can have a specific role** attached which allows a very granular configuration on what is visible and editable for each role. The roles can be customized and created by the project admins.
 
-**Avoid sharing account information internally** by using Organisations to share ownership of accounts, or to enter projects as account owners. We have done our part to prevent any benefit in sharing accounts between multiple people. Minimize any risk by having personal accounts with 2FA enabled.
+**Avoid sharing account information internally** by using Organizations to share ownership of accounts, or to enter projects as account owners. We have done our part to prevent any benefit in sharing accounts between multiple people. Minimize any risk by having personal accounts with 2FA enabled.
 
 ### Reliability
 

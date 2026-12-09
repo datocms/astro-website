@@ -153,7 +153,7 @@ export const images: ChapterLayoutData = {
     headline: 'Upload the original.',
     muted: 'Not every version.',
     intro:
-      'Add parameters to the URL, and imgix resizes, crops, compresses, and converts the image on request. The result is cached at the edge.',
+      'Add parameters to the URL, and Imgix resizes, crops, compresses, and converts the image on request. The result is cached at the edge.',
     link: docs('/docs/asset-api/images'),
   },
   fragments: [
@@ -173,7 +173,7 @@ export const images: ChapterLayoutData = {
 // The one opinion of the page, between chapter 3 and chapter 4.
 export const opinion: StatementData = {
   label: 'We don’t run our own pipeline.',
-  text: 'imgix has done images for years, and Mux has done video. Our job is to make them feel like one field in your schema and one library for your editors.',
+  text: 'Imgix has done images for years, and Mux has done video. Our job is to make them feel like one field in your schema and one library for your editors.',
 };
 
 // Chapter 4: the Video API.

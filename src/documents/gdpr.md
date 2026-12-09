@@ -104,14 +104,14 @@ Underlying Front, we use Google workspace to send and receive email and to book 
 
 [Google GDPR Compliance](https://cloud.google.com/privacy/gdpr)
 
-### imgix
+### Imgix
 
-We use imgix to improve and optimize images uploaded by our users. imgix has access to all the
+We use Imgix to improve and optimize images uploaded by our users. Imgix has access to all the
 assets, but not directly with users as it's behind our CDN.
 
-The only data shared with imgix are the actual files uploaded by our users.
+The only data shared with Imgix are the actual files uploaded by our users.
 
-[imgix GDPR Compliance](https://www.imgix.com/data-privacy-framework)
+[Imgix GDPR Compliance](https://www.imgix.com/data-privacy-framework)
 
 ### Invoicetronic
 
