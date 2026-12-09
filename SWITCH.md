@@ -18,7 +18,7 @@ The two Workers (`AGENTS.md`, "Deployment") change their hosts at the switch:
 
 - Draft mode comes from the host of the request: each host that is not `PUBLIC_HOSTNAME` shows the drafts and asks for basic auth (`src/lib/draftMode.ts`). Thus the switch changes `PUBLIC_HOSTNAME`.
 - DatoCMS purges the pages by cache tag through `/api/cache-tags-invalidate`. The cron of the public Worker purges the data sources every 10 minutes (`src/lib/dataSource.ts`, the KV `DATA_SOURCES`).
-- Workers Builds deploys both Workers from the branch `redesign`. At the switch, the branch becomes `main`.
+- Workers Builds deploys both Workers from `main` since the switch (2026-12-09). The branch `redesign` is deleted.
 
 ## Before the switch
 

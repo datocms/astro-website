@@ -226,7 +226,7 @@ Two Workers come from the same code and the same `wrangler.jsonc`:
 
 They are two Workers because the cache of a Worker does not separate its hostnames. Draft mode comes from the host of the request (`src/lib/draftMode.ts`). The hosts and the procedure of the release are in `SWITCH.md`.
 
-Workers Builds deploys both Workers on each push to the branch of the site (`redesign`, then `main` after the switch: `SWITCH.md`). Both Workers are connected to the repository `datocms/astro-website` (Workers & Pages → the Worker → Settings → Build):
+Workers Builds deploys both Workers on each push to `main`. Both Workers are connected to the repository `datocms/astro-website` (Workers & Pages → the Worker → Settings → Build):
 
 | Setting                   | `astro-website`            | `astro-website-draft`                     |
 | ------------------------- | -------------------------- | ----------------------------------------- |
