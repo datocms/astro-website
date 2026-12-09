@@ -31,6 +31,8 @@ export const redirects: Record<string, string> = {
   '/features/multi-language': '/editor-experience#localization',
   '/features/video-streaming-encoding': '/media#video',
   '/docs/plugin-sdk/sdk/manual-field-extensions': '/docs/plugin-sdk/manual-field-extensions',
+  '/docs/plugin-sdk/publishing-to-marketplace':
+    '/docs/plugin-sdk/publishing-to-the-plugin-directory',
   '/docs/scripting-migrations/installing-the-cli':
     '/docs/scripting-migrations/scripting-migrations-with-the-datocms-cli',
   '/docs/content-management-api/resources/access-token/regenerate-token':
@@ -105,7 +107,7 @@ export const redirects: Record<string, string> = {
   '/docs/single-page-apps/react': '/docs',
   '/docs/static-generators/gatsbyjs': '/docs',
   '/docs/react/structured-text-fields': '/docs',
-  '/marketplace/plugins/i/LICENSE.txt': '/docs/plugin-sdk/publishing-to-marketplace',
+  '/marketplace/plugins/i/LICENSE.txt': '/docs/plugin-sdk/publishing-to-the-plugin-directory',
   '/docs/middleman': '/docs',
   '/docs/vue/rendering-structured-text-fields': '/docs/nuxt/rendering-structured-text-fields',
   '/product-updates/undefined': '/product-updates',
@@ -207,10 +209,10 @@ export const redirects: Record<string, string> = {
   '/use-cases/headless-cms-knowledge-management': '/case-studies',
   '/partners/boldboy': '/partners/peter-coolen',
   '/marketplace/starters/nuxt-js-blog': '/blog/how-to-build-a-nuxt-blog',
-  '/docs/building-plugins/publishing': '/docs/plugin-sdk/publishing-to-marketplace',
+  '/docs/building-plugins/publishing': '/docs/plugin-sdk/publishing-to-the-plugin-directory',
   '/docs/pro-tips/create-a-select-with-a-single-line-string-field':
     '/docs/content-management-api/resources/field',
-  '/docs/plugins/publishing': '/docs/plugin-sdk/publishing-to-marketplace',
+  '/docs/plugins/publishing': '/docs/plugin-sdk/publishing-to-the-plugin-directory',
   '/docs/building-plugins/creating-a-new-plugin': '/docs/plugin-sdk/build-your-first-plugin',
   '/docs/next-js/setting-up-next-js-preview-mode':
     '/docs/legacy-next-js-documentation/setting-up-next-js-preview-mode',
