@@ -47,6 +47,12 @@ const objectPayload = analyzePropertiesOfJsonApiEntity(resource, 'entity', langu
 const plainDescription = resource.description
   ? await markdownToPlainText(resource.description)
   : undefined;
+
+// Some resources have no description in the schema. The page then gets a
+// description from the title, because a search engine shows it.
+const seoText =
+  plainDescription ||
+  `The ${resource.title} object of the DatoCMS Content Management API: its attributes, its relationships and the endpoints that act on it.`;
 ---
 
 <GroupLayout
@@ -61,7 +67,7 @@ const plainDescription = resource.description
     [],
     seoPageTitle(resource.title!, 'Content Management API'),
     seoShareTitle(`Content Management API: ${resource.title}`),
-    plainDescription ? seoDescription(plainDescription) : undefined,
+    seoDescription(seoText),
   )}
   additionalSidebarItems={sidebarItems}
 >

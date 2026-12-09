@@ -69,6 +69,12 @@ const plainDescription = description ? await markdownToPlainText(description) : 
 
 const examples = endpoint?.documentation?.[language]?.examples || [];
 
+// Some endpoints have no description in the schema. The page then gets a
+// description from the title, because a search engine shows it.
+const seoText =
+  plainDescription ||
+  `${endpoint.title} with the DatoCMS Content Management API: the HTTP request, its parameters, the response and code examples.`;
+
 const examplesNotInDescription = examplesNotInMarkdown(examples, description);
 
 const bodyParameters = endpoint.schema?.properties?.data
@@ -101,7 +107,7 @@ const propsForExamples = { entity, endpoint, jsClient, api: 'cma' as const };
     [],
     seoPageTitle(endpoint.title, entity.title!, 'Content Management API'),
     seoShareTitle(`${entity.title}: ${endpoint.title}`),
-    plainDescription ? seoDescription(plainDescription) : undefined,
+    seoDescription(seoText),
   )}
   additionalSidebarItems={sidebarItems}
 >
