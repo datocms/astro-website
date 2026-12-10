@@ -1,3 +1,4 @@
+import { LRUCache } from 'lru-cache';
 import { createCssVariablesTheme, createHighlighterCore, type HighlighterCore } from 'shiki/core';
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 
@@ -8,7 +9,60 @@ import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
  * the variables to the tokens of the site (src/styles/tokens.css, "Code").
  * The JavaScript engine of regular expressions runs in Cloudflare Workers,
  * where the WASM one does not.
+ *
+ * The first snippet of a language in an isolate of the Worker is slow: Shiki
+ * compiles the regular expressions of the grammar (more than 100 ms of CPU
+ * for TypeScript). Thus the lines of each snippet are also in KV, and a new
+ * isolate reads them from there. When an isolate has compiled a language, it
+ * highlights the next snippets of that language itself: this is then faster
+ * than a read from KV.
  */
+
+// Change this number when the lines of a snippet change for the same code
+// (the theme, the languages, the GraphQL rule below).
+const CACHE_VERSION = 1;
+
+// The installed version of Shiki. A new version can give different lines,
+// thus it is part of the keys. `highlight.test.ts` fails when this value is
+// not the installed version.
+export const SHIKI_VERSION = '4.6.0';
+
+// A snippet that no page shows leaves KV after this time, in seconds.
+const CACHE_TTL = 60 * 60 * 24 * 30;
+
+// The lines of the snippets that this isolate read or made.
+const memo = new LRUCache<string, HighlightedToken[][]>({ max: 500 });
+
+// The languages that this isolate has compiled.
+const compiledLangs = new Set<CodeLang>();
+
+async function cacheKey(code: string, lang: CodeLang) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
+  const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0'));
+  return `highlight:${CACHE_VERSION}:${SHIKI_VERSION}:${lang}:${hash.join('')}`;
+}
+
+// KV is a cache only: with no binding (local dev without it) or with an
+// error, the isolate highlights the snippet itself.
+async function readFromKv(key: string) {
+  try {
+    const { env } = await import('cloudflare:workers');
+    return (await env.DATA_SOURCES?.get<HighlightedToken[][]>(key, 'json')) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function writeToKv(key: string, lines: HighlightedToken[][]) {
+  try {
+    const { env, waitUntil } = await import('cloudflare:workers');
+    const write = env.DATA_SOURCES?.put(key, JSON.stringify(lines), { expirationTtl: CACHE_TTL });
+    // The response does not wait for the write.
+    if (write) waitUntil(write.catch(() => undefined));
+  } catch {
+    // No Workers runtime: there is no KV.
+  }
+}
 
 /** The languages a snippet can be in. */
 export type CodeLang =
@@ -55,8 +109,32 @@ export interface HighlightedToken {
   color?: string;
 }
 
-/** The lines of a snippet, each a list of tokens. */
+/**
+ * The lines of a snippet, each a list of tokens. The isolate keeps the
+ * result: do not change it.
+ */
 export async function highlight(code: string, lang: CodeLang): Promise<HighlightedToken[][]> {
+  const key = await cacheKey(code, lang);
+
+  const known = memo.get(key);
+  if (known) return known;
+
+  if (!compiledLangs.has(lang)) {
+    const stored = await readFromKv(key);
+    if (stored) {
+      memo.set(key, stored);
+      return stored;
+    }
+  }
+
+  const lines = await highlightWithShiki(code, lang);
+  compiledLangs.add(lang);
+  memo.set(key, lines);
+  await writeToKv(key, lines);
+  return lines;
+}
+
+async function highlightWithShiki(code: string, lang: CodeLang): Promise<HighlightedToken[][]> {
   const shiki = await getHighlighter();
   const toLines = (text: string, as: string) =>
     shiki

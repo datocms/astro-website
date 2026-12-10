@@ -33,7 +33,7 @@ declare module 'cloudflare:workers' {
     CF_VERSION_METADATA?: { id: string };
     DATA_SOURCES?: {
       get<T>(key: string, type: 'json'): Promise<T | null>;
-      put(key: string, value: string): Promise<void>;
+      put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
     };
   };
 }
