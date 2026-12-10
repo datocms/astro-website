@@ -22,6 +22,17 @@ export const hero: HeroData = {
   ],
 };
 
+/**
+ * The feed (/product-changelog.xml). `watchVideo` is the link below the
+ * poster of a video: a feed reader does not play the video, thus the link
+ * goes to the page of the entry.
+ */
+export const feed = {
+  title: 'DatoCMS Product Changelog',
+  description: 'Here we document our progress and announce product updates',
+  watchVideo: 'Watch the video',
+};
+
 /** The labels of the links to the next and the previous entry, at the end of an entry. */
 export const neighbours = { newer: 'Newer update', older: 'Older update' };
 
