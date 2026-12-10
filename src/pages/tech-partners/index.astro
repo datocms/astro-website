@@ -1,6 +1,5 @@
 ---
-// The list of the technology partners. The highlighted partners come
-// first, then the other partners.
+// The list of the technology partners, in the order of the CMS.
 import { DraftModeQueryListener } from '~/components/DraftModeQueryListener';
 import { Hero } from '~/components/Hero';
 import { PartnerCard, PartnerGrid } from '~/components/PartnerCard';
@@ -11,26 +10,25 @@ import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
 import { buildUrlForTechPartner } from '~/lib/datocms/gqlUrlBuilder/techPartner';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import { query } from './_graphql';
 import { heroCard } from '~/lib/ogCards';
 
-const { page, techPartners } = await executeQuery(Astro, query);
+const { techPartners } = await executeQuery(Astro, query);
 
-if (!page || techPartners.length === 0) {
+if (techPartners.length === 0) {
   avoidAstroTypeCheckBug(notFoundResponse);
   return notFoundResponse();
 }
 
-const isHighlighted = (partner: { slug: string }) =>
-  page.highlightedPartners.some((h) => h.slug === partner.slug);
-
-const sortedTechPartners = [
-  ...techPartners.filter(isHighlighted),
-  ...techPartners.filter((partner) => !isHighlighted(partner)),
-];
+const seo = overrideSeo(
+  [],
+  seoTitle(techIndex.seo.title),
+  seoDescription(techIndex.seo.description),
+);
 ---
 
-<Layout ogCard={heroCard(techIndex.hero, 'pink')} theme="pink" seo={page.seo} headerVariant="page">
+<Layout ogCard={heroCard(techIndex.hero, 'pink')} theme="pink" seo={seo} headerVariant="page">
   <Hero
     variant="page"
     label={techIndex.hero.label}
@@ -43,7 +41,7 @@ const sortedTechPartners = [
   <Section>
     <PartnerGrid>
       {
-        sortedTechPartners.map((partner) => (
+        techPartners.map((partner) => (
           <li>
             <PartnerCard href={buildUrlForTechPartner(partner)} name={partner.name}>
               <PlainText data={partner.shortDescription} />

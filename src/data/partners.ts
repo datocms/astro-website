@@ -94,6 +94,11 @@ export const techIndex = {
     subheadline: 'for your DatoCMS projects',
     intro: 'We work with the tools you already use.',
   } satisfies HeroData,
+  // The SEO tags of the list. The title gets the suffix of the site.
+  seo: {
+    title: 'DatoCMS Technology Partners',
+    description: 'Discover DatoCMS, our headless CMS for websites of any size.',
+  },
 };
 
 export const techPartner = {

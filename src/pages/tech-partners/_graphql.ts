@@ -1,20 +1,10 @@
-import { TagFragment } from '~/lib/datocms/commonFragments';
 import { TechPartnerUrlFragment } from '~/lib/datocms/gqlUrlBuilder/techPartner';
 import { graphql } from '~/lib/datocms/graphql';
 
 export const query = graphql(
   /* GraphQL */ `
     query allTechPartners {
-      page: techPartnersPage {
-        seo: _seoMetaTags {
-          ...TagFragment
-        }
-        highlightedPartners {
-          slug
-          name
-        }
-      }
-      techPartners: allTechPartners {
+      techPartners: allTechPartners(orderBy: position_ASC) {
         ...TechPartnerUrlFragment
         name
         slug
@@ -34,5 +24,5 @@ export const query = graphql(
       }
     }
   `,
-  [TagFragment, TechPartnerUrlFragment],
+  [TechPartnerUrlFragment],
 );
