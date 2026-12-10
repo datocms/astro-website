@@ -4,20 +4,6 @@ type EnvironmentSettings = {
   locales: 'en';
 };
 
-export type AboutPage = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810894',
-  {
-    seo_field: {
-      type: 'seo';
-    };
-  }
->;
-export const AboutPage = {
-  ID: '810894',
-  REF: { type: 'item_type', id: '810894' },
-} as const;
-
 export type AcademyChapter = ItemTypeDefinition<
   EnvironmentSettings,
   'UJ1OC5KlT226qOIdOvQ7Hg',
@@ -74,20 +60,6 @@ export const AcademyCourse = {
   REF: { type: 'item_type', id: 'U3kd4iQNQbeKldEq1whk8Q' },
 } as const;
 
-export type AcademyPage = ItemTypeDefinition<
-  EnvironmentSettings,
-  'NF8A8JWdSwC0FixwtuZ4aA',
-  {
-    seo: {
-      type: 'seo';
-    };
-  }
->;
-export const AcademyPage = {
-  ID: 'NF8A8JWdSwC0FixwtuZ4aA',
-  REF: { type: 'item_type', id: 'NF8A8JWdSwC0FixwtuZ4aA' },
-} as const;
-
 export type AssetsHardcodedInWebsite = ItemTypeDefinition<
   EnvironmentSettings,
   'PKb12X7FSmCFNPGwEfimrw',
@@ -137,20 +109,6 @@ export type Badge = ItemTypeDefinition<
 export const Badge = {
   ID: 'ViekJq7wTlmlB-9xmNQnzw',
   REF: { type: 'item_type', id: 'ViekJq7wTlmlB-9xmNQnzw' },
-} as const;
-
-export type Blog = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810899',
-  {
-    seo: {
-      type: 'seo';
-    };
-  }
->;
-export const Blog = {
-  ID: '810899',
-  REF: { type: 'item_type', id: '810899' },
 } as const;
 
 export type BlogPost = ItemTypeDefinition<
@@ -231,20 +189,6 @@ export type BlogPostCategory = ItemTypeDefinition<
 export const BlogPostCategory = {
   ID: 'A4pCmYEGQJuva0IMyyMK6A',
   REF: { type: 'item_type', id: 'A4pCmYEGQJuva0IMyyMK6A' },
-} as const;
-
-export type Changelog = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810900',
-  {
-    seo: {
-      type: 'seo';
-    };
-  }
->;
-export const Changelog = {
-  ID: '810900',
-  REF: { type: 'item_type', id: '810900' },
 } as const;
 
 export type ChangelogCategory = ItemTypeDefinition<
@@ -393,20 +337,6 @@ export type CtaButton = ItemTypeDefinition<
 export const CtaButton = {
   ID: '1989011',
   REF: { type: 'item_type', id: '1989011' },
-} as const;
-
-export type CustomerStoriesIndex = ItemTypeDefinition<
-  EnvironmentSettings,
-  'S9fiDLO0SE2OWqJrSIKDcA',
-  {
-    seo: {
-      type: 'seo';
-    };
-  }
->;
-export const CustomerStoriesIndex = {
-  ID: 'S9fiDLO0SE2OWqJrSIKDcA',
-  REF: { type: 'item_type', id: 'S9fiDLO0SE2OWqJrSIKDcA' },
 } as const;
 
 export type CustomerStory = ItemTypeDefinition<
@@ -728,9 +658,6 @@ export type DocsPage = ItemTypeDefinition<
   EnvironmentSettings,
   '810898',
   {
-    seo: {
-      type: 'seo';
-    };
     sections: {
       type: 'rich_text';
       blocks: DocsHomeSectionBlock;
@@ -788,9 +715,6 @@ export type Feature = ItemTypeDefinition<
     };
     slug: {
       type: 'slug';
-    };
-    seo: {
-      type: 'seo';
     };
   }
 >;
@@ -868,9 +792,6 @@ export type FeaturesIndex = ItemTypeDefinition<
     seo: {
       type: 'seo';
     };
-    readability: {
-      type: 'json';
-    };
   }
 >;
 export const FeaturesIndex = {
@@ -916,37 +837,6 @@ export type GlossaryEntry = ItemTypeDefinition<
 export const GlossaryEntry = {
   ID: 'DZJw1D-_Scyp6GOWQzQhBA',
   REF: { type: 'item_type', id: 'DZJw1D-_Scyp6GOWQzQhBA' },
-} as const;
-
-export type GlossaryPage = ItemTypeDefinition<
-  EnvironmentSettings,
-  'aS9vaBovQeSezaqiNBFqag',
-  {
-    seo: {
-      type: 'seo';
-    };
-  }
->;
-export const GlossaryPage = {
-  ID: 'aS9vaBovQeSezaqiNBFqag',
-  REF: { type: 'item_type', id: 'aS9vaBovQeSezaqiNBFqag' },
-} as const;
-
-export type HomePage = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810896',
-  {
-    seo: {
-      type: 'seo';
-    };
-    yoast_analysis: {
-      type: 'json';
-    };
-  }
->;
-export const HomePage = {
-  ID: '810896',
-  REF: { type: 'item_type', id: '810896' },
 } as const;
 
 export type Image = ItemTypeDefinition<
@@ -1517,9 +1407,6 @@ export type PluginsPage = ItemTypeDefinition<
     highlighted: {
       type: 'links';
     };
-    seo: {
-      type: 'seo';
-    };
   }
 >;
 export const PluginsPage = {
@@ -1548,20 +1435,6 @@ export type PricingHint = ItemTypeDefinition<
 export const PricingHint = {
   ID: '810916',
   REF: { type: 'item_type', id: '810916' },
-} as const;
-
-export type PricingPage = ItemTypeDefinition<
-  EnvironmentSettings,
-  '810901',
-  {
-    seo: {
-      type: 'seo';
-    };
-  }
->;
-export const PricingPage = {
-  ID: '810901',
-  REF: { type: 'item_type', id: '810901' },
 } as const;
 
 export type ProcessStepBlock = ItemTypeDefinition<
@@ -1870,9 +1743,6 @@ export type SuccessStoriesIndex = ItemTypeDefinition<
   EnvironmentSettings,
   'YXVZj4IQRdiaCWcSp0bm-Q',
   {
-    seo: {
-      type: 'seo';
-    };
     highlight: {
       type: 'link';
     };
@@ -2096,29 +1966,6 @@ export const TeamMember = {
   REF: { type: 'item_type', id: '810917' },
 } as const;
 
-export type TeamPage = ItemTypeDefinition<
-  EnvironmentSettings,
-  '1099227',
-  {
-    seo_h1: {
-      type: 'string';
-    };
-    slug: {
-      type: 'slug';
-    };
-    seo: {
-      type: 'seo';
-    };
-    yoast_analysis: {
-      type: 'json';
-    };
-  }
->;
-export const TeamPage = {
-  ID: '1099227',
-  REF: { type: 'item_type', id: '1099227' },
-} as const;
-
 export type TechPartner = ItemTypeDefinition<
   EnvironmentSettings,
   'J2XQLT3VQ82Zxk7OMx7eFQ',
@@ -2161,23 +2008,6 @@ export type TechPartner = ItemTypeDefinition<
 export const TechPartner = {
   ID: 'J2XQLT3VQ82Zxk7OMx7eFQ',
   REF: { type: 'item_type', id: 'J2XQLT3VQ82Zxk7OMx7eFQ' },
-} as const;
-
-export type TechPartnersPage = ItemTypeDefinition<
-  EnvironmentSettings,
-  'BnnwdGVQRIePQMTC-j94lA',
-  {
-    highlighted_partners: {
-      type: 'links';
-    };
-    seo: {
-      type: 'seo';
-    };
-  }
->;
-export const TechPartnersPage = {
-  ID: 'BnnwdGVQRIePQMTC-j94lA',
-  REF: { type: 'item_type', id: 'BnnwdGVQRIePQMTC-j94lA' },
 } as const;
 
 export type TemplateDemo = ItemTypeDefinition<
@@ -2326,20 +2156,6 @@ export const UserGuidesEpisode = {
   REF: { type: 'item_type', id: 'bj_G4ihTRk-DvhI3fFazIw' },
 } as const;
 
-export type UserGuidesHome = ItemTypeDefinition<
-  EnvironmentSettings,
-  'fZ9TOtxBS1qbDL3FBP_aSg',
-  {
-    seo: {
-      type: 'seo';
-    };
-  }
->;
-export const UserGuidesHome = {
-  ID: 'fZ9TOtxBS1qbDL3FBP_aSg',
-  REF: { type: 'item_type', id: 'fZ9TOtxBS1qbDL3FBP_aSg' },
-} as const;
-
 export type Video = ItemTypeDefinition<
   EnvironmentSettings,
   '810949',
@@ -2425,22 +2241,17 @@ export type AnyBlock =
   | Video
   | YoutubeVideoResource;
 export type AnyModel =
-  | AboutPage
   | AcademyChapter
   | AcademyCourse
-  | AcademyPage
   | AssetsHardcodedInWebsite
   | Author
   | Badge
-  | Blog
   | BlogPost
   | BlogPostCategory
-  | Changelog
   | ChangelogCategory
   | ChangelogEntry
   | Continent
   | Country
-  | CustomerStoriesIndex
   | CustomerStory
   | Department
   | DocGroup
@@ -2451,8 +2262,6 @@ export type AnyModel =
   | Feature
   | FeaturesIndex
   | GlossaryEntry
-  | GlossaryPage
-  | HomePage
   | InDepthCta
   | Industry
   | Integration
@@ -2470,7 +2279,6 @@ export type AnyModel =
   | PluginType
   | PluginsPage
   | PricingHint
-  | PricingPage
   | ProductAnnouncement
   | ProductComparison
   | ResearchProgramPage
@@ -2482,13 +2290,10 @@ export type AnyModel =
   | SuccessStoryTag
   | SupportTopic
   | TeamMember
-  | TeamPage
   | TechPartner
-  | TechPartnersPage
   | TemplateDemo
   | TryTutorial
   | UserGuidesChapter
   | UserGuidesEpisode
-  | UserGuidesHome
   | VideoTutorial;
 export type AnyBlockOrModel = AnyBlock | AnyModel;
