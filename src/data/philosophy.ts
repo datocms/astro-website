@@ -4,9 +4,9 @@ import type { Theme } from '~/lib/theme';
 
 // The SEO tags of the page. The title gets the suffix of the site.
 export const seo = {
-  title: 'About us',
+  title: 'Our philosophy',
   description:
-    'The mission of our Team is to help you build projects on DatoCMS your team will love.',
+    'We have strong opinions about what makes a CMS brilliant and reliable. These are the principles we build DatoCMS on.',
 };
 
 interface Principle {

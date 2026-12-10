@@ -6,9 +6,9 @@
 // The SEO tags of the index and of the list of all plugins. The title gets
 // the suffix of the site.
 export const seo = {
-  title: 'Plugins to level up your DatoCMS game',
+  title: 'Plugin directory',
   description:
-    'Add new features to your headless CMS with plugins from our community of more than 2,500 developers and designers.',
+    'New fields, sidebars, pages, and integrations for DatoCMS. Every plugin in the directory is free.',
 };
 
 export const hero = {

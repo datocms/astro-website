@@ -20,7 +20,7 @@ export const homeTheme: Theme = 'orange';
 export const seo = {
   title: 'The headless CMS that your team will love',
   description:
-    'The content platform for projects of any size, built around the needs of all team members. Simply put, the most user-friendly and performant headless CMS.',
+    'The headless CMS for projects of any size: AI-agnostic, with human support and transparent pricing.',
 };
 
 export interface HeroData {

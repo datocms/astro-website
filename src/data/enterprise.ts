@@ -21,9 +21,9 @@ const docs = (label: string, href: string): ButtonData => ({
 
 // The SEO tags of the page. The title gets the suffix of the site.
 export const seo = {
-  title: 'Best Headless CMS for Enterprise',
+  title: 'Enterprise headless CMS',
   description:
-    'DatoCMS provides dedicated onboarding service, premium technical support, private cloud, custom SLAs to gain the assurance your enterprise needs.',
+    'Dedicated onboarding, premium technical support, private cloud, and custom SLAs: the governance and service an enterprise content operation needs.',
 };
 
 // The line of the hero.

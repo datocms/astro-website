@@ -5,8 +5,8 @@ import type { CaseStudiesData, CtaBannerData, HeroData } from '~/data/home';
 
 // The SEO tags of the page. The title gets the suffix of the site.
 export const seo = {
-  title: 'DatoCMS Success Stories',
-  description: 'Look at how our customers and partners are building with DatoCMS in the wild!',
+  title: 'Case studies',
+  description: 'How teams build with DatoCMS: the projects, the challenges, and the results.',
 };
 
 export const hero: HeroData = {

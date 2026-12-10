@@ -9,7 +9,8 @@ import { dashboardUrl } from '~/lib/datocms/dashboardUrl';
 // The SEO tags of the page. The title gets the suffix of the site.
 export const seo = {
   title: 'Pricing',
-  description: 'Discover the different pricing plans of our headless CMS',
+  description:
+    'The Free, Professional, and Enterprise plans of DatoCMS, with their limits and features side by side.',
 };
 
 /** The plan change in the dashboard: it buys the Professional plan. */

@@ -10,8 +10,9 @@ import type { HeroData } from '~/data/home';
 
 // The SEO tags of the index. The title gets the suffix of the site.
 export const seo = {
-  title: 'Product Updates',
-  description: 'Here we document our progress and announce product updates.',
+  title: 'Product updates',
+  description:
+    'Everything we ship, as soon as we ship it: new features, improvements, and fixes to DatoCMS.',
 };
 
 export const hero: HeroData = {

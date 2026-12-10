@@ -18,8 +18,8 @@ const blogIndex = {
 
 /** The SEO texts of the index of the casual chats. */
 const chatsIndex = {
-  title: 'Customer Chats',
-  description: 'Conversations with customers working on some really cool use cases with DatoCMS',
+  title: 'Casual chats',
+  description: 'Conversations with the people who build with DatoCMS: what they made, and how.',
 };
 
 // The client pages through only one list in each query. Thus there are two
