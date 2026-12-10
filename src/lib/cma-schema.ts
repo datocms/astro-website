@@ -60,20 +60,6 @@ export const AcademyCourse = {
   REF: { type: 'item_type', id: 'U3kd4iQNQbeKldEq1whk8Q' },
 } as const;
 
-export type AssetsHardcodedInWebsite = ItemTypeDefinition<
-  EnvironmentSettings,
-  'PKb12X7FSmCFNPGwEfimrw',
-  {
-    assets: {
-      type: 'gallery';
-    };
-  }
->;
-export const AssetsHardcodedInWebsite = {
-  ID: 'PKb12X7FSmCFNPGwEfimrw',
-  REF: { type: 'item_type', id: 'PKb12X7FSmCFNPGwEfimrw' },
-} as const;
-
 export type Author = ItemTypeDefinition<
   EnvironmentSettings,
   '810912',
@@ -829,9 +815,6 @@ export type Image = ItemTypeDefinition<
     image: {
       type: 'file';
     };
-    image_next: {
-      type: 'file';
-    };
     frameless: {
       type: 'boolean';
     };
@@ -973,9 +956,6 @@ export type InternalVideo = ItemTypeDefinition<
   '810948',
   {
     video: {
-      type: 'file';
-    };
-    video_next: {
       type: 'file';
     };
   }
@@ -2226,7 +2206,6 @@ export type AnyBlock =
 export type AnyModel =
   | AcademyChapter
   | AcademyCourse
-  | AssetsHardcodedInWebsite
   | Author
   | Badge
   | BlogPost
