@@ -18,7 +18,7 @@ export const FeatureCategoryEntryFragment = graphql(
         value
       }
       badge
-      linkRecords {
+      links {
         __typename
         ...BlogPostUrlFragment
         ...ChangelogEntryUrlFragment

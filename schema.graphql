@@ -3699,35 +3699,6 @@ enum FaviconType {
   msApplication
 }
 
-union FeatureLinkModelContentField = BlogPostRecord | ChangelogEntryRecord | DocPageRecord | FeatureRecord | PluginRecord | TemplateDemoRecord | UserGuidesEpisodeRecord
-
-"""Block of type 🔗 Feature link (feature_link)"""
-type FeatureLinkRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  content: FeatureLinkModelContentField!
-  createdAt: DateTime!
-  id: ItemId!
-  linkTitle: String!
-  updatedAt: DateTime!
-}
-
 input FeatureModelFilter {
   _createdAt: CreatedAtFilter
   createdAt: CreatedAtFilter
@@ -3809,7 +3780,7 @@ type FeatureRegularCardModelDescriptionField {
   value: JsonField!
 }
 
-union FeatureRegularCardModelLinkRecordsField = BlogPostRecord | ChangelogEntryRecord | DocPageRecord | FeatureRecord | PluginRecord | TemplateDemoRecord | UserGuidesEpisodeRecord
+union FeatureRegularCardModelLinksField = BlogPostRecord | ChangelogEntryRecord | DocPageRecord | FeatureRecord | PluginRecord | TemplateDemoRecord | UserGuidesEpisodeRecord
 
 """Block of type 🗂️ Feature regular card (feature_regular_card)"""
 type FeatureRegularCardRecord implements RecordInterface {
@@ -3836,9 +3807,7 @@ type FeatureRegularCardRecord implements RecordInterface {
   description: FeatureRegularCardModelDescriptionField
   emoji: String
   id: ItemId!
-  image: ImageFileField
-  linkRecords: [FeatureRegularCardModelLinkRecordsField!]!
-  links: [FeatureLinkRecord!]!
+  links: [FeatureRegularCardModelLinksField!]!
   title: String!
   updatedAt: DateTime!
 }
@@ -3846,94 +3815,67 @@ type FeatureRegularCardRecord implements RecordInterface {
 """Linking fields"""
 enum FeaturesIndexModelFieldsReferencingDocPageModel {
   featuresIndex_contentIntegrityBlocks
-  featuresIndex_contentIntegrityBlocks__featureRegularCard_linkRecords
-  featuresIndex_contentIntegrityBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_contentIntegrityBlocks__featureRegularCard_links
   featuresIndex_coreFeaturesBlocks
-  featuresIndex_coreFeaturesBlocks__featureRegularCard_linkRecords
-  featuresIndex_coreFeaturesBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_coreFeaturesBlocks__featureRegularCard_links
   featuresIndex_developerExperienceBlocks
-  featuresIndex_developerExperienceBlocks__featureRegularCard_linkRecords
-  featuresIndex_developerExperienceBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_developerExperienceBlocks__featureRegularCard_links
   featuresIndex_editorExperienceBlocks
-  featuresIndex_editorExperienceBlocks__featureRegularCard_linkRecords
-  featuresIndex_editorExperienceBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_editorExperienceBlocks__featureRegularCard_links
   featuresIndex_extensibilityBlocks
-  featuresIndex_extensibilityBlocks__featureRegularCard_linkRecords
-  featuresIndex_extensibilityBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_extensibilityBlocks__featureRegularCard_links
   featuresIndex_governanceAndComplianceBlocks
-  featuresIndex_governanceAndComplianceBlocks__featureRegularCard_linkRecords
-  featuresIndex_governanceAndComplianceBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_governanceAndComplianceBlocks__featureRegularCard_links
   featuresIndex_imageVideoManagementBlocks
-  featuresIndex_imageVideoManagementBlocks__featureRegularCard_linkRecords
-  featuresIndex_imageVideoManagementBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_imageVideoManagementBlocks__featureRegularCard_links
   featuresIndex_localizationBlocks
-  featuresIndex_localizationBlocks__featureRegularCard_linkRecords
-  featuresIndex_localizationBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_localizationBlocks__featureRegularCard_links
   featuresIndex_securityAndInfrastructureBlocks
-  featuresIndex_securityAndInfrastructureBlocks__featureRegularCard_linkRecords
-  featuresIndex_securityAndInfrastructureBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_securityAndInfrastructureBlocks__featureRegularCard_links
 }
 
 """Linking fields"""
 enum FeaturesIndexModelFieldsReferencingPluginModel {
   featuresIndex_contentIntegrityBlocks
-  featuresIndex_contentIntegrityBlocks__featureRegularCard_linkRecords
-  featuresIndex_contentIntegrityBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_contentIntegrityBlocks__featureRegularCard_links
   featuresIndex_coreFeaturesBlocks
-  featuresIndex_coreFeaturesBlocks__featureRegularCard_linkRecords
-  featuresIndex_coreFeaturesBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_coreFeaturesBlocks__featureRegularCard_links
   featuresIndex_developerExperienceBlocks
-  featuresIndex_developerExperienceBlocks__featureRegularCard_linkRecords
-  featuresIndex_developerExperienceBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_developerExperienceBlocks__featureRegularCard_links
   featuresIndex_editorExperienceBlocks
-  featuresIndex_editorExperienceBlocks__featureRegularCard_linkRecords
-  featuresIndex_editorExperienceBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_editorExperienceBlocks__featureRegularCard_links
   featuresIndex_extensibilityBlocks
-  featuresIndex_extensibilityBlocks__featureRegularCard_linkRecords
-  featuresIndex_extensibilityBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_extensibilityBlocks__featureRegularCard_links
   featuresIndex_governanceAndComplianceBlocks
-  featuresIndex_governanceAndComplianceBlocks__featureRegularCard_linkRecords
-  featuresIndex_governanceAndComplianceBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_governanceAndComplianceBlocks__featureRegularCard_links
   featuresIndex_imageVideoManagementBlocks
-  featuresIndex_imageVideoManagementBlocks__featureRegularCard_linkRecords
-  featuresIndex_imageVideoManagementBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_imageVideoManagementBlocks__featureRegularCard_links
   featuresIndex_localizationBlocks
-  featuresIndex_localizationBlocks__featureRegularCard_linkRecords
-  featuresIndex_localizationBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_localizationBlocks__featureRegularCard_links
   featuresIndex_securityAndInfrastructureBlocks
-  featuresIndex_securityAndInfrastructureBlocks__featureRegularCard_linkRecords
-  featuresIndex_securityAndInfrastructureBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_securityAndInfrastructureBlocks__featureRegularCard_links
 }
 
 """Linking fields"""
 enum FeaturesIndexModelFieldsReferencingUserGuidesEpisodeModel {
   featuresIndex_contentIntegrityBlocks
-  featuresIndex_contentIntegrityBlocks__featureRegularCard_linkRecords
-  featuresIndex_contentIntegrityBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_contentIntegrityBlocks__featureRegularCard_links
   featuresIndex_coreFeaturesBlocks
-  featuresIndex_coreFeaturesBlocks__featureRegularCard_linkRecords
-  featuresIndex_coreFeaturesBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_coreFeaturesBlocks__featureRegularCard_links
   featuresIndex_developerExperienceBlocks
-  featuresIndex_developerExperienceBlocks__featureRegularCard_linkRecords
-  featuresIndex_developerExperienceBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_developerExperienceBlocks__featureRegularCard_links
   featuresIndex_editorExperienceBlocks
-  featuresIndex_editorExperienceBlocks__featureRegularCard_linkRecords
-  featuresIndex_editorExperienceBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_editorExperienceBlocks__featureRegularCard_links
   featuresIndex_extensibilityBlocks
-  featuresIndex_extensibilityBlocks__featureRegularCard_linkRecords
-  featuresIndex_extensibilityBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_extensibilityBlocks__featureRegularCard_links
   featuresIndex_governanceAndComplianceBlocks
-  featuresIndex_governanceAndComplianceBlocks__featureRegularCard_linkRecords
-  featuresIndex_governanceAndComplianceBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_governanceAndComplianceBlocks__featureRegularCard_links
   featuresIndex_imageVideoManagementBlocks
-  featuresIndex_imageVideoManagementBlocks__featureRegularCard_linkRecords
-  featuresIndex_imageVideoManagementBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_imageVideoManagementBlocks__featureRegularCard_links
   featuresIndex_localizationBlocks
-  featuresIndex_localizationBlocks__featureRegularCard_linkRecords
-  featuresIndex_localizationBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_localizationBlocks__featureRegularCard_links
   featuresIndex_securityAndInfrastructureBlocks
-  featuresIndex_securityAndInfrastructureBlocks__featureRegularCard_linkRecords
-  featuresIndex_securityAndInfrastructureBlocks__featureRegularCard_links__featureLink_content
+  featuresIndex_securityAndInfrastructureBlocks__featureRegularCard_links
 }
 
 input FeaturesIndexModelFilter {
@@ -16463,6 +16405,14 @@ input UploadCreatedAtFilter {
   gte: DateTime
 }
 
+"""Specifies how to filter by default custom data"""
+input UploadCustomDataFilter {
+  """
+  Filter uploads with the default custom data present (neither null, nor an empty object)
+  """
+  isPresent: BooleanType
+}
+
 """Specifies how to filter by filename"""
 input UploadFilenameFilter {
   """Filter uploads based on a regular expression"""
@@ -16488,6 +16438,7 @@ input UploadFilter {
   width: UploadWidthFilter
   alt: UploadAltFilter
   title: UploadTitleFilter
+  customData: UploadCustomDataFilter
   notes: UploadNotesFilter
   md5: UploadMd5Filter
   path: UploadPathFilter

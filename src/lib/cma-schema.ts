@@ -799,23 +799,6 @@ export const Feature = {
   REF: { type: 'item_type', id: '1004242' },
 } as const;
 
-export type FeatureLink = ItemTypeDefinition<
-  EnvironmentSettings,
-  'Xf3p8bFyR5qekJmSD8n80A',
-  {
-    content: {
-      type: 'link';
-    };
-    link_title: {
-      type: 'string';
-    };
-  }
->;
-export const FeatureLink = {
-  ID: 'Xf3p8bFyR5qekJmSD8n80A',
-  REF: { type: 'item_type', id: 'Xf3p8bFyR5qekJmSD8n80A' },
-} as const;
-
 export type FeatureRegularCard = ItemTypeDefinition<
   EnvironmentSettings,
   'DhWS-NuPT9ma66Cwmoii5w',
@@ -826,17 +809,10 @@ export type FeatureRegularCard = ItemTypeDefinition<
     emoji: {
       type: 'string';
     };
-    image: {
-      type: 'file';
-    };
     description: {
       type: 'structured_text';
     };
     links: {
-      type: 'rich_text';
-      blocks: FeatureLink;
-    };
-    link_records: {
       type: 'links';
     };
     badge: {
@@ -2424,7 +2400,6 @@ export type AnyBlock =
   | DocsHomeDocCardBlock
   | DocsHomeExternalCardBlock
   | DocsHomeSectionBlock
-  | FeatureLink
   | FeatureRegularCard
   | GithubNpmBadge
   | Image
