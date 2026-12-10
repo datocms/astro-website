@@ -706,23 +706,6 @@ export const Faq = {
   REF: { type: 'item_type', id: '810931' },
 } as const;
 
-export type Feature = ItemTypeDefinition<
-  EnvironmentSettings,
-  '1004242',
-  {
-    seo_h1: {
-      type: 'string';
-    };
-    slug: {
-      type: 'slug';
-    };
-  }
->;
-export const Feature = {
-  ID: '1004242',
-  REF: { type: 'item_type', id: '1004242' },
-} as const;
-
 export type FeatureRegularCard = ItemTypeDefinition<
   EnvironmentSettings,
   'DhWS-NuPT9ma66Cwmoii5w',
@@ -2259,7 +2242,6 @@ export type AnyModel =
   | DocsPage
   | ExpertiseArea
   | Faq
-  | Feature
   | FeaturesIndex
   | GlossaryEntry
   | InDepthCta
