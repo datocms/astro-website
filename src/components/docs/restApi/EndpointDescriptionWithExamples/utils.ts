@@ -91,18 +91,21 @@ export function findExamplesInHyperschema() {
   };
 }
 
-export async function markdownWithExamples(content: string) {
-  // We build the remark plugin list explicitly instead of spreading
-  // `baseConfig.remarkPlugins`, because that already includes
-  // `remarkTabs` whose stray-directive handler would turn `::example`
-  // into plain text before `findExamplesInHyperschema` ever sees it.
-  const processor = await createMarkdownProcessor({
-    ...baseConfig,
-    remarkPlugins: [remarkDirective, findExamplesInHyperschema],
-  });
-  const result = await processor.render(content);
+// We build the remark plugin list explicitly instead of spreading
+// `baseConfig.remarkPlugins`, because that already includes
+// `remarkTabs` whose stray-directive handler would turn `::example`
+// into plain text before `findExamplesInHyperschema` ever sees it.
+//
+// One processor for all the calls: a new processor has a new instance of
+// Expressive Code, and compiles the grammars of the code blocks again.
+const processorPromise = createMarkdownProcessor({
+  ...baseConfig,
+  remarkPlugins: [remarkDirective, findExamplesInHyperschema],
+});
 
-  return result.code;
+export async function markdownWithExamples(content: string) {
+  const processor = await processorPromise;
+  return (await processor.render(content)).code;
 }
 
 type ParsedItem =
