@@ -14,6 +14,6 @@ export const indexes = {
   plugins: { label: 'Plugins', href: '/plugins' },
   productUpdates: { label: 'Product updates', href: '/product-updates' },
   starters: { label: 'Starters', href: '/starters' },
-  techPartners: { label: 'Tech partners', href: '/tech-partners' },
+  techPartners: { label: 'Ecosystem partners', href: '/tech-partners' },
   userGuides: { label: 'User guides', href: '/user-guides' },
 } satisfies Record<string, BreadcrumbItem>;

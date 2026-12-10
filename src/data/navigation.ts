@@ -224,7 +224,7 @@ export const footerColumns: FooterColumn[] = [
           footerLink(agencyDirectory),
           l('Partner showcase', '/partners/showcase'),
           footerLink(partnerProgram),
-          l('Tech partners', '/tech-partners'),
+          l('Ecosystem partners', '/tech-partners'),
         ],
       },
     ],
