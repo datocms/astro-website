@@ -9,9 +9,14 @@ import { buildUrlForDocPage, type DocPageUrlFragment } from './docPage';
 import { buildUrlForFeature, type FeatureUrlFragment } from './feature';
 import { buildUrlForPartner, type PartnerUrlFragment } from './partner';
 import { buildUrlForPlugin, type PluginUrlFragment } from './plugin';
+import {
+  buildUrlForProductComparison,
+  type ProductComparisonUrlFragment,
+} from './productComparison';
 import { buildUrlForProductUpdate, ProductUpdateUrlFragment } from './productUpdate';
 import { buildUrlForShowcaseProject, type ShowcaseProjectUrlFragment } from './showcaseProject';
 import { buildUrlForSuccessStory, type SuccessStoryUrlFragment } from './successStory';
+import { buildUrlForTechPartner, type TechPartnerUrlFragment } from './techPartner';
 import { buildUrlForTemplateDemo, type TemplateDemoUrlFragment } from './templateDemo';
 import { buildUrlForUserGuidesChapter, UserGuidesChapterUrlFragment } from './userGuidesChapter';
 import {
@@ -68,6 +73,12 @@ export function buildUrlFromGql(
       })
     | (FragmentOf<typeof CustomerStoryUrlFragment> & {
         __typename: 'CustomerStoryRecord';
+      })
+    | (FragmentOf<typeof ProductComparisonUrlFragment> & {
+        __typename: 'ProductComparisonRecord';
+      })
+    | (FragmentOf<typeof TechPartnerUrlFragment> & {
+        __typename: 'TechPartnerRecord';
       }),
 ) {
   switch (thing.__typename) {
@@ -103,6 +114,10 @@ export function buildUrlFromGql(
       return buildUrlForSuccessStory(thing);
     case 'CustomerStoryRecord':
       return buildUrlForCustomerStory(thing);
+    case 'ProductComparisonRecord':
+      return buildUrlForProductComparison(thing);
+    case 'TechPartnerRecord':
+      return buildUrlForTechPartner(thing);
     default:
       throw new Error(`Invalid type: ${(thing as any).__typename}`);
   }
