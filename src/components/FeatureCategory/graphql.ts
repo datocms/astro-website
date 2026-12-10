@@ -18,17 +18,15 @@ export const FeatureCategoryEntryFragment = graphql(
         value
       }
       badge
-      links {
-        content {
-          __typename
-          ...BlogPostUrlFragment
-          ...ChangelogEntryUrlFragment
-          ...DocPageUrlFragment
-          ...FeatureUrlFragment
-          ...PluginUrlFragment
-          ...TemplateDemoUrlFragment
-          ...UserGuidesEpisodeUrlFragment
-        }
+      linkRecords {
+        __typename
+        ...BlogPostUrlFragment
+        ...ChangelogEntryUrlFragment
+        ...DocPageUrlFragment
+        ...FeatureUrlFragment
+        ...PluginUrlFragment
+        ...TemplateDemoUrlFragment
+        ...UserGuidesEpisodeUrlFragment
       }
     }
   `,

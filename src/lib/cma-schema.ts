@@ -836,6 +836,9 @@ export type FeatureRegularCard = ItemTypeDefinition<
       type: 'rich_text';
       blocks: FeatureLink;
     };
+    link_records: {
+      type: 'links';
+    };
     badge: {
       type: 'string';
     };

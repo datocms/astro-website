@@ -27,9 +27,9 @@ const entries = Astro.props.entries.map((data) => {
   const entry = readFragment(FeatureCategoryEntryFragment, data);
   return {
     ...entry,
-    buttons: entry.links.map((link): ButtonData => ({
-      label: linkLabel(link.content.__typename, 'short'),
-      href: buildUrlFromGql(link.content),
+    buttons: entry.linkRecords.map((link): ButtonData => ({
+      label: linkLabel(link.__typename, 'short'),
+      href: buildUrlFromGql(link),
       variant: 'soft',
     })),
   };
