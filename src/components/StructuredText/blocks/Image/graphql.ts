@@ -19,16 +19,11 @@ export const ImageAssetFragment = graphql(
   [ResponsiveImageFragment],
 );
 
-// The site shows imageNext (the image of the new product UI). When the
-// editor did not set it, the site shows image.
 export const ImageFragment = graphql(
   /* GraphQL */ `
     fragment ImageFragment on ImageRecord {
       frameless
       asset: image {
-        ...ImageAssetFragment
-      }
-      nextAsset: imageNext {
         ...ImageAssetFragment
       }
     }
