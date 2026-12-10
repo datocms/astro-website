@@ -1,4 +1,3 @@
-import RetiredLink from '../retired/RetiredLink.astro';
 import { AcademyChapterLink } from './AcademyChapterLink';
 import { AcademyCourseLink } from './AcademyCourseLink';
 import { BlogPostLink } from './BlogPostLink';
@@ -62,8 +61,6 @@ export const defaultLinkToRecordComponents = {
   CustomerStoryRecord: CustomerStoryLink,
   DocGroupRecord: DocGroupLink,
   DocPageRecord: DocPageLink,
-  // The `feature` model is still in the schema, and no content links to it.
-  FeatureRecord: RetiredLink,
   PartnerRecord: PartnerLink,
   PlanFeatureRecord: PlanFeatureLink,
   PluginRecord: PluginLink,

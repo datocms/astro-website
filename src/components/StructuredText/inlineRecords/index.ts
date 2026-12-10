@@ -1,4 +1,3 @@
-import RetiredInline from '~/components/StructuredText/retired/RetiredInline.astro';
 import { AcademyChapterInline } from '~/components/StructuredText/inlineRecords/AcademyChapterInline';
 import { AcademyChapterInlineFragment } from '~/components/StructuredText/inlineRecords/AcademyChapterInline/graphql';
 import { AcademyCourseInline } from '~/components/StructuredText/inlineRecords/AcademyCourseInline';
@@ -59,8 +58,6 @@ export const defaultInlineRecordComponents = {
   CustomerStoryRecord: CustomerStoryInline,
   DocGroupRecord: DocGroupInline,
   DocPageRecord: DocPageInline,
-  // The `feature` model is still in the schema, and no content links to it.
-  FeatureRecord: RetiredInline,
   PartnerRecord: PartnerInline,
   PlanFeatureRecord: PlanFeatureInline,
   PluginRecord: PluginInline,

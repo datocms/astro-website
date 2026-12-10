@@ -29,10 +29,10 @@ const { title, theme } = Astro.props;
 const story = readFragment(CaseStudyBodyStoryFragment, Astro.props.story);
 
 const tags = story.tags.map((tag) => tag.name.trim()).filter(Boolean);
-// No story links to a `feature` record, but the type is still in the schema.
-const keyFeatures: FactValue[] = story.keyFeatures.flatMap((feature) =>
-  'name' in feature ? [{ text: feature.name, href: buildUrlForPlanFeature(feature) }] : [],
-);
+const keyFeatures: FactValue[] = story.keyFeatures.map((feature) => ({
+  text: feature.name,
+  href: buildUrlForPlanFeature(feature),
+}));
 ---
 
 <Section theme={theme} contentClass={styles.content}>

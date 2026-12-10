@@ -23,10 +23,8 @@ export const CaseStudyBodyStoryFragment = graphql(
         name
       }
       keyFeatures {
-        ... on PlanFeatureRecord {
-          name
-          ...PlanFeatureUrlFragment
-        }
+        name
+        ...PlanFeatureUrlFragment
       }
       partner {
         name

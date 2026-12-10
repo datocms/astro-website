@@ -27,18 +27,11 @@ const entries = Astro.props.entries.map((data) => {
   const entry = readFragment(FeatureCategoryEntryFragment, data);
   return {
     ...entry,
-    // No content links to a `feature` record, but the type is still in the schema.
-    buttons: entry.links.flatMap((link): ButtonData[] =>
-      link.__typename === 'FeatureRecord'
-        ? []
-        : [
-            {
-              label: linkLabel(link.__typename, 'short'),
-              href: buildUrlFromGql(link),
-              variant: 'soft',
-            },
-          ],
-    ),
+    buttons: entry.links.map((link): ButtonData => ({
+      label: linkLabel(link.__typename, 'short'),
+      href: buildUrlFromGql(link),
+      variant: 'soft',
+    })),
   };
 });
 ---
