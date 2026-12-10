@@ -28,31 +28,48 @@ const ONE_YEAR = 60 * 60 * 24 * 365;
 
 const SHORT_MAX_AGE = 5 * 60;
 
+// A 404 stays in the cache for this time, in seconds.
+const NOT_FOUND_MAX_AGE = 60;
+
 // 16 KB, less a margin for the path tag and the version tag.
 const MAX_CACHE_TAG_LENGTH = 15_000;
 
 /*
- * The bridge from the headers of the origin to the cache of Astro.
+ * The bridge from the tags of the origin to the cache of Astro, and the
+ * cache policy of each response.
  *
  * `executeQuery` and the data sources write the tags of a response in the
- * header `datocms-cache-tags` (`~/lib/surrogateKeys`). This step gives them
- * to `cache.set()`, and the cache provider of the adapter writes the headers
- * of the host (`Cache-Tag` on Cloudflare).
+ * header `datocms-cache-tags` and in `locals.cacheTags` (`~/lib/surrogateKeys`).
+ * This step gives them to `cache.set()`, and the cache provider of the
+ * adapter writes the headers of the host (`Cache-Tag` on Cloudflare).
  *
- * Astro writes the cache headers when the middleware returns. A page streams,
- * thus a query in a layout or in a component runs after that moment and its
- * tags are lost. Reading the body first makes all the queries run.
+ * A page streams, thus a query in a layout or in a component runs after Astro
+ * makes the headers of the response: its tags are only in the locals. Reading
+ * the body first makes all the queries run.
+ *
+ * The policy:
+ * - A draft and an error of the server are never in the cache.
+ * - A response with tags stays for one year. A purge of a tag removes it.
+ * - A page with no tags shows no data of the CMS and no data source. It stays
+ *   for one year too: only a deploy changes it, and a deploy starts the cache
+ *   again (the version tag).
+ * - A 404 stays for one minute. Thus many requests for a path that does not
+ *   exist do not all run the Worker, and a new page shows after that time.
+ * - All other responses keep the policy that their route set.
  */
 export const cacheTags: MiddlewareHandler = async (context, next) => {
   let response = await next();
 
-  if ((response.headers.get('content-type') || '').includes('text/html')) {
+  const contentType = response.headers.get('content-type') || '';
+  const isPage = contentType.includes('text/html') || contentType.includes('text/markdown');
+
+  if (contentType.includes('text/html')) {
     response = new Response(await response.arrayBuffer(), response);
   }
 
   // The tags go to the cache, not to the visitor: on a large page the header
   // is more than 10 KB.
-  const tags = response.headers.get('datocms-cache-tags');
+  const headerTags = response.headers.get('datocms-cache-tags');
   response.headers.delete('datocms-cache-tags');
   response.headers.delete('surrogate-key');
   response.headers.delete('surrogate-control');
@@ -62,9 +79,17 @@ export const cacheTags: MiddlewareHandler = async (context, next) => {
     return response;
   }
 
-  if (tags) {
-    const tagList = tags.split(' ');
+  const isGet = context.request.method === 'GET';
+  const tagList = [
+    ...new Set([...(headerTags ? headerTags.split(' ') : []), ...(context.locals.cacheTags ?? [])]),
+  ];
 
+  if (response.status === 404) {
+    // The page of the 404 has the tags of its layout, but no tag tells that
+    // the path now has a page. Thus the tags do not make it stay longer.
+    // No `swr`: after this time, the next request sees the new page.
+    if (isGet) context.cache.set({ maxAge: NOT_FOUND_MAX_AGE });
+  } else if (tagList.length > 0) {
     // Cloudflare reads at most 16 KB of `Cache-Tag`, and drops the tags after
     // that limit: a purge of a lost tag does not reach the page. Thus a page
     // with too many tags stays in the cache for a short time only. The margin
@@ -77,6 +102,8 @@ export const cacheTags: MiddlewareHandler = async (context, next) => {
     } else {
       context.cache.set({ maxAge: ONE_YEAR, swr: 60, tags: tagList });
     }
+  } else if (isGet && response.status === 200 && isPage) {
+    context.cache.set({ maxAge: ONE_YEAR, swr: 60 });
   }
 
   return response;

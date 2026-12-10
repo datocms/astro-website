@@ -7,6 +7,9 @@ export type Context =
   | {
       request: Request;
       responseHeaders: Headers;
+      // The locals of the request. Give them when the caller has them: the
+      // tags of a query that runs in a component go only there.
+      locals?: App.Locals;
     };
 
 export function augmentResponseHeadersWithSurrogateKeys(
@@ -23,6 +26,18 @@ export function augmentResponseHeadersWithSurrogateKeys(
   const finalSurrogateKeys = uniq([...existingSurrogateKeys, ...newSurrogateKeys]).join(' ');
 
   responseHeaders.set(surrogateKeyHeaderName, finalSurrogateKeys);
+
+  // Astro copies the headers of the response when the frontmatter of the page
+  // ends. A query that runs after that moment (in a component, or in a page
+  // that a different page renders as a component) writes its tags too late:
+  // the response does not get them. The locals stay the same object for the
+  // full request, thus the middleware reads the tags from there too.
+  if (context.locals) {
+    context.locals.cacheTags ??= new Set();
+    for (const key of newSurrogateKeys) {
+      context.locals.cacheTags.add(key);
+    }
+  }
 
   if (draftModeEnabled) {
     responseHeaders.set('cache-control', 'private');

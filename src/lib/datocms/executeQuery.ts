@@ -23,6 +23,7 @@ export async function executeQuery<Result, Variables>(
     ...options,
     request: Astro.request,
     responseHeaders: Astro.response.headers,
+    locals: Astro.locals,
   });
 }
 
@@ -31,6 +32,7 @@ export async function executeQueryOutsideAstro<Result, Variables>(
   options: Pick<CdaExecuteQueryOptions<Variables>, 'variables'> & {
     request: Request;
     responseHeaders: Headers;
+    locals?: App.Locals;
   },
 ) {
   const draftModeEnabled = isDraftModeEnabled(options.request);
@@ -51,6 +53,7 @@ export async function executeQueryOutsideAstro<Result, Variables>(
     augmentResponseHeadersWithSurrogateKeys(newCacheTags, {
       request: options.request,
       responseHeaders: options.responseHeaders,
+      locals: options.locals,
     });
 
     return result;

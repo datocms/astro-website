@@ -3,6 +3,13 @@
 /// <reference types="astro/client" />
 /// <reference types="astro-global/client" />
 
+declare namespace App {
+  interface Locals {
+    // The cache tags of the response (see `~/lib/surrogateKeys`).
+    cacheTags?: Set<string>;
+  }
+}
+
 // The headers of the .pxv files of public/videos, by URL (see `pxvHeaders`
 // in astro.config.ts).
 declare module 'virtual:pxv-headers' {
