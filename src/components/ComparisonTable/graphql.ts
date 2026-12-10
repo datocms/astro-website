@@ -32,7 +32,6 @@ export const ComparisonTableComparisonFragment = graphql(
               ...CustomerStoryLinkFragment
               ...DocGroupLinkFragment
               ...DocPageLinkFragment
-              ...FeatureLinkFragment
               ...PlanFeatureLinkFragment
               ...PartnerLinkFragment
               ...PluginLinkFragment
@@ -50,7 +49,6 @@ export const ComparisonTableComparisonFragment = graphql(
               ...CustomerStoryInlineFragment
               ...DocGroupInlineFragment
               ...DocPageInlineFragment
-              ...FeatureInlineFragment
               ...PlanFeatureInlineFragment
               ...PartnerInlineFragment
               ...PluginInlineFragment

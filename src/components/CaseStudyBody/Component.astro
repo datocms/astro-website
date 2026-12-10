@@ -11,7 +11,6 @@ import { Video } from '~/components/StructuredText/blocks/Video';
 import { defaultInlineRecordComponents } from '~/components/StructuredText/inlineRecords';
 import { defaultLinkToRecordComponents } from '~/components/StructuredText/linkToRecords';
 import { cleanDomain } from '~/lib/cleanDomain';
-import { buildUrlForFeature } from '~/lib/datocms/gqlUrlBuilder/feature';
 import { buildUrlForPlanFeature } from '~/lib/datocms/gqlUrlBuilder/planFeature';
 import { buildUrlForPartner } from '~/lib/datocms/gqlUrlBuilder/partner';
 import { readFragment, type FragmentOf } from '~/lib/datocms/graphql';
@@ -30,13 +29,10 @@ const { title, theme } = Astro.props;
 const story = readFragment(CaseStudyBodyStoryFragment, Astro.props.story);
 
 const tags = story.tags.map((tag) => tag.name.trim()).filter(Boolean);
-const keyFeatures: FactValue[] = story.keyFeatures.flatMap((feature): FactValue[] => {
-  if ('name' in feature) return [{ text: feature.name, href: buildUrlForPlanFeature(feature) }];
-  if ('seoH1' in feature && feature.seoH1) {
-    return [{ text: feature.seoH1, href: buildUrlForFeature(feature) }];
-  }
-  return [];
-});
+// No story links to a `feature` record, but the type is still in the schema.
+const keyFeatures: FactValue[] = story.keyFeatures.flatMap((feature) =>
+  'name' in feature ? [{ text: feature.name, href: buildUrlForPlanFeature(feature) }] : [],
+);
 ---
 
 <Section theme={theme} contentClass={styles.content}>

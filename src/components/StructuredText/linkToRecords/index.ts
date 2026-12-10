@@ -1,3 +1,4 @@
+import RetiredLink from '../retired/RetiredLink.astro';
 import { AcademyChapterLink } from './AcademyChapterLink';
 import { AcademyCourseLink } from './AcademyCourseLink';
 import { BlogPostLink } from './BlogPostLink';
@@ -5,7 +6,6 @@ import { ChangelogEntryLink } from './ChangelogEntryLink';
 import { CustomerStoryLink } from './CustomerStoryLink';
 import { DocGroupLink } from './DocGroupLink';
 import { DocPageLink } from './DocPageLink';
-import { FeatureLink } from './FeatureLink';
 import { PartnerLink } from './PartnerLink';
 import { PlanFeatureLink } from './PlanFeatureLink';
 import { PluginLink } from './PluginLink';
@@ -24,7 +24,6 @@ import { ChangelogEntryLinkFragment } from './ChangelogEntryLink/graphql';
 import { CustomerStoryLinkFragment } from './CustomerStoryLink/graphql';
 import { DocGroupLinkFragment } from './DocGroupLink/graphql';
 import { DocPageLinkFragment } from './DocPageLink/graphql';
-import { FeatureLinkFragment } from './FeatureLink/graphql';
 import { PartnerLinkFragment } from './PartnerLink/graphql';
 import { PlanFeatureLinkFragment } from './PlanFeatureLink/graphql';
 import { PluginLinkFragment } from './PluginLink/graphql';
@@ -43,7 +42,6 @@ export const defaultLinkToRecordFragments = [
   CustomerStoryLinkFragment,
   DocGroupLinkFragment,
   DocPageLinkFragment,
-  FeatureLinkFragment,
   PartnerLinkFragment,
   PlanFeatureLinkFragment,
   PluginLinkFragment,
@@ -64,7 +62,8 @@ export const defaultLinkToRecordComponents = {
   CustomerStoryRecord: CustomerStoryLink,
   DocGroupRecord: DocGroupLink,
   DocPageRecord: DocPageLink,
-  FeatureRecord: FeatureLink,
+  // The `feature` model is still in the schema, and no content links to it.
+  FeatureRecord: RetiredLink,
   PartnerRecord: PartnerLink,
   PlanFeatureRecord: PlanFeatureLink,
   PluginRecord: PluginLink,

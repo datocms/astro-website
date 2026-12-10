@@ -20,7 +20,6 @@ export const QuestionAnswerFragment = graphql(
           ...CustomerStoryLinkFragment
           ...DocGroupLinkFragment
           ...DocPageLinkFragment
-          ...FeatureLinkFragment
           ...PlanFeatureLinkFragment
           ...PartnerLinkFragment
           ...PluginLinkFragment
@@ -38,7 +37,6 @@ export const QuestionAnswerFragment = graphql(
           ...CustomerStoryInlineFragment
           ...DocGroupInlineFragment
           ...DocPageInlineFragment
-          ...FeatureInlineFragment
           ...PlanFeatureInlineFragment
           ...PartnerInlineFragment
           ...PluginInlineFragment
@@ -65,7 +63,6 @@ export const QuestionAnswerFragment = graphql(
           ...CustomerStoryLinkFragment
           ...DocGroupLinkFragment
           ...DocPageLinkFragment
-          ...FeatureLinkFragment
           ...PlanFeatureLinkFragment
           ...PartnerLinkFragment
           ...PluginLinkFragment
@@ -83,7 +80,6 @@ export const QuestionAnswerFragment = graphql(
           ...CustomerStoryInlineFragment
           ...DocGroupInlineFragment
           ...DocPageInlineFragment
-          ...FeatureInlineFragment
           ...PlanFeatureInlineFragment
           ...PartnerInlineFragment
           ...PluginInlineFragment

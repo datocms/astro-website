@@ -11,7 +11,6 @@ const linkLabels = {
   BlogPostRecord: { short: 'Blog post', sentence: 'Read the blog post' },
   ChangelogEntryRecord: { short: 'Changelog', sentence: 'Read the changelog' },
   DocPageRecord: { short: 'Docs', sentence: 'Read the docs' },
-  FeatureRecord: { short: 'Learn more', sentence: 'See the feature' },
   PlanFeatureRecord: { short: 'Learn more', sentence: 'See the feature' },
   PluginRecord: { short: 'Plugin', sentence: 'See the plugin' },
   TemplateDemoRecord: { short: 'Starter', sentence: 'See the starter' },

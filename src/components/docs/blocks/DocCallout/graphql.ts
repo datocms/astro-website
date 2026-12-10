@@ -22,7 +22,6 @@ export const DocCalloutFragment = graphql(
           ...CustomerStoryLinkFragment
           ...DocGroupLinkFragment
           ...DocPageLinkFragment
-          ...FeatureLinkFragment
           ...PlanFeatureLinkFragment
           ...PartnerLinkFragment
           ...PluginLinkFragment
@@ -40,7 +39,6 @@ export const DocCalloutFragment = graphql(
           ...CustomerStoryInlineFragment
           ...DocGroupInlineFragment
           ...DocPageInlineFragment
-          ...FeatureInlineFragment
           ...PlanFeatureInlineFragment
           ...PartnerInlineFragment
           ...PluginInlineFragment

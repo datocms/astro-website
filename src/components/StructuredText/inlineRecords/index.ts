@@ -1,3 +1,4 @@
+import RetiredInline from '~/components/StructuredText/retired/RetiredInline.astro';
 import { AcademyChapterInline } from '~/components/StructuredText/inlineRecords/AcademyChapterInline';
 import { AcademyChapterInlineFragment } from '~/components/StructuredText/inlineRecords/AcademyChapterInline/graphql';
 import { AcademyCourseInline } from '~/components/StructuredText/inlineRecords/AcademyCourseInline';
@@ -12,8 +13,6 @@ import { DocGroupInline } from '~/components/StructuredText/inlineRecords/DocGro
 import { DocGroupInlineFragment } from '~/components/StructuredText/inlineRecords/DocGroupInline/graphql';
 import { DocPageInline } from '~/components/StructuredText/inlineRecords/DocPageInline';
 import { DocPageInlineFragment } from '~/components/StructuredText/inlineRecords/DocPageInline/graphql';
-import { FeatureInline } from '~/components/StructuredText/inlineRecords/FeatureInline';
-import { FeatureInlineFragment } from '~/components/StructuredText/inlineRecords/FeatureInline/graphql';
 import { PartnerInline } from '~/components/StructuredText/inlineRecords/PartnerInline';
 import { PartnerInlineFragment } from '~/components/StructuredText/inlineRecords/PartnerInline/graphql';
 import { PlanFeatureInline } from '~/components/StructuredText/inlineRecords/PlanFeatureInline';
@@ -41,7 +40,6 @@ export const defaultInlineRecordFragments = [
   CustomerStoryInlineFragment,
   DocGroupInlineFragment,
   DocPageInlineFragment,
-  FeatureInlineFragment,
   PartnerInlineFragment,
   PlanFeatureInlineFragment,
   PluginInlineFragment,
@@ -61,7 +59,8 @@ export const defaultInlineRecordComponents = {
   CustomerStoryRecord: CustomerStoryInline,
   DocGroupRecord: DocGroupInline,
   DocPageRecord: DocPageInline,
-  FeatureRecord: FeatureInline,
+  // The `feature` model is still in the schema, and no content links to it.
+  FeatureRecord: RetiredInline,
   PartnerRecord: PartnerInline,
   PlanFeatureRecord: PlanFeatureInline,
   PluginRecord: PluginInline,

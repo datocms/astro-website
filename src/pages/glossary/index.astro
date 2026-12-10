@@ -44,7 +44,8 @@ if (entries.length === 0) {
  * URL, and a text that does not name a place.
  */
 function readMore(entry: (typeof entries)[number]) {
-  if (entry.link) {
+  // No entry links to a `feature` record, but the type is still in the schema.
+  if (entry.link && entry.link.__typename !== 'FeatureRecord') {
     return {
       href: buildUrlFromGql(entry.link),
       label: linkLabel(entry.link.__typename, 'sentence'),
