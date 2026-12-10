@@ -3740,15 +3740,9 @@ input FeatureModelFilter {
   _updatedAt: UpdatedAtFilter
   updatedAt: UpdatedAtFilter
   _isValid: BooleanFilter
-  quote: LinkFilter
-  quote2: LinkFilter
   seo: SeoFilter
   seoH1: StringFilter
   slug: SlugFilter
-  video: FileFilter
-  video2: FileFilter
-  video3: FileFilter
-  yoastAnalysis: JsonFilter
   OR: [FeatureModelFilter]
   AND: [FeatureModelFilter]
 }
@@ -3780,10 +3774,6 @@ enum FeatureModelOrderBy {
   seoH1_DESC
 }
 
-union FeatureModelQuote2Field = PartnerTestimonialRecord | ReviewRecord
-
-union FeatureModelQuoteField = PartnerTestimonialRecord | ReviewRecord
-
 """Record of type ⭐ ️Feature (feature)"""
 type FeatureRecord implements RecordInterface {
   _createdAt: DateTime!
@@ -3806,16 +3796,10 @@ type FeatureRecord implements RecordInterface {
   _updatedAt: DateTime!
   createdAt: DateTime!
   id: ItemId!
-  quote: FeatureModelQuoteField
-  quote2: FeatureModelQuote2Field
   seo: SeoField
   seoH1: String
   slug: String!
   updatedAt: DateTime!
-  video: VideoFileField
-  video2: VideoFileField
-  video3: VideoFileField
-  yoastAnalysis: JsonField
 }
 
 type FeatureRegularCardModelDescriptionField {
@@ -3855,16 +3839,6 @@ type FeatureRegularCardRecord implements RecordInterface {
   title: String!
   updatedAt: DateTime!
 }
-
-union FeaturesIndexModelContentIntegrityBlocksField = FeatureRegularCardRecord | TestimonialCardRecord
-
-union FeaturesIndexModelCoreFeaturesBlocksField = FeatureRegularCardRecord | TestimonialCardRecord
-
-union FeaturesIndexModelDeveloperExperienceBlocksField = FeatureRegularCardRecord | TestimonialCardRecord
-
-union FeaturesIndexModelEditorExperienceBlocksField = FeatureRegularCardRecord | TestimonialCardRecord
-
-union FeaturesIndexModelExtensibilityBlocksField = FeatureRegularCardRecord | TestimonialCardRecord
 
 """Linking fields"""
 enum FeaturesIndexModelFieldsReferencingDocPageModel {
@@ -3944,21 +3918,11 @@ input FeaturesIndexModelFilter {
   _updatedAt: UpdatedAtFilter
   updatedAt: UpdatedAtFilter
   _isValid: BooleanFilter
-  heroImageLeft: FileFilter
-  heroImageRight: FileFilter
   readability: JsonFilter
   seo: SeoFilter
-  subtitle: StructuredTextFilter
-  title: StructuredTextFilter
   OR: [FeaturesIndexModelFilter]
   AND: [FeaturesIndexModelFilter]
 }
-
-union FeaturesIndexModelGovernanceAndComplianceBlocksField = FeatureRegularCardRecord | TestimonialCardRecord
-
-union FeaturesIndexModelImageVideoManagementBlocksField = FeatureRegularCardRecord | TestimonialCardRecord
-
-union FeaturesIndexModelLocalizationBlocksField = FeatureRegularCardRecord | TestimonialCardRecord
 
 enum FeaturesIndexModelOrderBy {
   _createdAt_ASC
@@ -3985,22 +3949,6 @@ enum FeaturesIndexModelOrderBy {
   _isValid_DESC
 }
 
-union FeaturesIndexModelSecurityAndInfrastructureBlocksField = FeatureRegularCardRecord | TestimonialCardRecord
-
-type FeaturesIndexModelSubtitleField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
-type FeaturesIndexModelTitleField {
-  blocks: [String!]!
-  inlineBlocks: [String!]!
-  links: [String!]!
-  value: JsonField!
-}
-
 """Record of type 🗄️ Features index (features_index)"""
 type FeaturesIndexRecord implements RecordInterface {
   _createdAt: DateTime!
@@ -4021,23 +3969,19 @@ type FeaturesIndexRecord implements RecordInterface {
   _status: ItemStatus!
   _unpublishingScheduledAt: DateTime
   _updatedAt: DateTime!
-  contentIntegrityBlocks: [FeaturesIndexModelContentIntegrityBlocksField!]!
-  coreFeaturesBlocks: [FeaturesIndexModelCoreFeaturesBlocksField!]!
+  contentIntegrityBlocks: [FeatureRegularCardRecord!]!
+  coreFeaturesBlocks: [FeatureRegularCardRecord!]!
   createdAt: DateTime!
-  developerExperienceBlocks: [FeaturesIndexModelDeveloperExperienceBlocksField!]!
-  editorExperienceBlocks: [FeaturesIndexModelEditorExperienceBlocksField!]!
-  extensibilityBlocks: [FeaturesIndexModelExtensibilityBlocksField!]!
-  governanceAndComplianceBlocks: [FeaturesIndexModelGovernanceAndComplianceBlocksField!]!
-  heroImageLeft: ImageFileField!
-  heroImageRight: ImageFileField!
+  developerExperienceBlocks: [FeatureRegularCardRecord!]!
+  editorExperienceBlocks: [FeatureRegularCardRecord!]!
+  extensibilityBlocks: [FeatureRegularCardRecord!]!
+  governanceAndComplianceBlocks: [FeatureRegularCardRecord!]!
   id: ItemId!
-  imageVideoManagementBlocks: [FeaturesIndexModelImageVideoManagementBlocksField!]!
-  localizationBlocks: [FeaturesIndexModelLocalizationBlocksField!]!
+  imageVideoManagementBlocks: [FeatureRegularCardRecord!]!
+  localizationBlocks: [FeatureRegularCardRecord!]!
   readability: JsonField
-  securityAndInfrastructureBlocks: [FeaturesIndexModelSecurityAndInfrastructureBlocksField!]!
+  securityAndInfrastructureBlocks: [FeatureRegularCardRecord!]!
   seo: SeoField
-  subtitle: FeaturesIndexModelSubtitleField
-  title: FeaturesIndexModelTitleField!
   updatedAt: DateTime!
 }
 
@@ -16182,35 +16126,6 @@ type TemplateDemoRecord implements RecordInterface {
   technology: IntegrationRecord!
   updatedAt: DateTime!
   yoastAnalysis: JsonField
-}
-
-union TestimonialCardModelTestimonialField = PartnerTestimonialRecord | ReviewRecord
-
-"""Block of type 🎤 Testimonial card (testimonial_card)"""
-type TestimonialCardRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  createdAt: DateTime!
-  id: ItemId!
-  relatedFeature: String!
-  testimonial: TestimonialCardModelTestimonialField!
-  updatedAt: DateTime!
 }
 
 """Specifies how to filter text fields"""

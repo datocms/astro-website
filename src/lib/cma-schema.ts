@@ -789,26 +789,8 @@ export type Feature = ItemTypeDefinition<
     slug: {
       type: 'slug';
     };
-    video: {
-      type: 'file';
-    };
-    video2: {
-      type: 'file';
-    };
-    video3: {
-      type: 'file';
-    };
-    quote: {
-      type: 'link';
-    };
-    quote2: {
-      type: 'link';
-    };
     seo: {
       type: 'seo';
-    };
-    yoast_analysis: {
-      type: 'json';
     };
   }
 >;
@@ -870,57 +852,45 @@ export type FeaturesIndex = ItemTypeDefinition<
   {
     content_integrity_blocks: {
       type: 'rich_text';
-      blocks: TestimonialCard | FeatureRegularCard;
+      blocks: FeatureRegularCard;
     };
     core_features_blocks: {
       type: 'rich_text';
-      blocks: TestimonialCard | FeatureRegularCard;
+      blocks: FeatureRegularCard;
     };
     developer_experience_blocks: {
       type: 'rich_text';
-      blocks: TestimonialCard | FeatureRegularCard;
+      blocks: FeatureRegularCard;
     };
     editor_experience_blocks: {
       type: 'rich_text';
-      blocks: TestimonialCard | FeatureRegularCard;
+      blocks: FeatureRegularCard;
     };
     extensibility_blocks: {
       type: 'rich_text';
-      blocks: TestimonialCard | FeatureRegularCard;
+      blocks: FeatureRegularCard;
     };
     governance_and_compliance_blocks: {
       type: 'rich_text';
-      blocks: TestimonialCard | FeatureRegularCard;
+      blocks: FeatureRegularCard;
     };
     image_video_management_blocks: {
       type: 'rich_text';
-      blocks: TestimonialCard | FeatureRegularCard;
+      blocks: FeatureRegularCard;
     };
     localization_blocks: {
       type: 'rich_text';
-      blocks: TestimonialCard | FeatureRegularCard;
+      blocks: FeatureRegularCard;
     };
     security_and_infrastructure_blocks: {
       type: 'rich_text';
-      blocks: TestimonialCard | FeatureRegularCard;
+      blocks: FeatureRegularCard;
     };
     seo: {
       type: 'seo';
     };
-    title: {
-      type: 'structured_text';
-    };
     readability: {
       type: 'json';
-    };
-    subtitle: {
-      type: 'structured_text';
-    };
-    hero_image_left: {
-      type: 'file';
-    };
-    hero_image_right: {
-      type: 'file';
     };
   }
 >;
@@ -2284,23 +2254,6 @@ export const TemplateDemo = {
   REF: { type: 'item_type', id: '810910' },
 } as const;
 
-export type TestimonialCard = ItemTypeDefinition<
-  EnvironmentSettings,
-  'CM-WSZTuQAKndTLqw0czvg',
-  {
-    testimonial: {
-      type: 'link';
-    };
-    related_feature: {
-      type: 'string';
-    };
-  }
->;
-export const TestimonialCard = {
-  ID: 'CM-WSZTuQAKndTLqw0czvg',
-  REF: { type: 'item_type', id: 'CM-WSZTuQAKndTLqw0czvg' },
-} as const;
-
 export type TryTutorial = ItemTypeDefinition<
   EnvironmentSettings,
   'IRlMog2vQN2RnipE9NZCTw',
@@ -2487,7 +2440,6 @@ export type AnyBlock =
   | TabBlock
   | Table
   | TabsBlock
-  | TestimonialCard
   | TutorialVideo
   | Video
   | YoutubeVideoResource;
