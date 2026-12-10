@@ -5,6 +5,7 @@ import { VideoFragment } from '~/components/StructuredText/blocks/Video';
 import { defaultInlineRecordFragments } from '~/components/StructuredText/inlineRecords';
 import { defaultLinkToRecordFragments } from '~/components/StructuredText/linkToRecords';
 import { FeatureUrlFragment } from '~/lib/datocms/gqlUrlBuilder/feature';
+import { PlanFeatureUrlFragment } from '~/lib/datocms/gqlUrlBuilder/planFeature';
 import { PartnerUrlFragment } from '~/lib/datocms/gqlUrlBuilder/partner';
 import { graphql } from '~/lib/datocms/graphql';
 
@@ -26,6 +27,10 @@ export const CaseStudyBodyStoryFragment = graphql(
         ... on FeatureRecord {
           seoH1
           ...FeatureUrlFragment
+        }
+        ... on PlanFeatureRecord {
+          name
+          ...PlanFeatureUrlFragment
         }
       }
       partner {
@@ -59,6 +64,7 @@ export const CaseStudyBodyStoryFragment = graphql(
           ...DocGroupLinkFragment
           ...DocPageLinkFragment
           ...FeatureLinkFragment
+          ...PlanFeatureLinkFragment
           ...PartnerLinkFragment
           ...PluginLinkFragment
           ...ProductComparisonLinkFragment
@@ -76,6 +82,7 @@ export const CaseStudyBodyStoryFragment = graphql(
           ...DocGroupInlineFragment
           ...DocPageInlineFragment
           ...FeatureInlineFragment
+          ...PlanFeatureInlineFragment
           ...PartnerInlineFragment
           ...PluginInlineFragment
           ...ProductComparisonInlineFragment
@@ -94,6 +101,7 @@ export const CaseStudyBodyStoryFragment = graphql(
     InternalVideoFragment,
     InDepthCtaBlockFragment,
     FeatureUrlFragment,
+    PlanFeatureUrlFragment,
     PartnerUrlFragment,
     ...defaultLinkToRecordFragments,
     ...defaultInlineRecordFragments,

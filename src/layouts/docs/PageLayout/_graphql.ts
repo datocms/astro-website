@@ -64,6 +64,7 @@ export const PageLayoutFragment = graphql(
           ...DocGroupLinkFragment
           ...DocPageLinkFragment
           ...FeatureLinkFragment
+          ...PlanFeatureLinkFragment
           ...PartnerLinkFragment
           ...PluginLinkFragment
           ...ProductComparisonLinkFragment
@@ -81,6 +82,7 @@ export const PageLayoutFragment = graphql(
           ...DocGroupInlineFragment
           ...DocPageInlineFragment
           ...FeatureInlineFragment
+          ...PlanFeatureInlineFragment
           ...PartnerInlineFragment
           ...PluginInlineFragment
           ...ProductComparisonInlineFragment

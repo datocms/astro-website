@@ -7,6 +7,7 @@ import { DocGroupLink } from './DocGroupLink';
 import { DocPageLink } from './DocPageLink';
 import { FeatureLink } from './FeatureLink';
 import { PartnerLink } from './PartnerLink';
+import { PlanFeatureLink } from './PlanFeatureLink';
 import { PluginLink } from './PluginLink';
 import { ProductComparisonLink } from './ProductComparisonLink';
 import { ShowcaseProjectLink } from './ShowcaseProjectLink';
@@ -25,6 +26,7 @@ import { DocGroupLinkFragment } from './DocGroupLink/graphql';
 import { DocPageLinkFragment } from './DocPageLink/graphql';
 import { FeatureLinkFragment } from './FeatureLink/graphql';
 import { PartnerLinkFragment } from './PartnerLink/graphql';
+import { PlanFeatureLinkFragment } from './PlanFeatureLink/graphql';
 import { PluginLinkFragment } from './PluginLink/graphql';
 import { ProductComparisonLinkFragment } from './ProductComparisonLink/graphql';
 import { ShowcaseProjectLinkFragment } from './ShowcaseProjectLink/graphql';
@@ -43,6 +45,7 @@ export const defaultLinkToRecordFragments = [
   DocPageLinkFragment,
   FeatureLinkFragment,
   PartnerLinkFragment,
+  PlanFeatureLinkFragment,
   PluginLinkFragment,
   ProductComparisonLinkFragment,
   ShowcaseProjectLinkFragment,
@@ -63,6 +66,7 @@ export const defaultLinkToRecordComponents = {
   DocPageRecord: DocPageLink,
   FeatureRecord: FeatureLink,
   PartnerRecord: PartnerLink,
+  PlanFeatureRecord: PlanFeatureLink,
   PluginRecord: PluginLink,
   ProductComparisonRecord: ProductComparisonLink,
   ShowcaseProjectRecord: ShowcaseProjectLink,

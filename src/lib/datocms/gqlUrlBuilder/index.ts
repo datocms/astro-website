@@ -8,6 +8,7 @@ import { buildUrlForDocGroup, type DocGroupUrlFragment } from './docGroup';
 import { buildUrlForDocPage, type DocPageUrlFragment } from './docPage';
 import { buildUrlForFeature, type FeatureUrlFragment } from './feature';
 import { buildUrlForPartner, type PartnerUrlFragment } from './partner';
+import { buildUrlForPlanFeature, type PlanFeatureUrlFragment } from './planFeature';
 import { buildUrlForPlugin, type PluginUrlFragment } from './plugin';
 import { buildUrlForProductUpdate, ProductUpdateUrlFragment } from './productUpdate';
 import { buildUrlForShowcaseProject, type ShowcaseProjectUrlFragment } from './showcaseProject';
@@ -35,6 +36,9 @@ export function buildUrlFromGql(
       })
     | (FragmentOf<typeof FeatureUrlFragment> & {
         __typename: 'FeatureRecord';
+      })
+    | (FragmentOf<typeof PlanFeatureUrlFragment> & {
+        __typename: 'PlanFeatureRecord';
       })
     | (FragmentOf<typeof PluginUrlFragment> & {
         __typename: 'PluginRecord';
@@ -81,6 +85,8 @@ export function buildUrlFromGql(
       return buildUrlForDocPage(thing);
     case 'FeatureRecord':
       return buildUrlForFeature(thing);
+    case 'PlanFeatureRecord':
+      return buildUrlForPlanFeature(thing);
     case 'PluginRecord':
       return buildUrlForPlugin(thing);
     case 'ProductUpdateRecord':

@@ -12,6 +12,7 @@ import { defaultInlineRecordComponents } from '~/components/StructuredText/inlin
 import { defaultLinkToRecordComponents } from '~/components/StructuredText/linkToRecords';
 import { cleanDomain } from '~/lib/cleanDomain';
 import { buildUrlForFeature } from '~/lib/datocms/gqlUrlBuilder/feature';
+import { buildUrlForPlanFeature } from '~/lib/datocms/gqlUrlBuilder/planFeature';
 import { buildUrlForPartner } from '~/lib/datocms/gqlUrlBuilder/partner';
 import { readFragment, type FragmentOf } from '~/lib/datocms/graphql';
 import type { Theme } from '~/lib/theme';
@@ -29,11 +30,13 @@ const { title, theme } = Astro.props;
 const story = readFragment(CaseStudyBodyStoryFragment, Astro.props.story);
 
 const tags = story.tags.map((tag) => tag.name.trim()).filter(Boolean);
-const keyFeatures: FactValue[] = story.keyFeatures.flatMap((feature) =>
-  'seoH1' in feature && feature.seoH1
-    ? [{ text: feature.seoH1, href: buildUrlForFeature(feature) }]
-    : [],
-);
+const keyFeatures: FactValue[] = story.keyFeatures.flatMap((feature): FactValue[] => {
+  if ('name' in feature) return [{ text: feature.name, href: buildUrlForPlanFeature(feature) }];
+  if ('seoH1' in feature && feature.seoH1) {
+    return [{ text: feature.seoH1, href: buildUrlForFeature(feature) }];
+  }
+  return [];
+});
 ---
 
 <Section theme={theme} contentClass={styles.content}>

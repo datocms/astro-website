@@ -16,6 +16,8 @@ import { FeatureInline } from '~/components/StructuredText/inlineRecords/Feature
 import { FeatureInlineFragment } from '~/components/StructuredText/inlineRecords/FeatureInline/graphql';
 import { PartnerInline } from '~/components/StructuredText/inlineRecords/PartnerInline';
 import { PartnerInlineFragment } from '~/components/StructuredText/inlineRecords/PartnerInline/graphql';
+import { PlanFeatureInline } from '~/components/StructuredText/inlineRecords/PlanFeatureInline';
+import { PlanFeatureInlineFragment } from '~/components/StructuredText/inlineRecords/PlanFeatureInline/graphql';
 import { PluginInline } from '~/components/StructuredText/inlineRecords/PluginInline';
 import { PluginInlineFragment } from '~/components/StructuredText/inlineRecords/PluginInline/graphql';
 import { ProductComparisonInline } from '~/components/StructuredText/inlineRecords/ProductComparisonInline';
@@ -41,6 +43,7 @@ export const defaultInlineRecordFragments = [
   DocPageInlineFragment,
   FeatureInlineFragment,
   PartnerInlineFragment,
+  PlanFeatureInlineFragment,
   PluginInlineFragment,
   ProductComparisonInlineFragment,
   ShowcaseProjectInlineFragment,
@@ -60,6 +63,7 @@ export const defaultInlineRecordComponents = {
   DocPageRecord: DocPageInline,
   FeatureRecord: FeatureInline,
   PartnerRecord: PartnerInline,
+  PlanFeatureRecord: PlanFeatureInline,
   PluginRecord: PluginInline,
   ProductComparisonRecord: ProductComparisonInline,
   ShowcaseProjectRecord: ShowcaseProjectInline,

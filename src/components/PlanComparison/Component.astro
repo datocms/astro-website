@@ -10,6 +10,7 @@ import type {
   PlanComparisonData,
   PlanValue,
 } from '~/data/pricing';
+import { sitePath } from '~/lib/datocms/gqlUrlBuilder/planFeature';
 import { readFragment, type FragmentOf } from '~/lib/datocms/graphql';
 import checkCircle from '~/svg/icons/check-circle-fill.svg?raw';
 import { PlanComparisonFeatureGroupFragment } from './graphql';
@@ -27,20 +28,6 @@ interface Props extends PlanComparisonData {
  * link to a page with more details.
  */
 type Row = ComparisonRow & { infoText?: { value: unknown }; moreUrl?: string };
-
-/**
- * The CMS keeps full URLs (the field accepts only URLs). A URL of this site
- * becomes a path, thus the link stays on the same host (the draft site too).
- */
-function sitePath(url: string): string {
-  try {
-    const parsed = new URL(url);
-    if (parsed.hostname !== 'www.datocms.com') return url;
-    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
-  } catch {
-    return url;
-  }
-}
 
 const { headline, differencesLabel, columns } = Astro.props;
 
