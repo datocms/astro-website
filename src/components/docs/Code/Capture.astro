@@ -1,0 +1,48 @@
+---
+import {
+  joinTags,
+  markCompiled,
+  pageCodeState,
+  rememberTags,
+  splitTags,
+  tagsOfIsolate,
+} from './blockCache';
+import { storeForPage } from '~/lib/code/pageCache';
+
+/*
+ * Renders a block of Expressive Code (the default slot), and gives its HTML
+ * to the cache (`./blockCache`).
+ */
+type Props = {
+  cacheKey: string;
+  language?: string;
+  /* The block is the first one of the page: it gets the tags. */
+  first: boolean;
+};
+
+const { cacheKey, language, first } = Astro.props;
+const page = pageCodeState(Astro.locals);
+
+let html: string;
+try {
+  const rendered = splitTags(await Astro.slots.render('default'));
+  markCompiled(language);
+  storeForPage(cacheKey, rendered.block);
+
+  let tags = rendered.tags;
+  if (tags) {
+    await rememberTags(tags);
+    page.resolveTags(tags);
+  }
+  // Expressive Code gives the tags to the first block that it renders. When
+  // that block is not this one, it is a different block of the same page.
+  if (first && !tags) tags = tagsOfIsolate() ?? (await page.tags);
+  html = first ? joinTags(rendered.block, tags) : rendered.block;
+} catch (error) {
+  // A block that waits for the tags must not wait forever.
+  page.resolveTags('');
+  throw error;
+}
+---
+
+<Fragment set:html={html} />

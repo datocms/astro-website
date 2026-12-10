@@ -1,5 +1,8 @@
 ---
 import { Code } from 'astro-expressive-code/components';
+import { findForPage } from '~/lib/code/pageCache';
+import { blockKey, findTags, isCompiled, joinTags, pageCodeState } from './blockCache';
+import Capture from './Capture.astro';
 
 type Props = {
   code: string;
@@ -14,31 +17,45 @@ type Props = {
 };
 
 const { theme, code, language, highlightLines, showLineNumbers, frame, wrap } = Astro.props;
+
+// Expressive Code puts its stylesheet and its script in the first block of a
+// page. This line has no `await` before it, thus the blocks get their turn in
+// the order of the page.
+const page = pageCodeState(Astro.locals);
+const first = !page.firstClaimed;
+page.firstClaimed = true;
+
+// The HTML of the block from the cache (`./blockCache`). `theme` is not in
+// the key: it is on the element around the block.
+const cacheKey = await blockKey({ code, language, highlightLines, showLineNumbers, frame, wrap });
+let html = await findForPage<string>(cacheKey, isCompiled(language));
+if (html !== undefined && first) {
+  const tags = await findTags();
+  // With no tags, Expressive Code must render the block: it then gives them.
+  html = tags ? joinTags(html, tags) : undefined;
+}
+
+const Wrapper = theme ? 'set-fancy-data-theme' : Fragment;
 ---
 
-{
-  theme ? (
-    <set-fancy-data-theme data-theme={theme}>
-      <Code
-        code={code}
-        lang={language}
-        mark={highlightLines?.map((line) => line + 1)}
-        showLineNumbers={showLineNumbers}
-        frame={frame}
-        wrap={wrap}
-      />
-    </set-fancy-data-theme>
-  ) : (
-    <Code
-      code={code}
-      lang={language}
-      mark={highlightLines?.map((line) => line + 1)}
-      showLineNumbers={showLineNumbers}
-      frame={frame}
-      wrap={wrap}
-    />
-  )
-}
+<Wrapper data-theme={theme}>
+  {
+    html !== undefined ? (
+      <Fragment set:html={html} />
+    ) : (
+      <Capture cacheKey={cacheKey} language={language} first={first}>
+        <Code
+          code={code}
+          lang={language}
+          mark={highlightLines?.map((line) => line + 1)}
+          showLineNumbers={showLineNumbers}
+          frame={frame}
+          wrap={wrap}
+        />
+      </Capture>
+    )
+  }
+</Wrapper>
 
 <script>
   import { WebComponent } from '~/lib/WebComponent';

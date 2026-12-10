@@ -48,6 +48,8 @@ const tokenRolesPlugin = definePlugin({
   },
 });
 
+// The HTML of the code blocks is in a cache in KV. A hash of this file is part
+// of the keys (src/lib/code/versions.ts): a change here gives new keys.
 export default defineEcConfig({
   themes: ['catppuccin-latte', 'catppuccin-frappe'],
   plugins: [pluginLineNumbers(), tokenRolesPlugin],

@@ -3,6 +3,7 @@ import rehypeExpressiveCode from 'rehype-expressive-code';
 import remarkDirective from 'remark-directive';
 import striptags from 'striptags';
 import expressiveCodeConfig from '~~/ec.config.mjs';
+import { cachedMarkdown } from '~/lib/code/markdownCache';
 import { remarkTabs } from './remarkPlugins';
 import { autolinkHeadings } from '~/components/HeadingAnchor/autolinkHeadings';
 import { callouts, figureAroundCodeBlocks, scrollBoxAroundTables } from './rehypePlugins';
@@ -24,19 +25,25 @@ export const config: AstroMarkdownOptions = {
 
 const processorPromise = createMarkdownProcessor(config);
 
+// The HTML of a text. A text with code blocks comes from the cache of the
+// page (`~/lib/code/markdownCache`).
+function render(content: string) {
+  return cachedMarkdown('docs', content, async () => {
+    const processor = await processorPromise;
+    return (await processor.render(content)).code;
+  });
+}
+
 export async function markdown(content: string) {
-  const processor = await processorPromise;
-  const result = await processor.render(content);
-  return new HTMLString(result.code);
+  return new HTMLString(await render(content));
 }
 
 export async function inlineMarkdown(content: string) {
-  const processor = await processorPromise;
-  const result = await processor.render(content);
+  const code = await render(content);
   return new HTMLString(
-    result.code.indexOf('<p>') === 0 && result.code.indexOf('</p>') === result.code.length - 4
-      ? result.code.slice(3, -4)
-      : result.code,
+    code.indexOf('<p>') === 0 && code.indexOf('</p>') === code.length - 4
+      ? code.slice(3, -4)
+      : code,
   );
 }
 

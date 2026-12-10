@@ -5,6 +5,7 @@ import { sequence } from 'astro:middleware';
 import { parse } from 'node-html-parser';
 // Not from the barrel: see the note in the file.
 import { drawPixelEmojis } from './components/PixelEmoji/html';
+import { withPageCache } from './lib/code/pageCache';
 import { baseUrl, isDraftModeEnabled } from './lib/draftMode';
 import { IMAGE_ENDPOINT_ROUTE_PATTERN, sandboxImageEndpointResponse } from './lib/imageEndpoint';
 import { convertHtmlToMarkdown } from './lib/llmtxt';
@@ -107,6 +108,22 @@ export const cacheTags: MiddlewareHandler = async (context, next) => {
   }
 
   return response;
+};
+
+/*
+ * The cache of the highlighted code of a page (`~/lib/code/pageCache`). The
+ * render of the page runs with the state of the cache. This step is before
+ * `cacheTags` in the sequence, and `cacheTags` reads the full body: thus the
+ * render is complete when `next()` returns, and the cache can write to KV.
+ */
+export const codeCache: MiddlewareHandler = (context, next) => {
+  if (context.request.method !== 'GET') return next();
+
+  return withPageCache(context.url.pathname, async (flush) => {
+    const response = await next();
+    await flush();
+    return response;
+  });
 };
 
 /*
@@ -395,6 +412,7 @@ export const propagateToken: MiddlewareHandler = async (context, next) => {
 export const onRequest = sequence(
   rollbar,
   noindex,
+  codeCache,
   cacheTags,
   pixelEmojis,
   wellKnown,

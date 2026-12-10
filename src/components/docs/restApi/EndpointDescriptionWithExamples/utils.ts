@@ -8,6 +8,7 @@ import type { ContainerDirective, LeafDirective, TextDirective } from 'mdast-uti
 import { parse, type HTMLElement } from 'node-html-parser';
 import remarkDirective from 'remark-directive';
 import { config as baseConfig } from '~/components/docs/Markdown/utils';
+import { cachedMarkdown } from '~/lib/code/markdownCache';
 import { invariant } from '~/lib/invariant';
 
 type AnyDirective = TextDirective | LeafDirective | ContainerDirective;
@@ -103,9 +104,13 @@ const processorPromise = createMarkdownProcessor({
   remarkPlugins: [remarkDirective, findExamplesInHyperschema],
 });
 
+// A text with code blocks comes from the cache of the page
+// (`~/lib/code/markdownCache`).
 export async function markdownWithExamples(content: string) {
-  const processor = await processorPromise;
-  return (await processor.render(content)).code;
+  return cachedMarkdown('examples', content, async () => {
+    const processor = await processorPromise;
+    return (await processor.render(content)).code;
+  });
 }
 
 type ParsedItem =

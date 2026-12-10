@@ -7,6 +7,8 @@ declare namespace App {
   interface Locals {
     // The cache tags of the response (see `~/lib/surrogateKeys`).
     cacheTags?: Set<string>;
+    // The code blocks of the docs on the page (`~/components/docs/Code`).
+    docsCode?: import('~/components/docs/Code/blockCache').PageCodeState;
   }
 }
 

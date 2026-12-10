@@ -3,6 +3,7 @@ import rehypeExpressiveCode from 'rehype-expressive-code';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
 import expressiveCodeConfig from '~~/ec.config.mjs';
+import { cachedMarkdown } from '~/lib/code/markdownCache';
 import { autolinkHeadings } from '~/components/HeadingAnchor/autolinkHeadings';
 import { callouts, figureAroundCodeBlocks, scrollBoxAroundTables } from './rehypePlugins';
 
@@ -35,15 +36,19 @@ const untrustedProcessorPromise = createMarkdownProcessor({
   rehypePlugins: [rehypeRaw, rehypeSanitize, ...(config.rehypePlugins ?? [])],
 });
 
+// A text with code blocks comes from the cache of the page
+// (`~/lib/code/markdownCache`).
 export async function markdownToHtml(content: string): Promise<string> {
-  const processor = await processorPromise;
-  const result = await processor.render(content);
-  return result.code;
+  return cachedMarkdown('site', content, async () => {
+    const processor = await processorPromise;
+    return (await processor.render(content)).code;
+  });
 }
 
 /** Like markdownToHtml, for a text that we did not write: the unsafe HTML goes. */
 export async function untrustedMarkdownToHtml(content: string): Promise<string> {
-  const processor = await untrustedProcessorPromise;
-  const result = await processor.render(content);
-  return result.code;
+  return cachedMarkdown('untrusted', content, async () => {
+    const processor = await untrustedProcessorPromise;
+    return (await processor.render(content)).code;
+  });
 }
