@@ -1,6 +1,5 @@
 import { defaultInlineRecordFragments } from '~/components/StructuredText/inlineRecords';
 import { defaultLinkToRecordFragments } from '~/components/StructuredText/linkToRecords';
-import { TagFragment } from '~/lib/datocms/commonFragments';
 import { graphql } from '~/lib/datocms/graphql';
 import { EpisodeFragment } from './[chapterSlug]/[episodeSlug]/_graphql';
 
@@ -67,15 +66,10 @@ export const ChapterFragment = graphql(
 export const query = graphql(
   /* GraphQL */ `
     query UserGuidesHome {
-      page: userGuidesHome {
-        _seoMetaTags {
-          ...TagFragment
-        }
-      }
       chapters: allUserGuidesChapters(orderBy: position_ASC) {
         ...ChapterFragment
       }
     }
   `,
-  [TagFragment, ChapterFragment],
+  [ChapterFragment],
 );

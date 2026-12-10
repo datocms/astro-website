@@ -1,6 +1,5 @@
 import { ProductUpdateListFragment } from '~/components/ProductUpdateList';
 import * as productUpdates from '~/data/product-updates';
-import { TagFragment } from '~/lib/datocms/commonFragments';
 import { executeQueryOutsideAstro } from '~/lib/datocms/executeQuery';
 import { graphql } from '~/lib/datocms/graphql';
 import type { BuildSitemapUrlsFn } from '~/pages/sitemap.xml';
@@ -9,11 +8,6 @@ import type { BuildSitemapUrlsFn } from '~/pages/sitemap.xml';
 export const pageQuery = graphql(
   /* GraphQL */ `
     query ProductUpdatesPage($first: IntType!, $skip: IntType!) {
-      changelog {
-        seo: _seoMetaTags {
-          ...TagFragment
-        }
-      }
       entries: allChangelogEntries(
         first: $first
         skip: $skip
@@ -26,7 +20,7 @@ export const pageQuery = graphql(
       }
     }
   `,
-  [TagFragment, ProductUpdateListFragment],
+  [ProductUpdateListFragment],
 );
 
 export const buildSitemapUrls: BuildSitemapUrlsFn = async (executeQueryOptions) => {

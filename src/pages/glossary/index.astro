@@ -17,14 +17,22 @@ import { linkLabel } from '~/lib/datocms/gqlUrlBuilder/labels';
 import { baseUrl } from '~/lib/draftMode';
 import { mainEntityRefs } from '~/lib/jsonLd';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import { slugify } from '~/lib/slugify';
 import { query } from './_graphql';
 import s from './_style.module.css';
 import { heroCard } from '~/lib/ogCards';
 
-const { entries, page } = await executeQuery(Astro, query);
+const { entries } = await executeQuery(Astro, query);
 
-if (!page || entries.length === 0) {
+// The SEO tags of the page. The title gets the suffix of the site.
+const seo = overrideSeo(
+  [],
+  seoTitle('DatoCMS Glossary'),
+  seoDescription('Comprehensive glossary of terms related to Headless CMS and DatoCMS'),
+);
+
+if (entries.length === 0) {
   avoidAstroTypeCheckBug(notFoundResponse);
   return notFoundResponse();
 }
@@ -68,7 +76,7 @@ const definedTermSet = {
 <Layout
   ogCard={heroCard({ headline: 'DatoCMS', subheadline: 'Glossary' }, 'orange')}
   theme="orange"
-  seo={page.seo}
+  seo={seo}
   headerVariant="accent"
 >
   <Fragment slot="head">

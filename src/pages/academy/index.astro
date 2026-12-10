@@ -6,13 +6,23 @@ import { Section } from '~/components/Section';
 import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import { query } from './_graphql';
 import s from './_style.module.css';
 import { heroCard } from '~/lib/ogCards';
 
-const { courses, page } = await executeQuery(Astro, query);
+const { courses } = await executeQuery(Astro, query);
 
-if (!page || courses.length === 0) {
+// The SEO tags of the page. The title gets the suffix of the site.
+const seo = overrideSeo(
+  [],
+  seoTitle('DatoCMS Academy'),
+  seoDescription(
+    'Browse the DatoCMS Academy for a deep dive into the concepts around Headless CMS to get up to speed with headless content management',
+  ),
+);
+
+if (courses.length === 0) {
   avoidAstroTypeCheckBug(notFoundResponse);
   return notFoundResponse();
 }
@@ -26,7 +36,7 @@ const listed = courses.filter((course) => course.chapters.length > 0);
     wordmark: true,
   }}
   theme="orange"
-  seo={page.seo}
+  seo={seo}
   headerVariant="page"
 >
   <Hero

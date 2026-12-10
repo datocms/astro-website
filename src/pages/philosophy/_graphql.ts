@@ -1,6 +1,5 @@
 import { HeroTeamMemberFragment } from '~/components/Hero';
 import { QuoteReviewFragment } from '~/components/Quote';
-import { TagFragment } from '~/lib/datocms/commonFragments';
 import { graphql } from '~/lib/datocms/graphql';
 
 /*
@@ -11,11 +10,6 @@ import { graphql } from '~/lib/datocms/graphql';
 export const query = graphql(
   /* GraphQL */ `
     query Philosophy {
-      page: aboutPage {
-        _seoMetaTags {
-          ...TagFragment
-        }
-      }
       members: allTeamMembers {
         ...HeroTeamMemberFragment
       }
@@ -25,5 +19,5 @@ export const query = graphql(
       }
     }
   `,
-  [TagFragment, HeroTeamMemberFragment, QuoteReviewFragment],
+  [HeroTeamMemberFragment, QuoteReviewFragment],
 );

@@ -2,7 +2,6 @@ import { CaseStudyGridStoryFragment } from '~/components/CaseStudyGrid';
 import { QuotePartnerTestimonialFragment } from '~/components/Quote';
 import { StatsNumberFragment } from '~/components/Stats';
 import { TextWithImageStoryFragment } from '~/components/TextWithImage';
-import { TagFragment } from '~/lib/datocms/commonFragments';
 import { SuccessStoryUrlFragment } from '~/lib/datocms/gqlUrlBuilder/successStory';
 import { graphql } from '~/lib/datocms/graphql';
 
@@ -11,9 +10,6 @@ export const query = graphql(
   /* GraphQL */ `
     query SuccessStoriesIndex {
       page: successStoriesIndex {
-        seo: _seoMetaTags {
-          ...TagFragment
-        }
         highlight {
           id
           numbers {
@@ -34,7 +30,6 @@ export const query = graphql(
     }
   `,
   [
-    TagFragment,
     StatsNumberFragment,
     TextWithImageStoryFragment,
     SuccessStoryUrlFragment,

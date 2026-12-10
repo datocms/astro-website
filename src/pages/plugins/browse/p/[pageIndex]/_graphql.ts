@@ -1,7 +1,6 @@
 import { range } from 'lodash-es';
 import { PluginCardFragment } from '~/components/PluginCard';
 import { ResponsiveImageFragment } from '~/components/ResponsiveImage/graphql';
-import { TagFragment } from '~/lib/datocms/commonFragments';
 import { executeQueryOutsideAstro } from '~/lib/datocms/executeQuery';
 import { graphql } from '~/lib/datocms/graphql';
 import type { BuildSitemapUrlsFn } from '~/pages/sitemap.xml';
@@ -20,12 +19,6 @@ export const query = graphql(
         count
       }
 
-      pluginsPage {
-        seo: _seoMetaTags {
-          ...TagFragment
-        }
-      }
-
       plugins: allPlugins(
         first: $limit
         skip: $offset
@@ -36,7 +29,7 @@ export const query = graphql(
       }
     }
   `,
-  [TagFragment, ResponsiveImageFragment, PluginCardFragment],
+  [ResponsiveImageFragment, PluginCardFragment],
 );
 
 export const officialAuthorsQuery = graphql(/* GraphQL */ `

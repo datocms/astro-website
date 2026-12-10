@@ -1,6 +1,5 @@
 import { FaqQuestionFragment } from '~/components/Faq';
 import { PlanComparisonFeatureGroupFragment } from '~/components/PlanComparison';
-import { TagFragment } from '~/lib/datocms/commonFragments';
 import { graphql } from '~/lib/datocms/graphql';
 
 export const HintFragment = graphql(/* GraphQL */ `
@@ -15,11 +14,6 @@ export const HintFragment = graphql(/* GraphQL */ `
 export const query = graphql(
   /* GraphQL */ `
     query Pricing {
-      page: pricingPage {
-        seo: _seoMetaTags {
-          ...TagFragment
-        }
-      }
       faqs: allFaqs {
         ...FaqQuestionFragment
       }
@@ -31,5 +25,5 @@ export const query = graphql(
       }
     }
   `,
-  [TagFragment, HintFragment, FaqQuestionFragment, PlanComparisonFeatureGroupFragment],
+  [HintFragment, FaqQuestionFragment, PlanComparisonFeatureGroupFragment],
 );

@@ -1,7 +1,7 @@
 ---
 // The home page. The copy of the sections comes from
-// src/data/home.ts. The SEO, the changelog entries, the case studies and
-// the region counts of the partners come from the CMS.
+// src/data/home.ts, with the SEO. The changelog entries, the case studies
+// and the region counts of the partners come from the CMS.
 import { CaseStudies } from '~/components/CaseStudies';
 import { CodeSnippetPreview } from '~/components/CodeSnippetPreview';
 import { Community } from '~/components/Community';
@@ -18,7 +18,7 @@ import { UserExperience } from '~/components/UserExperience';
 import * as home from '~/data/home';
 import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
-import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 // One 16:9 window for the four pillars, with a different screen for each
 // row. The edges of the section cut the window at the right and at the
 // bottom. The pointer on a row changes the theme and the screen.
@@ -28,19 +28,15 @@ import { heroCard } from '~/lib/ogCards';
 // The CSS of the scenes of this page only (sceneKitCss in astro.config.ts).
 import '@datocms/product-scenes/product-scenes.css';
 
-const { page, productUpdates, successStories, partners } = await executeQuery(Astro, query);
+const { productUpdates, successStories, partners } = await executeQuery(Astro, query);
 
-if (!page) {
-  avoidAstroTypeCheckBug(notFoundResponse);
-  return notFoundResponse();
-}
+const seo = overrideSeo([], seoTitle(home.seo.title), seoDescription(home.seo.description));
 ---
 
 <Layout
   ogCard={heroCard(home.homeHero, home.homeHero.theme, 'editor')}
   theme={home.homeHero.theme}
-  seo={page.seo}
-  seoAnalysis={page.yoastAnalysis}
+  seo={seo}
 >
   <HomeHero {...home.homeHero} />
   <UserExperience {...home.userExperience} />

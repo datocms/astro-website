@@ -1,14 +1,10 @@
 import { PluginCardFragment } from '~/components/PluginCard';
-import { TagFragment } from '~/lib/datocms/commonFragments';
 import { graphql } from '~/lib/datocms/graphql';
 
 export const query = graphql(
   /* GraphQL */ `
     query Enterprise {
       page: pluginsPage {
-        seo: _seoMetaTags {
-          ...TagFragment
-        }
         highlighted {
           ...PluginCardFragment
         }
@@ -47,7 +43,7 @@ export const query = graphql(
       }
     }
   `,
-  [TagFragment, PluginCardFragment],
+  [PluginCardFragment],
 );
 
 export const officialPluginsQuery = graphql(

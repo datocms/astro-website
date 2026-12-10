@@ -7,13 +7,6 @@ import { FeatureUrlFragment } from '~/lib/datocms/gqlUrlBuilder/feature';
 export const query = graphql(
   /* GraphQL */ `
     query Glossary {
-      page: glossaryPage {
-        seo: _seoMetaTags {
-          tag
-          attributes
-          content
-        }
-      }
       entries: allGlossaryEntries(orderBy: title_ASC, first: 500) {
         id
         title

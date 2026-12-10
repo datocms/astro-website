@@ -16,6 +16,13 @@ import { clientLogos as c } from '~/data/clientLogos';
  */
 export const homeTheme: Theme = 'orange';
 
+// The SEO tags of the home page. The title gets the suffix of the site.
+export const seo = {
+  title: 'The headless CMS that your team will love',
+  description:
+    'The content platform for projects of any size, built around the needs of all team members. Simply put, the most user-friendly and performant headless CMS.',
+};
+
 export interface HeroData {
   label?: string;
   /** The strong run of the h1. */

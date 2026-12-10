@@ -3,6 +3,12 @@ import type { ButtonData } from '~/components/Button';
 import type { StatementData } from '~/components/Statement';
 import type { CaseStudiesData, CtaBannerData, HeroData } from '~/data/home';
 
+// The SEO tags of the page. The title gets the suffix of the site.
+export const seo = {
+  title: 'DatoCMS Success Stories',
+  description: 'Look at how our customers and partners are building with DatoCMS in the wild!',
+};
+
 export const hero: HeroData = {
   label: 'Case studies',
   headline: 'Cream of the crop.',

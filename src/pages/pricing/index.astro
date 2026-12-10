@@ -22,13 +22,16 @@ import { canonicalUrl, webPageId } from '~/lib/jsonLd';
 import { executeQuery } from '~/lib/datocms/executeQuery';
 import { readFragment } from '~/lib/datocms/graphql';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import { fetchPerOwnerPricingPlans } from '~/lib/pricing/perOwnerPricingPlans';
 import { query } from './_graphql';
 import FreeLimitsDialog from './_sub/FreeLimitsDialog.astro';
 import { freeLimitRows, limitCategories } from './_sub/limits';
 import { heroCard } from '~/lib/ogCards';
 
-const { page, faqs, planFeatureGroups, hints } = await executeQuery(Astro, query);
+const { faqs, planFeatureGroups, hints } = await executeQuery(Astro, query);
+
+const seo = overrideSeo([], seoTitle(pricing.seo.title), seoDescription(pricing.seo.description));
 
 // The cheapest plan is the Free plan, the next one is the Professional plan.
 const [freePlan, proPlan] = sortBy(
@@ -36,7 +39,7 @@ const [freePlan, proPlan] = sortBy(
   'attributes.monthly_price',
 );
 
-if (!page || !freePlan || !proPlan) {
+if (!freePlan || !proPlan) {
   avoidAstroTypeCheckBug(notFoundResponse);
   return notFoundResponse();
 }
@@ -67,12 +70,7 @@ const jsonLd: WithContext<FAQPage> | null =
     : null;
 ---
 
-<Layout
-  ogCard={heroCard(pricing.hero, 'purple')}
-  theme="purple"
-  seo={page.seo}
-  headerVariant="page"
->
+<Layout ogCard={heroCard(pricing.hero, 'purple')} theme="purple" seo={seo} headerVariant="page">
   {jsonLd && <JsonLd slot="head" data={jsonLd} />}
   <meta slot="head" name="datocms-md-title" content="DatoCMS Pricing" />
 

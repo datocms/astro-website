@@ -2,6 +2,13 @@ import type { CtaBannerData, HeroData } from '~/data/home';
 import { dashboardUrl } from '~/lib/datocms/dashboardUrl';
 import type { Theme } from '~/lib/theme';
 
+// The SEO tags of the page. The title gets the suffix of the site.
+export const seo = {
+  title: 'About us',
+  description:
+    'The mission of our Team is to help you build projects on DatoCMS your team will love.',
+};
+
 interface Principle {
   title: string;
   text: string;

@@ -1,4 +1,3 @@
-import { TagFragment } from '~/lib/datocms/commonFragments';
 import { CourseCellFragment } from '~/components/CourseCell';
 import { AcademyCourseUrlFragment } from '~/lib/datocms/gqlUrlBuilder/academyCourse';
 import { graphql } from '~/lib/datocms/graphql';
@@ -6,11 +5,6 @@ import { graphql } from '~/lib/datocms/graphql';
 export const query = graphql(
   /* GraphQL */ `
     query AcademyIndex {
-      page: academyPage {
-        seo: _seoMetaTags {
-          ...TagFragment
-        }
-      }
       courses: allAcademyCourses(orderBy: position_ASC) {
         id
         chapters {
@@ -21,5 +15,5 @@ export const query = graphql(
       }
     }
   `,
-  [CourseCellFragment, AcademyCourseUrlFragment, TagFragment],
+  [CourseCellFragment, AcademyCourseUrlFragment],
 );

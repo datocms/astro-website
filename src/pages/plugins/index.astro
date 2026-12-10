@@ -6,10 +6,11 @@ import { CardCarousel } from '~/components/CardCarousel';
 import { DraftModeQueryListener } from '~/components/DraftModeQueryListener';
 import { Hero } from '~/components/Hero';
 import { PluginCard } from '~/components/PluginCard';
-import { groups, hero } from '~/data/plugins';
+import { groups, hero, seo as pluginsSeo } from '~/data/plugins';
 import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import SearchBox from './_SearchBox.astro';
 import Group from './_Group.astro';
 import { officialPluginsQuery, query } from './_graphql';
@@ -26,6 +27,8 @@ if (!page || popular.length === 0 || latest.length === 0 || collections.length =
   return notFoundResponse();
 }
 
+const seo = overrideSeo([], seoTitle(pluginsSeo.title), seoDescription(pluginsSeo.description));
+
 // The official group shows the official plugins that are not in the most
 // popular group. The count is of all the official plugins.
 const { official, officialMeta } = await executeQuery(Astro, officialPluginsQuery, {
@@ -36,7 +39,7 @@ const { official, officialMeta } = await executeQuery(Astro, officialPluginsQuer
 });
 ---
 
-<Layout ogCard={heroCard(hero, 'blue')} theme="blue" seo={page.seo} headerVariant="accent">
+<Layout ogCard={heroCard(hero, 'blue')} theme="blue" seo={seo} headerVariant="accent">
   <Hero variant="accent" {...hero}>
     <Fragment slot="intro">
       <p>{hero.intro}</p>

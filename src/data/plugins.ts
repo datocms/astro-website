@@ -3,6 +3,14 @@
  * results) and the page of one plugin. The plugins come from the CMS.
  */
 
+// The SEO tags of the index and of the list of all plugins. The title gets
+// the suffix of the site.
+export const seo = {
+  title: 'Plugins to level up your DatoCMS game',
+  description:
+    'Add new features to your headless CMS with plugins from our community of more than 2,500 developers and designers.',
+};
+
 export const hero = {
   headline: 'Plugins',
   intro:

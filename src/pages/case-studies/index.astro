@@ -12,6 +12,7 @@ import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
 import { buildUrlForSuccessStory } from '~/lib/datocms/gqlUrlBuilder/successStory';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import { query } from './_graphql';
 import { heroCard } from '~/lib/ogCards';
 
@@ -23,12 +24,13 @@ if (!page || stories.length === 0) {
 }
 
 const { highlight } = page;
+const seo = overrideSeo([], seoTitle(cs.seo.title), seoDescription(cs.seo.description));
 const others = stories.filter((story) => story.id !== highlight.id);
 const topStories = others.slice(0, 4);
 const moreStories = others.slice(4);
 ---
 
-<Layout ogCard={heroCard(cs.hero, 'orange')} theme="orange" seo={page.seo} headerVariant="page">
+<Layout ogCard={heroCard(cs.hero, 'orange')} theme="orange" seo={seo} headerVariant="page">
   <Hero {...cs.hero} variant="page" typewriter />
   <TextWithImage
     story={highlight}

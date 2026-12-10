@@ -1,6 +1,6 @@
 ---
 // The Philosophy page. The copy comes from
-// src/data/philosophy.ts. The SEO, the team row of the hero and the
+// src/data/philosophy.ts, with the SEO. The team row of the hero and the
 // quote between the principles come from the CMS.
 import { DraftModeQueryListener } from '~/components/DraftModeQueryListener';
 import { Hero } from '~/components/Hero';
@@ -10,16 +10,17 @@ import { Quote } from '~/components/Quote';
 import * as philosophy from '~/data/philosophy';
 import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
-import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import { query } from './_graphql';
 import { heroCard } from '~/lib/ogCards';
 
-const { page, members, review } = await executeQuery(Astro, query);
+const { members, review } = await executeQuery(Astro, query);
 
-if (!page) {
-  avoidAstroTypeCheckBug(notFoundResponse);
-  return notFoundResponse();
-}
+const seo = overrideSeo(
+  [],
+  seoTitle(philosophy.seo.title),
+  seoDescription(philosophy.seo.description),
+);
 ---
 
 {
@@ -27,12 +28,7 @@ if (!page) {
   The quote goes between principles 04 and 05.
 */
 }
-<Layout
-  ogCard={heroCard(philosophy.hero, 'green')}
-  theme="green"
-  seo={page._seoMetaTags}
-  headerVariant="accent"
->
+<Layout ogCard={heroCard(philosophy.hero, 'green')} theme="green" seo={seo} headerVariant="accent">
   <Hero {...philosophy.hero} team={members} variant="accent" typewriter teamId="the-team" />
   <Principles principles={philosophy.principles.principles.slice(0, 4)} />
   <Quote quote={review} variant="split" hand="ok-reach" theme="yellow" />

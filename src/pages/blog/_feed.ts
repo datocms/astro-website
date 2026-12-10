@@ -9,6 +9,13 @@ import { heroCard } from '~/lib/ogCards';
 import type { OgCardData } from '~/lib/ogCardUrl';
 import type { BuildSitemapUrlsFn } from '~/pages/sitemap.xml';
 
+/** The SEO texts of the index of the blog. */
+const blogIndex = {
+  title: 'DatoCMS Blog',
+  description:
+    'The DatoCMS official blog where we document our progress, announce product updates and talk about topics such as digital publishing, content strategy, and software development.',
+};
+
 /** The SEO texts of the index of the casual chats. */
 const chatsIndex = {
   title: 'Customer Chats',
@@ -43,20 +50,10 @@ export const chatsQuery = graphql(
   [ChatCardFragment],
 );
 
-/** The SEO of the index pages, and the categories for the links above the grid. */
+/** The categories: their SEO, and the links above the grid. */
 export const feedPageQuery = graphql(
   /* GraphQL */ `
     query BlogFeedPage {
-      blog {
-        seo: _seoMetaTags {
-          ...TagFragment
-        }
-      }
-      customerStoriesIndex {
-        seo: _seoMetaTags {
-          ...TagFragment
-        }
-      }
       categories: allBlogPostCategories(first: 100, orderBy: position_ASC) {
         id
         name
@@ -129,11 +126,7 @@ export function totalPages(count: number) {
  * when the category does not exist or the feed has no cards.
  */
 export async function loadFeedPage(Astro: AstroGlobal, page: number, filter: FeedFilter) {
-  const {
-    blog: blogPage,
-    customerStoriesIndex,
-    categories,
-  } = await executeQuery(Astro, feedPageQuery);
+  const { categories } = await executeQuery(Astro, feedPageQuery);
 
   const category =
     filter.kind === 'category' ? categories.find((c) => c.slug === filter.slug) : undefined;
@@ -164,14 +157,10 @@ export async function loadFeedPage(Astro: AstroGlobal, page: number, filter: Fee
 
   const seo =
     filter.kind === 'chats'
-      ? overrideSeo(
-          customerStoriesIndex?.seo ?? [],
-          seoTitle(chatsIndex.title),
-          seoDescription(chatsIndex.description),
-        )
+      ? overrideSeo([], seoTitle(chatsIndex.title), seoDescription(chatsIndex.description))
       : filter.kind === 'category'
         ? category!.seo
-        : blogPage?.seo;
+        : overrideSeo([], seoTitle(blogIndex.title), seoDescription(blogIndex.description));
 
   // The card of the index: the chats, a category, or the blog.
   const ogCard: OgCardData =

@@ -4,6 +4,7 @@ import { Search } from '~/components/docs/Search';
 import { BaseLayout } from '~/layouts/docs/BaseLayout';
 import { executeQuery } from '~/lib/datocms/executeQuery';
 import { notFoundResponse, avoidAstroTypeCheckBug } from '~/lib/notFoundResponse';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import { query } from './_graphql';
 import s from './_style.module.css';
 import { ApisSection } from './_sub/ApisSection';
@@ -20,13 +21,18 @@ if (!page) {
   avoidAstroTypeCheckBug(notFoundResponse);
   return notFoundResponse();
 }
+
+// The SEO tags of the page. The title gets the suffix of the site.
+const seo = overrideSeo(
+  [],
+  seoTitle('DatoCMS Documentation'),
+  seoDescription(
+    'DatoCMS is the headless CMS that gets out of the way, so you can bring projects to life quickly and without unnecessary complexity.',
+  ),
+);
 ---
 
-<BaseLayout
-  ogCard={heroCard({ headline: 'DatoCMS Developer Docs' }, 'docs')}
-  seo={page._seoMetaTags}
-  hideFooter
->
+<BaseLayout ogCard={heroCard({ headline: 'DatoCMS Developer Docs' }, 'docs')} seo={seo} hideFooter>
   <Fragment slot="sidebar">
     <HomeSidebar />
   </Fragment>

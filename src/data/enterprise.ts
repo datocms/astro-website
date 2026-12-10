@@ -1,5 +1,5 @@
-// The data of /enterprise-headless-cms. The CMS does not hold it. The SEO,
-// the H1 label and the three quotes come from the CMS. The marks of
+// The data of /enterprise-headless-cms. The CMS does not hold it. The
+// three quotes come from the CMS. The marks of
 // InlineText (`**bold**`, `[text](/url)`) work in the long texts.
 // The pictures of the chapters tell one story: Northwind Group, a company
 // with twelve brands (src/scenes/Enterprise/story.ts).
@@ -19,8 +19,16 @@ const docs = (label: string, href: string): ButtonData => ({
   variant: 'soft',
 });
 
+// The SEO tags of the page. The title gets the suffix of the site.
+export const seo = {
+  title: 'Best Headless CMS for Enterprise',
+  description:
+    'DatoCMS provides dedicated onboarding service, premium technical support, private cloud, custom SLAs to gain the assurance your enterprise needs.',
+};
+
 // The line of the hero.
 export const hero: HeroData & { subtitle: string; logosLabel: string } = {
+  label: 'Enterprise Headless CMS',
   headline: 'Big teams, bigger brands, one CMS.',
   subheadline: 'A piece for your peace of mind.',
   face: 'serious',

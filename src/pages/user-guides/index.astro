@@ -10,18 +10,22 @@ import { defaultLinkToRecordComponents } from '~/components/StructuredText/linkT
 import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
 import { readFragment } from '~/lib/datocms/graphql';
-import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import Chapter from './_Chapter.astro';
 import WelcomeVideo from './_WelcomeVideo.astro';
 import { ChapterFragment, query } from './_graphql';
 import { heroCard } from '~/lib/ogCards';
 
-const { page, chapters } = await executeQuery(Astro, query);
+const { chapters } = await executeQuery(Astro, query);
 
-if (!page) {
-  avoidAstroTypeCheckBug(notFoundResponse);
-  return notFoundResponse();
-}
+// The SEO tags of the page. The title gets the suffix of the site.
+const seo = overrideSeo(
+  [],
+  seoTitle('How to DatoCMS'),
+  seoDescription(
+    'A collection of casual walkthrough videos for editors and content creators to become a DatoCMS expert.',
+  ),
+);
 
 // A first chapter with one episode is the welcome of the series: the hero
 // shows its introduction and its video, and the numbers of the chapters
@@ -34,7 +38,7 @@ const numbered = welcome ? chapters.slice(1) : chapters;
 <Layout
   ogCard={heroCard({ headline: 'User Guides' }, 'orange')}
   theme="orange"
-  seo={page._seoMetaTags}
+  seo={seo}
   headerVariant="accent"
 >
   {

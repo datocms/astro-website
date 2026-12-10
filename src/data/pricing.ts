@@ -6,6 +6,12 @@ import type { CtaBannerData, HeroData } from '~/data/home';
 import { clientLogos as c } from '~/data/clientLogos';
 import { dashboardUrl } from '~/lib/datocms/dashboardUrl';
 
+// The SEO tags of the page. The title gets the suffix of the site.
+export const seo = {
+  title: 'Pricing',
+  description: 'Discover the different pricing plans of our headless CMS',
+};
+
 /** The plan change in the dashboard: it buys the Professional plan. */
 const purchaseHref = dashboardUrl(
   '/personal-account/plan-billing/change?plan_id=899&utm_source=datocms&utm_medium=website&utm_campaign=pricing',

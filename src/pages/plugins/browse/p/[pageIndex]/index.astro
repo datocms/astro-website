@@ -12,11 +12,11 @@ import { Pagination } from '~/components/Pagination';
 import { PluginCard, type PluginCardFragment } from '~/components/PluginCard';
 import { Section } from '~/components/Section';
 import { indexes } from '~/data/breadcrumbs';
-import { browse } from '~/data/plugins';
+import { browse, seo as pluginsSeo } from '~/data/plugins';
 import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
 import type { FragmentOf } from '~/lib/datocms/graphql';
-import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
+import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
 import { readPageIndex, redirectToFirstPage } from '~/lib/pageIndex';
 import SearchBox from '../../../_SearchBox.astro';
 import ViewAll from '../../../_ViewAll.astro';
@@ -45,7 +45,7 @@ const variables = {
   authorFilter,
   orderBy: [sort === 'latest' ? ('_createdAt_DESC' as const) : ('installs_DESC' as const)],
 };
-const { pluginsPage, ...staticResults } = await executeQuery(Astro, query, {
+const staticResults = await executeQuery(Astro, query, {
   variables,
 });
 
@@ -79,10 +79,7 @@ const [plugins, totalEntries] =
     ? await fetchSearchResults(searchText, pageIndex - 1)
     : [staticResults.plugins, staticResults._allPluginsMeta.count];
 
-if (!pluginsPage) {
-  avoidAstroTypeCheckBug(notFoundResponse);
-  return notFoundResponse();
-}
+const seo = overrideSeo([], seoTitle(pluginsSeo.title), seoDescription(pluginsSeo.description));
 
 // A page past the last one goes to page 1, with the same search and filters.
 // A list with no plugins has only page 1: it shows the message and the
@@ -120,7 +117,7 @@ const trail =
     : [indexes.plugins];
 ---
 
-<Layout ogCard={heroCard(hero, 'blue')} theme="blue" seo={pluginsPage.seo} headerVariant="accent">
+<Layout ogCard={heroCard(hero, 'blue')} theme="blue" seo={seo} headerVariant="accent">
   <Hero variant="accent" {...hero}>
     <BreadcrumbLabel slot="label" trail={trail} />
     <Fragment slot="intro">
