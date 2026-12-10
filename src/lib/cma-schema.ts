@@ -2177,6 +2177,9 @@ export type TechPartner = ItemTypeDefinition<
     locations: {
       type: 'links';
     };
+    position: {
+      type: 'integer';
+    };
   }
 >;
 export const TechPartner = {
