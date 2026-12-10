@@ -14,10 +14,25 @@ import { render as toHtml, renderNodeRule } from 'datocms-structured-text-to-htm
 import { render as toPlainText } from 'datocms-structured-text-to-plain-text';
 import { isDocument, isItemLink, isLink, isParagraph } from 'datocms-structured-text-utils';
 import { CopyPromptButtonFragment } from '~/components/StructuredText/blocks/CopyPromptButton/graphql';
-import { defaultInlineRecordFragments } from '~/components/StructuredText/inlineRecords';
+import { buildUrlFromGql } from '~/lib/datocms/gqlUrlBuilder';
+import { AcademyChapterUrlFragment } from '~/lib/datocms/gqlUrlBuilder/academyChapter';
+import { AcademyCourseUrlFragment } from '~/lib/datocms/gqlUrlBuilder/academyCourse';
+import { BlogPostUrlFragment } from '~/lib/datocms/gqlUrlBuilder/blogPost';
+import { ChangelogEntryUrlFragment } from '~/lib/datocms/gqlUrlBuilder/changelogEntry';
+import { CustomerStoryUrlFragment } from '~/lib/datocms/gqlUrlBuilder/customerStory';
+import { DocGroupUrlFragment } from '~/lib/datocms/gqlUrlBuilder/docGroup';
+import { DocPageUrlFragment } from '~/lib/datocms/gqlUrlBuilder/docPage';
+import { FeatureUrlFragment } from '~/lib/datocms/gqlUrlBuilder/feature';
+import { PartnerUrlFragment } from '~/lib/datocms/gqlUrlBuilder/partner';
+import { PluginUrlFragment } from '~/lib/datocms/gqlUrlBuilder/plugin';
+import { ProductComparisonUrlFragment } from '~/lib/datocms/gqlUrlBuilder/productComparison';
+import { ShowcaseProjectUrlFragment } from '~/lib/datocms/gqlUrlBuilder/showcaseProject';
+import { SuccessStoryUrlFragment } from '~/lib/datocms/gqlUrlBuilder/successStory';
+import { TechPartnerUrlFragment } from '~/lib/datocms/gqlUrlBuilder/techPartner';
+import { TemplateDemoUrlFragment } from '~/lib/datocms/gqlUrlBuilder/templateDemo';
+import { UserGuidesEpisodeUrlFragment } from '~/lib/datocms/gqlUrlBuilder/userGuidesEpisode';
 import { graphql, readFragment, type FragmentOf, type ResultOf } from '~/lib/datocms/graphql';
 import { muxThumbnailUrl } from '~/lib/muxThumbnailUrl';
-import { recordLink, type LinkedRecord } from './recordLink';
 
 /** The largest width of a picture in a feed: a column of 700px on a 2x screen. */
 const IMAGE_WIDTH = 1400;
@@ -74,6 +89,29 @@ const FeedInternalVideoFragment = graphql(
   [FeedVideoFileFragment],
 );
 
+/**
+ * The fragments of the URL of each record that the content can link to
+ * (`buildUrlFromGql`). A selection of links spreads all of them.
+ */
+const linkUrlFragments = [
+  AcademyChapterUrlFragment,
+  AcademyCourseUrlFragment,
+  BlogPostUrlFragment,
+  ChangelogEntryUrlFragment,
+  CustomerStoryUrlFragment,
+  DocGroupUrlFragment,
+  DocPageUrlFragment,
+  FeatureUrlFragment,
+  PartnerUrlFragment,
+  PluginUrlFragment,
+  ProductComparisonUrlFragment,
+  ShowcaseProjectUrlFragment,
+  SuccessStoryUrlFragment,
+  TechPartnerUrlFragment,
+  TemplateDemoUrlFragment,
+  UserGuidesEpisodeUrlFragment,
+] as const;
+
 // The content of a tab accepts three blocks. The feed draws the images. It
 // leaves out VideoRecord and DocCalloutRecord: the page has them.
 const FeedTabsFragment = graphql(
@@ -89,22 +127,71 @@ const FeedTabsFragment = graphql(
                 id
                 __typename
               }
-              ...AcademyChapterInlineFragment
-              ...AcademyCourseInlineFragment
-              ...BlogPostInlineFragment
-              ...ChangelogEntryInlineFragment
-              ...CustomerStoryInlineFragment
-              ...DocGroupInlineFragment
-              ...DocPageInlineFragment
-              ...FeatureInlineFragment
-              ...PartnerInlineFragment
-              ...PluginInlineFragment
-              ...ProductComparisonInlineFragment
-              ...ShowcaseProjectInlineFragment
-              ...SuccessStoryInlineFragment
-              ...TechPartnerInlineFragment
-              ...TemplateDemoInlineFragment
-              ...UserGuidesEpisodeInlineFragment
+              ...AcademyChapterUrlFragment
+              ...AcademyCourseUrlFragment
+              ...BlogPostUrlFragment
+              ...ChangelogEntryUrlFragment
+              ...CustomerStoryUrlFragment
+              ...DocGroupUrlFragment
+              ...DocPageUrlFragment
+              ...FeatureUrlFragment
+              ...PartnerUrlFragment
+              ...PluginUrlFragment
+              ...ProductComparisonUrlFragment
+              ...ShowcaseProjectUrlFragment
+              ...SuccessStoryUrlFragment
+              ...TechPartnerUrlFragment
+              ...TemplateDemoUrlFragment
+              ...UserGuidesEpisodeUrlFragment
+              # The name of the record: an inline record shows it.
+              ... on AcademyChapterRecord {
+                title
+              }
+              ... on AcademyCourseRecord {
+                name
+              }
+              ... on BlogPostRecord {
+                title
+              }
+              ... on ChangelogEntryRecord {
+                title
+              }
+              ... on CustomerStoryRecord {
+                title
+              }
+              ... on DocGroupRecord {
+                name
+              }
+              ... on DocPageRecord {
+                title
+              }
+              ... on FeatureRecord {
+                seoH1
+              }
+              ... on PartnerRecord {
+                name
+              }
+              ... on PluginRecord {
+                title
+              }
+              ... on ProductComparisonRecord {
+                product
+              }
+              ... on ShowcaseProjectRecord {
+                name
+              }
+              ... on SuccessStoryRecord {
+                name
+              }
+              ... on TechPartnerRecord {
+                name
+              }
+              ... on TemplateDemoRecord {
+                name
+              }
+              ... on UserGuidesEpisodeRecord {
+                title
+              }
             }
             blocks {
               ... on RecordInterface {
@@ -118,14 +205,10 @@ const FeedTabsFragment = graphql(
       }
     }
   `,
-  [FeedImageFragment, ...defaultInlineRecordFragments],
+  [FeedImageFragment, ...linkUrlFragments],
 );
 
-/**
- * The content of an entry. The links have the inline fragments only: an
- * inline fragment has the fields of the URL too, thus it serves a link to a
- * record and an inline record.
- */
+/** The content of an entry. */
 export const ChangelogFeedItemFragment = graphql(
   /* GraphQL */ `
     fragment ChangelogFeedItemFragment on ChangelogEntryRecord {
@@ -136,22 +219,71 @@ export const ChangelogFeedItemFragment = graphql(
             id
             __typename
           }
-          ...AcademyChapterInlineFragment
-          ...AcademyCourseInlineFragment
-          ...BlogPostInlineFragment
-          ...ChangelogEntryInlineFragment
-          ...CustomerStoryInlineFragment
-          ...DocGroupInlineFragment
-          ...DocPageInlineFragment
-          ...FeatureInlineFragment
-          ...PartnerInlineFragment
-          ...PluginInlineFragment
-          ...ProductComparisonInlineFragment
-          ...ShowcaseProjectInlineFragment
-          ...SuccessStoryInlineFragment
-          ...TechPartnerInlineFragment
-          ...TemplateDemoInlineFragment
-          ...UserGuidesEpisodeInlineFragment
+          ...AcademyChapterUrlFragment
+          ...AcademyCourseUrlFragment
+          ...BlogPostUrlFragment
+          ...ChangelogEntryUrlFragment
+          ...CustomerStoryUrlFragment
+          ...DocGroupUrlFragment
+          ...DocPageUrlFragment
+          ...FeatureUrlFragment
+          ...PartnerUrlFragment
+          ...PluginUrlFragment
+          ...ProductComparisonUrlFragment
+          ...ShowcaseProjectUrlFragment
+          ...SuccessStoryUrlFragment
+          ...TechPartnerUrlFragment
+          ...TemplateDemoUrlFragment
+          ...UserGuidesEpisodeUrlFragment
+          # The name of the record: an inline record shows it.
+          ... on AcademyChapterRecord {
+            title
+          }
+          ... on AcademyCourseRecord {
+            name
+          }
+          ... on BlogPostRecord {
+            title
+          }
+          ... on ChangelogEntryRecord {
+            title
+          }
+          ... on CustomerStoryRecord {
+            title
+          }
+          ... on DocGroupRecord {
+            name
+          }
+          ... on DocPageRecord {
+            title
+          }
+          ... on FeatureRecord {
+            seoH1
+          }
+          ... on PartnerRecord {
+            name
+          }
+          ... on PluginRecord {
+            title
+          }
+          ... on ProductComparisonRecord {
+            product
+          }
+          ... on ShowcaseProjectRecord {
+            name
+          }
+          ... on SuccessStoryRecord {
+            name
+          }
+          ... on TechPartnerRecord {
+            name
+          }
+          ... on TemplateDemoRecord {
+            name
+          }
+          ... on UserGuidesEpisodeRecord {
+            title
+          }
         }
         blocks {
           ... on RecordInterface {
@@ -171,18 +303,28 @@ export const ChangelogFeedItemFragment = graphql(
     FeedImageFragment,
     FeedInternalVideoFragment,
     FeedTabsFragment,
-    ...defaultInlineRecordFragments,
+    ...linkUrlFragments,
   ],
 );
 
 type EntryContent = ResultOf<typeof ChangelogFeedItemFragment>['content'];
 type TabContent = NonNullable<ResultOf<typeof FeedTabsFragment>['tabs'][number]['content']>;
 type Block = EntryContent['blocks'][number] | TabContent['blocks'][number];
+type LinkedRecord = EntryContent['links'][number];
+
+/** The name of a record. Each model has its own field for it. */
+function recordName(record: LinkedRecord): string {
+  if ('title' in record) return record.title;
+  if ('name' in record) return record.name;
+  if ('product' in record) return record.product;
+  // A feature can have no H1: as on the page, the link then has no text.
+  return record.seoH1 ?? '';
+}
 
 /** A Structured Text value of the entry: its content, or the content of a tab. */
 interface Content {
   value: unknown;
-  links: (LinkedRecord & { id: string })[];
+  links: LinkedRecord[];
   blocks: Block[];
 }
 
@@ -296,16 +438,14 @@ function renderContent(content: Content, options: ChangelogFeedOptions): string 
           {
             ...(node.meta ? defaultMetaTransformer({ node, meta: node.meta }) : {}),
             key,
-            href: absolute(`${recordLink(record).path}${hash}`),
+            href: absolute(`${buildUrlFromGql(record)}${hash}`),
           },
           children,
         );
       }),
     ],
-    renderInlineRecord: ({ adapter, record }) => {
-      const { path, name } = recordLink(record);
-      return adapter.renderNode('a', { href: absolute(path) }, name);
-    },
+    renderInlineRecord: ({ adapter, record }) =>
+      adapter.renderNode('a', { href: absolute(buildUrlFromGql(record)) }, recordName(record)),
     renderBlock: ({ adapter, record }) => {
       switch (record.__typename) {
         case 'ImageRecord':
@@ -313,7 +453,8 @@ function renderContent(content: Content, options: ChangelogFeedOptions): string 
         case 'InternalVideoRecord':
           return renderVideo(adapter, record, options);
         case 'CopyPromptButtonBlockRecord': {
-          // The cast removes `__typename` from the type (see recordLink).
+          // The cast removes `__typename` from the type: `readFragment` accepts
+          // it only when the fragment selects it too (see `readQuote`).
           const ref = record as FragmentOf<typeof CopyPromptButtonFragment>;
           return adapter.renderNode(
             'pre',
