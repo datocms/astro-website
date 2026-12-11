@@ -26,7 +26,7 @@ interface SidebarData {
  */
 export function convertHtmlToMarkdown(htmlString: string, url: string): string {
   // Parse HTML with linkedom
-  const { document } = parseHTML(htmlString);
+  const { document } = parseHTML(withoutUnusedMarkup(htmlString));
 
   // Extract sidebar data before cleaning (sidebar will be removed during cleaning)
   const sidebarData = extractSidebarData(document, url);
@@ -85,6 +85,25 @@ export function convertHtmlToMarkdown(htmlString: string, url: string): string {
 
   // Post-process the markdown
   return postProcessMarkdown(markdown);
+}
+
+/*
+ * The time of the conversion comes from the size of the DOM. A page of the
+ * docs with many code blocks has more than 2 MB of HTML, and most of it is
+ * markup that the Markdown does not use:
+ *
+ * - The `<svg>` elements. `cleanContent` removes them.
+ * - The span around each token of a code block of Expressive Code. The
+ *   Markdown keeps only the text of the code.
+ *
+ * Thus remove this markup from the text before the parse. The Markdown stays
+ * the same. A token span with an element in it does not match and stays.
+ */
+const SVG_ELEMENT = /<svg\b[^>]*>[\s\S]*?<\/svg>/g;
+const CODE_TOKEN_SPAN = /<span style="--0:[^"]*"(?: data-token="[^"]*")?>([^<]*)<\/span>/g;
+
+export function withoutUnusedMarkup(html: string) {
+  return html.replace(SVG_ELEMENT, '').replace(CODE_TOKEN_SPAN, '$1');
 }
 
 /**
