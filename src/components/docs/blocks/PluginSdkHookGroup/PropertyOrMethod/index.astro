@@ -1,5 +1,5 @@
 ---
-import { Plus, X } from 'lucide';
+import { Plus } from 'lucide';
 import { siGithub } from 'simple-icons';
 import { Icon } from '~/components/Icon';
 import s from './style.module.css';
@@ -10,11 +10,13 @@ import type { PropertyOrMethod } from '../manifestTypes';
 import { Prose } from '~/components/docs/DocsProse';
 
 type Props = {
+  /** The `id` of the item: a link can open it. */
+  id: string;
   name: string;
   propertyOrMethod: PropertyOrMethod;
 };
 
-const { name, propertyOrMethod } = Astro.props;
+const { id, name, propertyOrMethod } = Astro.props;
 
 const baseUrl = 'https://github.com/datocms/plugins-sdk/blob/master/packages/sdk/';
 
@@ -37,10 +39,9 @@ const signature = signatureOf();
 ---
 
 <prose-island>
-  <details class={s.hook}>
+  <details class={s.hook} id={id}>
     <summary class={s.hookExpand}>
-      <Icon icon={Plus} class={s.closedSvg} />
-      <Icon icon={X} class={s.openSvg} />
+      <Icon icon={Plus} />
       <div class={s.hookName}>
         <code class:list={[s.hookNameName, 'codeInline']}>
           ctx.{name}{signature}

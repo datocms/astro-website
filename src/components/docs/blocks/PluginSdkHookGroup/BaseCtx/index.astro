@@ -1,0 +1,54 @@
+---
+import { Heading } from '~/components/docs/Heading';
+import { Space } from '~/components/docs/Space';
+import { baseUrl } from '~/lib/draftMode';
+import s from '../Hook/style.module.css';
+import PropertiesOrMethodsGroupPane from '../PropertiesOrMethodsGroupPane/index.astro';
+import { BASE_CTX_ANCHOR, BASE_CTX_PAGE_PATH, fetchPluginSdkManifest, sortGroups } from '../utils';
+
+type Props = {
+  /**
+   * `full`: the Markdown version of the page has the section. `link`: the
+   * Markdown version has only a link to the page that has the section.
+   */
+  markdown: 'full' | 'link';
+};
+
+const { markdown } = Astro.props;
+
+// The title and the text name `ctx`: a reader that comes from a link must see
+// which object has these properties and methods.
+const markdownTitle = 'Properties and methods of `ctx` available in every hook';
+
+// The properties and methods that the `ctx` argument of each hook has. A page
+// with hooks shows this section one time, and each hook has a link to it: a
+// copy in each hook made the pages many times larger.
+//
+// The Markdown versions go together in `llms-full.txt`. Thus only one page
+// has the section in its Markdown, and the other pages have a link to it.
+const manifest = await fetchPluginSdkManifest(Astro);
+
+const groups = sortGroups([...manifest.baseCtx.properties, ...manifest.baseCtx.methods]);
+
+const markdownUrl = `${new URL(BASE_CTX_PAGE_PATH, baseUrl(Astro)).href}.md#${BASE_CTX_ANCHOR}`;
+
+const markdownLink = [
+  `### ${markdownTitle}`,
+  '',
+  `Every hook of the Plugin SDK receives a \`ctx\` argument that shares the same minimum set of properties and methods: see [${markdownTitle}](${markdownUrl}).`,
+].join('\n');
+---
+
+<Space top={1} bottom={1}>
+  <div class={s.hookRoot} data-datocms-nomd={markdown === 'link' ? '' : undefined}>
+    <Heading anchor={BASE_CTX_ANCHOR} as="h3">
+      Properties and methods of <code>ctx</code> available in every hook
+    </Heading>
+    <p>
+      Every hook of the Plugin SDK receives a <code>ctx</code> argument that shares the same minimum set
+      of properties and methods.
+    </p>
+    {groups.map((group) => <PropertiesOrMethodsGroupPane group={group} />)}
+  </div>
+  {markdown === 'link' && <script type="text/markdown" is:inline set:html={markdownLink} />}
+</Space>

@@ -3,7 +3,12 @@ import ExpandablePane from '../ExpandablePane/index.astro';
 import type { PropertiesOrMethodsGroup } from '../manifestTypes';
 import PropertyOrMethod from '../PropertyOrMethod/index.astro';
 
-type Props = { group: PropertiesOrMethodsGroup; nonCollapsible?: boolean };
+type Props = {
+  group: PropertiesOrMethodsGroup;
+  nonCollapsible?: boolean;
+  /** The start of the `id` of each item. The items of a hook get the name of the hook. */
+  anchorPrefix?: string;
+};
 
 function capitalize(input: string): string {
   const transformed = input
@@ -13,7 +18,7 @@ function capitalize(input: string): string {
   return transformed.charAt(0).toUpperCase() + transformed.slice(1);
 }
 
-const { group, nonCollapsible } = Astro.props;
+const { group, nonCollapsible, anchorPrefix = '' } = Astro.props;
 ---
 
 {
@@ -23,7 +28,11 @@ const { group, nonCollapsible } = Astro.props;
       {Object.entries(group.items)
         .filter(([_name, propertyOrMethod]) => !propertyOrMethod.comment?.deprecatedMarkdownText)
         .map(([name, propertyOrMethod]) => (
-          <PropertyOrMethod name={name} propertyOrMethod={propertyOrMethod} />
+          <PropertyOrMethod
+            id={`${anchorPrefix}ctx-${name}`}
+            name={name}
+            propertyOrMethod={propertyOrMethod}
+          />
         ))}
     </>
   ) : (
@@ -32,7 +41,11 @@ const { group, nonCollapsible } = Astro.props;
       {Object.entries(group.items)
         .filter(([_name, propertyOrMethod]) => !propertyOrMethod.comment?.deprecatedMarkdownText)
         .map(([name, propertyOrMethod]) => (
-          <PropertyOrMethod name={name} propertyOrMethod={propertyOrMethod} />
+          <PropertyOrMethod
+            id={`${anchorPrefix}ctx-${name}`}
+            name={name}
+            propertyOrMethod={propertyOrMethod}
+          />
         ))}
     </ExpandablePane>
   )

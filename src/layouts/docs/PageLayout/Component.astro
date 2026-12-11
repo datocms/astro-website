@@ -16,7 +16,12 @@ import { DeployButtonForm } from '~/components/docs/blocks/DeployButtonForm';
 import { DocCallout } from '~/components/docs/blocks/DocCallout';
 import { MultipleDemosBlock } from '~/components/StructuredText/blocks/MultipleDemosBlock';
 import { PluginSdkHookGroup } from '~/components/docs/blocks/PluginSdkHookGroup';
-import { buildGroupsFromPluginSdkHooks } from '~/components/docs/blocks/PluginSdkHookGroup/utils';
+import {
+  BASE_CTX_PAGE_PATH,
+  BASE_CTX_TOC_ENTRY,
+  buildGroupsFromPluginSdkHooks,
+} from '~/components/docs/blocks/PluginSdkHookGroup/utils';
+import PluginSdkBaseCtx from '~/components/docs/blocks/PluginSdkHookGroup/BaseCtx/index.astro';
 import { ReactUiLiveExample } from '~/components/docs/blocks/ReactUiLiveExample';
 import { Table } from '~/components/StructuredText/blocks/Table';
 import { TabsBlock } from '~/components/StructuredText/blocks/TabsBlock';
@@ -57,9 +62,14 @@ const tocGroupsFromPageContent = (
   await Promise.all([buildGroupsFromPluginSdkHooks(Astro, page.content)])
 ).flat();
 
+// The page that has the base `ctx` section in its Markdown version too
+const isBaseCtxPage = Astro.url.pathname.replace(/\/$/, '') === BASE_CTX_PAGE_PATH;
+const hasHooks = tocGroupsFromPageContent.length > 0;
+
 const tocGroups = [
   ...buildGroupsFromHeadings(page.content.value),
   ...tocGroupsFromPageContent,
+  ...(isBaseCtxPage && !hasHooks ? [{ entries: [BASE_CTX_TOC_ENTRY] }] : []),
   ...additionalTocGroups,
 ];
 ---
@@ -125,6 +135,12 @@ const tocGroups = [
           })}
         />
       </slot>
+
+      {
+        (hasHooks || isBaseCtxPage) && (
+          <PluginSdkBaseCtx markdown={isBaseCtxPage ? 'full' : 'link'} />
+        )
+      }
 
       <slot name="afterPageContent" />
     </Prose>
