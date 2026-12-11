@@ -17,6 +17,23 @@ type Props = {
 const { name, propertyOrMethod } = Astro.props;
 
 const baseUrl = 'https://github.com/datocms/plugins-sdk/blob/master/packages/sdk/';
+
+const type = propertyOrMethod.type;
+
+// A function type starts with its arguments. A generic function has its type
+// parameters first (`<T>(...) => ...`), and a function with more than one
+// signature is an object of signatures (`{ (...): ...; (...): ...; }`).
+const isFunction = /^(?:\{\s*)?(?:<[^>]*>\s*)?\(/.test(type);
+
+// The text after the name. A short type shows in full. A long type shows only
+// that the item is a function.
+function signatureOf() {
+  if (type.startsWith('(') && type.length <= 50) return type;
+  if (isFunction) return '(...)';
+  return type.length > 50 ? '' : `: ${type}`;
+}
+
+const signature = signatureOf();
 ---
 
 <prose-island>
@@ -26,15 +43,7 @@ const baseUrl = 'https://github.com/datocms/plugins-sdk/blob/master/packages/sdk
       <Icon icon={X} class={s.openSvg} />
       <div class={s.hookName}>
         <code class:list={[s.hookNameName, 'codeInline']}>
-          ctx.{name}{
-            propertyOrMethod.type.length > 50
-              ? propertyOrMethod.type.startsWith('(')
-                ? '(...)'
-                : ''
-              : propertyOrMethod.type.startsWith('(')
-                ? propertyOrMethod.type
-                : `: ${propertyOrMethod.type}`
-          }
+          ctx.{name}{signature}
         </code>
         {
           propertyOrMethod.comment?.markdownText && (
