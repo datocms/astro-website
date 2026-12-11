@@ -1,9 +1,10 @@
 import { buildClient } from '@datocms/cma-client';
 import { stripStega } from '@datocms/astro';
 import type { APIRoute } from 'astro';
-import { DATOCMS_API_TOKEN, DRAFT_MODE_HOSTNAME, SECRET_API_TOKEN } from 'astro:env/server';
+import { DATOCMS_API_TOKEN, SECRET_API_TOKEN } from 'astro:env/server';
 import { parse } from 'node-html-parser';
 import { recordToSlug, recordToWebsiteRoute } from '~/lib/datocms/recordInfo';
+import { fetchDraftPage } from '../_draftPage';
 import { handleUnexpectedError, invalidRequestResponse, json, withCORS } from '../_utils';
 
 export const OPTIONS: APIRoute = () => {
@@ -72,20 +73,8 @@ export const GET: APIRoute = async ({ url, request }) => {
       );
     }
 
-    /*
-     * We need to retrieve the page from the frontend, in its draft version. To
-     * do this, we set the cookies that are obtained by temporarily enabling
-     * Draft Mode.
-     */
-    const pageUrl = new URL(websitePath, `https://${DRAFT_MODE_HOSTNAME}/`);
-    pageUrl.searchParams.set('token', SECRET_API_TOKEN);
-
-    // A Worker cannot fetch a hostname of its zone that a Worker serves. The
-    // service binding DRAFT_SITE reaches the Worker of the draft host.
-    const { env } = await import('cloudflare:workers');
-    const pageRequest = await (env.DRAFT_SITE
-      ? env.DRAFT_SITE.fetch(pageUrl.toString())
-      : fetch(pageUrl));
+    // The analysis reads the draft version of the page.
+    const pageRequest = await fetchDraftPage(websitePath);
 
     if (!pageRequest.ok) {
       return invalidRequestResponse(`Invalid status for ${websitePath}: ${pageRequest.status}`);
