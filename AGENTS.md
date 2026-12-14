@@ -225,7 +225,7 @@ Two Workers come from the same code and the same `wrangler.jsonc`:
 - `astro-website`: the public site, in the cache of the Worker, with the cron of the data sources.
 - `astro-website-draft` (`env.draft`): the drafts, with basic auth, never in the cache.
 
-They are two Workers because the cache of a Worker does not separate its hostnames. Draft mode comes from the host of the request (`src/lib/draftMode.ts`). Each Worker has a route (`www.datocms.com/*`, `www-draft.datocms.com/*`) in `wrangler.jsonc`. A route gets only the traffic of a proxied DNS record: the records `www` and `www-draft` in the zone `datocms.com` are proxied, and no server is behind them.
+They are two Workers because the cache of a Worker does not separate its hostnames. Draft mode comes from the host of the request (`src/lib/draftMode.ts`). The hostnames are in `wrangler.jsonc`. `www-draft.datocms.com` is a custom domain: Cloudflare makes its DNS record and its certificate. `www.datocms.com/*` is a route: a route gets only the traffic of a proxied DNS record, thus the record `www` in the zone `datocms.com` is proxied, and no server is behind it.
 
 Workers Builds deploys both Workers on each push to `main`. Both Workers are connected to the repository `datocms/astro-website` (Workers & Pages → the Worker → Settings → Build):
 

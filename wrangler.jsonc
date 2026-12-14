@@ -16,8 +16,8 @@
   "cache": { "enabled": true },
   "workers_dev": false,
   "preview_urls": false,
-  // A route gets only the traffic of a proxied DNS record: `www` and
-  // `www-draft` are proxied, and nothing serves their targets.
+  // A route gets only the traffic of a proxied DNS record: `www` is proxied,
+  // and nothing serves its target.
   "routes": [{ "pattern": "www.datocms.com/*", "zone_name": "datocms.com" }],
   // The values that are not secret. The secrets are secrets of the Worker
   // (`wrangler secret bulk`).
@@ -50,7 +50,8 @@
       "cache": { "enabled": false },
       "workers_dev": false,
       "preview_urls": false,
-      "routes": [{ "pattern": "www-draft.datocms.com/*", "zone_name": "datocms.com" }],
+      // Cloudflare makes the DNS record and the certificate of a custom domain.
+      "routes": [{ "pattern": "www-draft.datocms.com", "custom_domain": true }],
       "vars": {
         "DEPLOYMENT_DESTINATION": "production",
         "DRAFT_MODE_HOSTNAME": "www-draft.datocms.com",
