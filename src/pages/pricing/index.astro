@@ -18,7 +18,8 @@ import { PricingOffers } from '~/components/PricingOffers';
 import { PricingPlans } from '~/components/PricingPlans';
 import * as pricing from '~/data/pricing';
 import Layout from '~/layouts/Layout.astro';
-import { canonicalUrl, webPageId } from '~/lib/jsonLd';
+import { canonicalUrl, softwareNode, webPageId } from '~/lib/jsonLd';
+import { baseUrl } from '~/lib/draftMode';
 import { executeQuery } from '~/lib/datocms/executeQuery';
 import { readFragment } from '~/lib/datocms/graphql';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
@@ -34,10 +35,8 @@ const { faqs, planFeatureGroups, hints } = await executeQuery(Astro, query);
 const seo = overrideSeo([], seoTitle(pricing.seo.title), seoDescription(pricing.seo.description));
 
 // The cheapest plan is the Free plan, the next one is the Professional plan.
-const [freePlan, proPlan] = sortBy(
-  await fetchPerOwnerPricingPlans(Astro),
-  'attributes.monthly_price',
-);
+const plans = await fetchPerOwnerPricingPlans(Astro);
+const [freePlan, proPlan] = sortBy(plans, 'attributes.monthly_price');
 
 if (!freePlan || !proPlan) {
   avoidAstroTypeCheckBug(notFoundResponse);
@@ -72,6 +71,10 @@ const jsonLd: WithContext<FAQPage> | null =
 
 <Layout ogCard={heroCard(pricing.hero, 'purple')} theme="purple" seo={seo} headerVariant="page">
   {jsonLd && <JsonLd slot="head" data={jsonLd} />}
+  <JsonLd
+    slot="head"
+    data={{ '@context': 'https://schema.org', ...softwareNode(baseUrl(Astro), plans) }}
+  />
   <meta slot="head" name="datocms-md-title" content="DatoCMS Pricing" />
 
   <Hero {...pricing.hero} variant="page" typewriter />

@@ -8,6 +8,7 @@ import { Community } from '~/components/Community';
 import { ContentSource } from '~/components/ContentSource';
 import { DraftModeQueryListener } from '~/components/DraftModeQueryListener';
 import { Features } from '~/components/Features';
+import { JsonLd } from '~/components/JsonLd';
 import { HomeHero } from '~/components/HomeHero';
 import { PageCloser } from '~/components/PageCloser';
 import { Partners } from '~/components/Partners';
@@ -19,6 +20,9 @@ import * as home from '~/data/home';
 import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
 import { overrideSeo, seoDescription, seoTitle } from '~/lib/datocms/seo';
+import { baseUrl } from '~/lib/draftMode';
+import { softwareNode } from '~/lib/jsonLd';
+import { fetchPerOwnerPricingPlans } from '~/lib/pricing/perOwnerPricingPlans';
 // One 16:9 window for the four pillars, with a different screen for each
 // row. The edges of the section cut the window at the right and at the
 // bottom. The pointer on a row changes the theme and the screen.
@@ -31,6 +35,8 @@ import '@datocms/product-scenes/product-scenes.css';
 const { productUpdates, successStories, partners } = await executeQuery(Astro, query);
 
 const seo = overrideSeo([], seoTitle(home.seo.title), seoDescription(home.seo.description));
+
+const plans = await fetchPerOwnerPricingPlans(Astro);
 ---
 
 <Layout
@@ -38,6 +44,10 @@ const seo = overrideSeo([], seoTitle(home.seo.title), seoDescription(home.seo.de
   theme={home.homeHero.theme}
   seo={seo}
 >
+  <JsonLd
+    slot="head"
+    data={{ '@context': 'https://schema.org', ...softwareNode(baseUrl(Astro), plans) }}
+  />
   <HomeHero {...home.homeHero} />
   <UserExperience {...home.userExperience} />
   <ContentSource {...home.contentSource} theme="purple" background="default" />

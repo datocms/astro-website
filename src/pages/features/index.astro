@@ -14,10 +14,10 @@ import { PageCloser } from '~/components/PageCloser';
 import * as features from '~/data/features';
 import Layout from '~/layouts/Layout.astro';
 import { executeQuery } from '~/lib/datocms/executeQuery';
-import { extractFromSeoTags } from '~/lib/datocms/seo';
 import { baseUrl } from '~/lib/draftMode';
-import { canonicalUrl, publisherRef, softwareId, webPageRef } from '~/lib/jsonLd';
+import { canonicalUrl, softwareNode, webPageRef } from '~/lib/jsonLd';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
+import { fetchPerOwnerPricingPlans } from '~/lib/pricing/perOwnerPricingPlans';
 import { query } from './_graphql';
 import { heroCard } from '~/lib/ogCards';
 
@@ -87,16 +87,8 @@ const total = categories.reduce((n, c) => n + c.entries.length, 0);
 
 const jsonLd: WithContext<SoftwareApplication> = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  '@id': softwareId(baseUrl(Astro)),
-  name: 'DatoCMS',
-  applicationCategory: 'DeveloperApplication',
-  operatingSystem: 'Web',
-  url: new URL('/', baseUrl(Astro)).href,
-  description: extractFromSeoTags(page._seoMetaTags).description,
-  publisher: publisherRef(baseUrl(Astro)),
+  ...softwareNode(baseUrl(Astro), await fetchPerOwnerPricingPlans(Astro)),
   subjectOf: webPageRef(canonicalUrl(Astro)),
-  offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
 };
 ---
 
