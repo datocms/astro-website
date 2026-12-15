@@ -4,6 +4,7 @@ import { z } from 'astro/zod';
 import { hasMarketingConsent } from '~/lib/consent';
 import { sendToFrontChannel } from '~/lib/front';
 import { trackConversion } from '~/lib/linkedin';
+import { keepAlive } from '~/lib/keepAlive';
 import { logErrorToRollbar } from '~/lib/logToRollbar';
 import { isTurnstileTokenValid } from '~/lib/turnstile';
 import { isSpam } from '~/lib/spam';
@@ -51,16 +52,21 @@ export default defineAction({
       }
 
       // Side-effects with no Pipedrive dependency — kick off in parallel with the Pipedrive chain
+      // `keepAlive`: if Pipedrive fails, the lead must still arrive in Front
       const linkedinPromise = hasMarketingConsent(request, cookies)
-        ? trackConversion(LINKEDIN_CONVERSION_RULE_PARTNER_LEAD, input.email).catch((e) =>
-            logErrorToRollbar(e, { context: { action: 'linkedin.trackConversion.partner' } }),
+        ? keepAlive(
+            trackConversion(LINKEDIN_CONVERSION_RULE_PARTNER_LEAD, input.email).catch((e) =>
+              logErrorToRollbar(e, { context: { action: 'linkedin.trackConversion.partner' } }),
+            ),
           )
         : Promise.resolve();
 
-      const frontPromise = sendToFrontChannel(
-        FRONT_CHANNEL_URL_PARTNER_PROGRAM,
-        input,
-        'https://www.datocms.com/partner-program',
+      const frontPromise = keepAlive(
+        sendToFrontChannel(
+          FRONT_CHANNEL_URL_PARTNER_PROGRAM,
+          input,
+          'https://www.datocms.com/partner-program',
+        ),
       );
 
       const organization = await findOrCreateOrgByName(
