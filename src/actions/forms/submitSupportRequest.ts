@@ -6,6 +6,21 @@ import { logErrorToRollbar } from '~/lib/logToRollbar';
 import { isTurnstileTokenValid } from '~/lib/turnstile';
 import { isSpam } from '~/lib/spam';
 
+// Cloudflare Worker returns this for an empty file field with nothing chosen
+const noFileChosen = z.literal('');
+
+/**
+ * The raw files attached with `<input type="file" multiple>`, without the placeholder of an empty input.
+ *
+ * Keep the transform directly on the array: Astro reads every value of the field only when it
+ * finds an array under the transform, else only the first.
+ */
+const attachedFiles = z
+  .array(z.file().or(noFileChosen))
+  .transform((entries) =>
+    entries.filter((entry) => entry instanceof File).filter((file) => file.size > 0),
+  );
+
 export default defineAction({
   accept: 'form',
   input: z.object({
@@ -14,7 +29,7 @@ export default defineAction({
     subject: z.string().optional(),
     body: z.string(),
     errorId: z.string().optional(),
-    uploads: z.instanceof(File).array().optional(),
+    uploads: attachedFiles,
     issueType: z.string().optional(),
     // Empty when no Turnstile sitekey is configured for the environment; the
     // verifier decides whether that is acceptable.
