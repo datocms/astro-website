@@ -329,26 +329,23 @@ export type CustomerStory = ItemTypeDefinition<
   EnvironmentSettings,
   'AwLZL1fhRjaTglnFeGDgyw',
   {
-    cover_image: {
-      type: 'file';
-    };
     seo_settings: {
       type: 'seo';
     };
     title: {
       type: 'string';
     };
-    yoast_analysis: {
-      type: 'json';
-    };
-    canonical_url: {
-      type: 'string';
-    };
     slug: {
       type: 'slug';
     };
+    yoast_analysis: {
+      type: 'json';
+    };
     agency: {
       type: 'link';
+    };
+    canonical_url: {
+      type: 'string';
     };
     excerpt: {
       type: 'structured_text';
