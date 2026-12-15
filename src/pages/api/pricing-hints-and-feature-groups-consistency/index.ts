@@ -66,24 +66,28 @@ function isValidLimitId(
   const existsInPerSitePlan =
     limitId in perSiteAttributes && !PER_SITE_PLAN_RESERVED_ATTRIBUTES.includes(limitId);
 
-  return existsInPerOwnerPlan && existsInPerSitePlan;
+  return existsInPerOwnerPlan || existsInPerSitePlan;
 }
 
-async function handlePricingHint(pricingHint: RawApiTypes.Item<PricingHint>, dryMode: boolean) {
-  const { perOwnerLimits, perSiteAttributes } = await fetchPricingPlans();
+async function handlePricingHint(pricingHint: RawApiTypes.Item<PricingHint>) {
   const limitId = pricingHint.attributes.api_id;
 
+  // On an update, the CMS sends only the fields that changed. An empty field
+  // is `null` or an empty string, thus `undefined` means "not changed".
+  if (limitId === undefined) {
+    return validResponse('The limit ID did not change');
+  }
+
+  const { perOwnerLimits, perSiteAttributes } = await fetchPricingPlans();
+
   if (!isValidLimitId(limitId, perOwnerLimits, perSiteAttributes)) {
-    if (!dryMode) {
-      await cmaClient.items.destroy(pricingHint.id);
-    }
     return errorResponse(`Limit "${limitId}" is invalid`);
   }
 
   return validResponse('All good!');
 }
 
-async function handlePlanFeature(planFeature: RawApiTypes.Item<PlanFeature>, dryMode: boolean) {
+async function handlePlanFeature(planFeature: RawApiTypes.Item<PlanFeature>) {
   if (!planFeature.attributes.related_pricing_hint) {
     return validResponse('Does not have a related pricing hint');
   }
@@ -99,17 +103,6 @@ async function handlePlanFeature(planFeature: RawApiTypes.Item<PlanFeature>, dry
   if (!isValidLimitType) {
     const errorMessage = !limit ? 'Limit not found' : `Invalid limit type: ${limit.type}`;
 
-    if (!dryMode) {
-      await cmaClient.items.rawUpdate<PlanFeature>(planFeature.id, {
-        data: {
-          id: planFeature.id,
-          type: 'item',
-          attributes: { related_pricing_hint: null },
-          meta: { current_version: planFeature.meta.current_version },
-        },
-      });
-    }
-
     return errorResponse(errorMessage);
   }
 
@@ -123,7 +116,6 @@ export const OPTIONS: APIRoute = () => {
 export const POST: APIRoute = async ({ url, request }) => {
   try {
     const token = url.searchParams.get('token');
-    const dryMode = Boolean(url.searchParams.get('dry'));
 
     if (token !== SECRET_API_TOKEN) {
       return invalidRequestResponse('Invalid token', 401);
@@ -135,9 +127,9 @@ export const POST: APIRoute = async ({ url, request }) => {
 
     switch (item.__itemTypeId) {
       case ITEM_TYPE_IDS.PLAN_FEATURE:
-        return handlePlanFeature(item, dryMode);
+        return handlePlanFeature(item);
       case ITEM_TYPE_IDS.PRICING_HINT:
-        return handlePricingHint(item, dryMode);
+        return handlePricingHint(item);
       default:
         return validResponse(`Item type not handled: ${item.__itemTypeId}`);
     }
