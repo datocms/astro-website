@@ -1,4 +1,6 @@
 ---
+import { stripStega } from '@datocms/astro';
+import { stegaSource } from '~/lib/datocms/stega';
 import type { BreadcrumbItem } from './types';
 import styles from './label.module.css';
 
@@ -27,8 +29,12 @@ const { trail, class: className } = Astro.props;
             /
           </span>
         )}
-        <a class={styles.link} href={item.href}>
-          {item.label}
+        <a
+          class={styles.link}
+          href={item.href}
+          data-datocms-content-link-source={stegaSource(item.label)}
+        >
+          {stripStega(item.label)}
         </a>
       </>
     ))

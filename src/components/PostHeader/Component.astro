@@ -1,4 +1,6 @@
 ---
+import { stripStega } from '@datocms/astro';
+import { stegaSource } from '~/lib/datocms/stega';
 import { themeFromSlug } from '~/lib/theme';
 import { ChatCover } from '~/components/ChatCover';
 import { PixelCover, pixelCover } from '~/components/PixelCover';
@@ -63,7 +65,12 @@ const nameParts = names.split(gluedPattern);
         </div>
       )
     }
-    <h1 class:list={[styles.title, 'display']}>{title}</h1>
+    <h1
+      class:list={[styles.title, 'display']}
+      data-datocms-content-link-source={stegaSource(title)}
+    >
+      {stripStega(title)}
+    </h1>
     <div class={styles.byline}>
       <div class={styles.avatars}>
         {
