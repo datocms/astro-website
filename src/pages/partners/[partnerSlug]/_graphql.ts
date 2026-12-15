@@ -149,9 +149,11 @@ export const query = graphql(
           excerpt {
             value
           }
-          coverImage {
-            responsiveImage(imgixParams: { w: 750, h: 500, fit: crop, crop: top }) {
-              ...ResponsiveImageFragment
+          slug
+          people {
+            name
+            portrait: avatar {
+              url(imgixParams: { w: 640, h: 640, fit: crop })
             }
           }
         }

@@ -2,7 +2,8 @@
 // A card with an image, a title and a short text: a project of the
 // showcase or a chat. The optional logo is the partner of the project (a
 // logo of the agency): it keeps its colours, with no background. The dark
-// scheme does not show it.
+// scheme does not show it. The slot `cover` replaces the image: a chat has
+// no image, it shows the portraits of its guests (ChatCover).
 import { stripStega } from '@datocms/astro';
 import { ResponsiveImage } from '~/components/ResponsiveImage';
 import { readFragment, type FragmentOf } from '~/lib/datocms/graphql';
@@ -36,9 +37,11 @@ const ratio =
 ---
 
 <a href={href} class={s.card}>
-  <span class={s.image} style={ratio ? { aspectRatio: ratio } : undefined}>
-    {image && <ResponsiveImage data={image} sizes={sizes} />}
-  </span>
+  <slot name="cover">
+    <span class={s.image} style={ratio ? { aspectRatio: ratio } : undefined}>
+      {image && <ResponsiveImage data={image} sizes={sizes} />}
+    </span>
+  </slot>
   <span class={s.text}>
     <span class:list={[s.title, 'bodyMedium']}>{title}</span>
     <span class:list={[s.description, 'label']}><slot /></span>

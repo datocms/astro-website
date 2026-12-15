@@ -6,6 +6,7 @@ import { ensureValidStructuredTextProps } from '@datocms/astro';
 import sortBy from 'lodash-es/sortBy';
 import { Breadcrumb, BreadcrumbLabel } from '~/components/Breadcrumb';
 import { Button } from '~/components/Button';
+import { ChatCover } from '~/components/ChatCover';
 import { DraftModeQueryListener } from '~/components/DraftModeQueryListener';
 import { Fact, Facts } from '~/components/Facts';
 import { Headline } from '~/components/Headline';
@@ -32,6 +33,7 @@ import {
   seoShareTitle,
 } from '~/lib/datocms/seo';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
+import { themeFromSlug } from '~/lib/theme';
 import { render as toPlainText } from 'datocms-structured-text-to-plain-text';
 import Card from '../_Card.astro';
 import { LogoPlate } from '~/components/LogoPlate';
@@ -181,12 +183,13 @@ const sortedProjects = sortBy(page.projects, (project) =>
         <ul class={s.grid}>
           {page.chats.map((chat) => (
             <li>
-              <Card
-                href={buildUrlForCustomerStory(chat)}
-                title={chat.title}
-                image={chat.coverImage?.responsiveImage}
-                sizes="auto, (min-width: 768px) 670px, 100vw"
-              >
+              <Card href={buildUrlForCustomerStory(chat)} title={chat.title}>
+                <ChatCover
+                  slot="cover"
+                  people={chat.people}
+                  theme={themeFromSlug(chat.slug)}
+                  class={s.chatCover}
+                />
                 <PlainText data={chat.excerpt} />
               </Card>
             </li>
