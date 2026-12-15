@@ -1,9 +1,11 @@
 import { DEPLOYMENT_DESTINATION, ROLLBAR_TOKEN } from 'astro:env/server';
+import { keepAlive, workerRuntime } from './keepAlive';
 
 /*
  * Sends an item to Rollbar with `fetch`. The Rollbar SDK for Node sends
- * nothing from a Worker, and it fails silently. `waitUntil` keeps the Worker
- * alive after the response, until the item is sent.
+ * nothing from a Worker, and it fails silently. `keepAlive` keeps the Worker
+ * alive after the response, until the item is sent. There must be no `await`
+ * before it: the callers do not wait for the logger.
  *
  * The other Workers (try.datocms.com, llms-txt) send the same items. Rollbar
  * discards an item silently when:
@@ -70,21 +72,10 @@ function serializeRequest(request: Request) {
   return { url: url.toString(), method: request.method, headers };
 }
 
-async function workerRuntime() {
-  try {
-    return await import('cloudflare:workers');
-  } catch {
-    // Outside a Worker (a script, a test), the promise runs to its end.
-    return undefined;
-  }
-}
-
-async function send(level: Level, error: unknown, options: Options) {
+function sendItem(level: Level, error: unknown, options: Options) {
   if (!ROLLBAR_TOKEN) {
     return;
   }
-
-  const runtime = await workerRuntime();
 
   const item = {
     data: {
@@ -94,7 +85,7 @@ async function send(level: Level, error: unknown, options: Options) {
       platform: 'server',
       language: 'javascript',
       framework: 'cloudflare-workers',
-      code_version: runtime?.env.CF_VERSION_METADATA?.id,
+      code_version: workerRuntime?.env.CF_VERSION_METADATA?.id,
       notifier: { name: 'astro-website' },
       body: bodyOf(error),
       request: options.request ? serializeRequest(options.request) : undefined,
@@ -114,14 +105,23 @@ async function send(level: Level, error: unknown, options: Options) {
     })
     .catch((sendError) => console.error('Could not send the item to Rollbar', sendError));
 
-  runtime?.waitUntil(sent);
+  void keepAlive(sent);
+}
+
+// A problem in the logger must not replace the error that the caller handles.
+function send(level: Level, error: unknown, options: Options) {
+  try {
+    sendItem(level, error, options);
+  } catch (sendError) {
+    console.error('Could not send the item to Rollbar', sendError);
+  }
 }
 
 export function logErrorToRollbar(error: unknown, options: Options = {}) {
-  void send('error', error, options);
+  send('error', error, options);
 }
 
 // An error is an `error` item, a message is a `warning` item.
 export default function logToRollbar(error: unknown, options: Options = {}) {
-  void send(error instanceof Error ? 'error' : 'warning', error, options);
+  send(error instanceof Error ? 'error' : 'warning', error, options);
 }
