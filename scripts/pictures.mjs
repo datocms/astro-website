@@ -101,12 +101,16 @@ try {
     colorScheme: 'light',
     reducedMotion: 'reduce',
   });
+  // The cookie dialog covers the pictures: its script does not load.
+  await context.route('**/landing-pages/cookieConsent.js', (route) => route.abort());
   const page = await context.newPage();
   mkdirSync(outDir, { recursive: true });
   const written = new Set();
 
   for (const pathname of pages) {
     await page.goto(origin + pathname, { waitUntil: 'load', timeout: 120000 });
+    // The navigation for the developers shows only in `astro dev`
+    await page.addStyleTag({ content: '[data-page-nav] { display: none !important; }' });
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 600) {
         window.scrollTo(0, y);
@@ -158,7 +162,10 @@ try {
       await frame.scrollIntoViewIfNeeded();
       await page.waitForTimeout(200);
       const clip = await frame.evaluate((el) => {
-        const box = el.getBoundingClientRect();
+        // The section is wider than its frame: its surface shows at the sides.
+        // A `whole` picture has no frame: the section is its ground.
+        const ground = el.dataset.sceneFrame === 'whole' ? el : el.firstElementChild;
+        const box = ground.getBoundingClientRect();
         const screens = [...el.querySelectorAll('.ProductScenesScreen')].map((s) =>
           s.getBoundingClientRect(),
         );
