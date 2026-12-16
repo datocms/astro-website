@@ -43,8 +43,8 @@
 /*
  * A figure (an image, a video, a code block) and a block in a
  * <prose-island> are wider than the text. A block with the attribute
- * data-text-width (a button, a short code block) and a callout stay in
- * line with the text.
+ * data-text-width (a button, a short code block, an image with too few
+ * pixels) and a callout stay in line with the text.
  */
 .text
   > :is(figure, prose-island):not([data-text-width], :has(> prose-island > [data-callout-type])) {
@@ -52,7 +52,7 @@
 }
 
 /* The caption of a wide figure stays in line with the text. */
-.text > figure > figcaption {
+.text > figure:not([data-text-width]) > figcaption {
   padding-inline: var(--bleed);
 }
 

@@ -33,13 +33,14 @@ const fullSize =
 // height limit (640px) is the same as in style.module.css.
 const maxWidth = Math.round(Math.min(1000, width ?? 1000, 640 * (ratio ?? Infinity)));
 
-// In draft mode, a label tells the editor that the file is too small: on a 2x
-// screen, it looks soft at its size in the column of an article (720px). From
-// 1.5 pixels of the file for each CSS pixel, an image looks sharp. An SVG has
-// no pixels.
+// A file that is too small looks soft on a 2x screen, at its size in the
+// column of an article (720px). From 1.5 pixels of the file for each CSS
+// pixel, an image looks sharp. An SVG has no pixels. An image that is too
+// small stays at the width of the text: a larger size makes it softer. In
+// draft mode, a label tells the editor.
 const minWidth = Math.round(1.5 * Math.min(720, 640 * (ratio ?? Infinity)));
-const isLowResolution =
-  isDraftModeEnabled(Astro) && asset.format !== 'svg' && !!width && width < minWidth;
+const isLowResolution = asset.format !== 'svg' && !!width && width < minWidth;
+const showsLabel = isLowResolution && isDraftModeEnabled(Astro);
 
 const figureStyle = [width && `--image-width: ${width}px`, ratio && `--image-ratio: ${ratio}`]
   .filter(Boolean)
@@ -61,6 +62,7 @@ const figureStyle = [width && `--image-width: ${width}px`, ratio && `--image-rat
 <figure
   class:list={[styles.figure, !frameless && styles.framed]}
   style={figureStyle || undefined}
+  data-text-width={isLowResolution ? '' : undefined}
   data-datocms-content-link-group
   data-datocms-content-link-source={asset.format === 'gif' ? (asset.alt ?? undefined) : undefined}
 >
@@ -96,7 +98,7 @@ const figureStyle = [width && `--image-width: ${width}px`, ratio && `--image-rat
     )
   }
   {
-    isLowResolution && (
+    showsLabel && (
       <span class:list={[styles.lowResolution, 'caption']} data-datocms-nomd>
         Blurry on retina screens ({width}px, needs {minWidth}px)
       </span>
