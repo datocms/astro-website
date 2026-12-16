@@ -3,6 +3,7 @@ import { ImageZoom } from '~/components/ImageZoom';
 import { InViewVideo } from '~/components/InViewVideo';
 import { ResponsiveImage } from '~/components/ResponsiveImage';
 import { readFragment, type FragmentOf } from '~/lib/datocms/graphql';
+import { isDraftModeEnabled } from '~/lib/draftMode';
 import { ImageAssetFragment, ImageFragment } from './graphql';
 import styles from './style.module.css';
 
@@ -31,6 +32,14 @@ const fullSize =
 // The largest width on the screen, for a browser with no `sizes="auto"`. The
 // height limit (640px) is the same as in style.module.css.
 const maxWidth = Math.round(Math.min(1000, width ?? 1000, 640 * (ratio ?? Infinity)));
+
+// In draft mode, a label tells the editor that the file is too small: on a 2x
+// screen, it looks soft at its size in the column of an article (720px). From
+// 1.5 pixels of the file for each CSS pixel, an image looks sharp. An SVG has
+// no pixels.
+const minWidth = Math.round(1.5 * Math.min(720, 640 * (ratio ?? Infinity)));
+const isLowResolution =
+  isDraftModeEnabled(Astro) && asset.format !== 'svg' && !!width && width < minWidth;
 
 const figureStyle = [width && `--image-width: ${width}px`, ratio && `--image-ratio: ${ratio}`]
   .filter(Boolean)
@@ -84,6 +93,13 @@ const figureStyle = [width && `--image-width: ${width}px`, ratio && `--image-rat
           />
         )}
       </ImageZoom>
+    )
+  }
+  {
+    isLowResolution && (
+      <span class:list={[styles.lowResolution, 'caption']} data-datocms-nomd>
+        Blurry on retina screens ({width}px, needs {minWidth}px)
+      </span>
     )
   }
   {asset.title && <figcaption>{asset.title}</figcaption>}

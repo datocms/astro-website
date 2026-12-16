@@ -8,6 +8,8 @@
  * --image-max-width too.
  */
 .figure {
+  position: relative;
+
   --image-max-height: min(70svh, 640px);
   --image-max-width: min(
     100%,
@@ -34,4 +36,22 @@
 /* A framed image is a screenshot: a border shows its edge on the page. */
 .framed :global(:is(img, video)) {
   border: 1px solid var(--border-default);
+}
+
+/*
+ * Draft mode only: the file has too few pixels. The label is on the top edge
+ * of the image, at the left: it hides as little as possible. Its ground is
+ * solid, thus the image does not show through the text. The image is in the centre of the figure, thus half
+ * of the free width is at its left. A click goes through to the image.
+ */
+.lowResolution {
+  position: absolute;
+  top: 0;
+  left: calc((100% - var(--image-max-width)) / 2 + var(--space-2xs));
+  padding: var(--space-4xs) var(--space-2xs);
+  color: var(--text-on-inverse-strong);
+  background: var(--surface-inverse);
+  border-radius: var(--radius-full);
+  pointer-events: none;
+  translate: 0 -50%;
 }
