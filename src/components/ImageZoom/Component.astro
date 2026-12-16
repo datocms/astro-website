@@ -3,8 +3,9 @@ import styles from './style.module.css';
 
 interface Props {
   /**
-   * The address of the image at full size. Without it, the image does not
-   * open: the link has no address.
+   * The address of the image at full size. Without it, or when the image on
+   * the page is almost as large, the image does not open: the link has no
+   * address.
    */
   url?: string | null;
   /** The size of the file in px. The dialog opens at the final size of the image. */
@@ -30,7 +31,7 @@ const zoomRatio = width && height ? width / height : undefined;
 <image-zoom class={styles.root}>
   <a
     href={url ?? undefined}
-    class:list={[styles.media, url && styles.zoom]}
+    class={styles.media}
     data-image-zoom={url ? '' : undefined}
     data-zoom-width={url ? zoomWidth : undefined}
     data-zoom-ratio={url ? zoomRatio : undefined}
@@ -64,14 +65,55 @@ const zoomRatio = width && height ? width / height : undefined;
     return zoom;
   }
 
+  // The dialog must show the image at least this many times larger.
+  const MIN_ENLARGEMENT = 1.2;
+  // The free space around the dialog: two times --space-md.
+  const DIALOG_MARGIN = 40;
+
+  // The width of the image in the dialog follows the rules of style.module.css.
+  function canEnlarge(link: HTMLAnchorElement, image: HTMLImageElement) {
+    const fileWidth = parseFloat(link.dataset.zoomWidth ?? '');
+    const ratio = Number(link.dataset.zoomRatio);
+    // The size of the file is not known.
+    if (!fileWidth || !ratio) return true;
+    const pans = !matchMedia('(min-width: 768px)').matches;
+    const dialogWidth = Math.min(
+      fileWidth,
+      (innerHeight - DIALOG_MARGIN) * ratio,
+      pans ? Infinity : innerWidth - DIALOG_MARGIN,
+    );
+    return dialogWidth >= image.clientWidth * MIN_ENLARGEMENT;
+  }
+
   customElements.define(
     'image-zoom',
     class extends WebComponent {
+      #observer: ResizeObserver | undefined;
+
       parsedCallback() {
         const link = this.$<HTMLAnchorElement>(':scope > a');
-        // A small image has no zoom: the link has no address.
+        // Without an address, the image has no zoom.
         if (!link.hasAttribute('data-image-zoom')) return;
+
+        const url = link.href;
+        const label = link.getAttribute('aria-label') ?? '';
+        const image = link.querySelector('img');
+        if (image) {
+          // The size of the image changes with the screen: look again each time.
+          this.#observer = new ResizeObserver(() => {
+            if (canEnlarge(link, image)) {
+              link.href = url;
+              link.setAttribute('aria-label', label);
+            } else {
+              link.removeAttribute('href');
+              link.removeAttribute('aria-label');
+            }
+          });
+          this.#observer.observe(image);
+        }
+
         this.on(link, 'click', (event) => {
+          if (!link.hasAttribute('href')) return;
           if (event.metaKey || event.ctrlKey || event.shiftKey) return;
           const { dialog, img } = zoomDialog();
           event.preventDefault();
@@ -100,6 +142,11 @@ const zoomRatio = width && height ? width / height : undefined;
           }
           dialog.showModal();
         });
+      }
+
+      disconnectedCallback() {
+        super.disconnectedCallback();
+        this.#observer?.disconnect();
       }
     },
   );

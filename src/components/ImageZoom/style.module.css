@@ -9,11 +9,11 @@
   text-decoration: none;
 }
 
-.zoom {
+.media[href] {
   cursor: zoom-in;
 }
 
-.zoom:focus-visible {
+.media[href]:focus-visible {
   outline: 2px solid var(--border-strong);
   outline-offset: var(--space-4xs);
   border-radius: var(--radius-md);
@@ -24,7 +24,8 @@
   max-width: calc(100vw - 2 * var(--space-md));
   max-height: calc(100vh - 2 * var(--space-md));
   padding: 0;
-  overflow: hidden;
+  overflow: auto;
+  overscroll-behavior: contain;
   background: var(--surface-default);
   border: 0;
   border-radius: var(--radius-md);
@@ -46,13 +47,24 @@
  * The script knows the size of the file: the image is as large as the file,
  * but not larger than the screen. The small file shows at the same size
  * until the large file comes.
+ *
+ * On a phone, the image on the page already fills the width of the screen.
+ * Thus the dialog uses the height of the screen, and the visitor moves a
+ * wide image from side to side.
  */
 :global(dialog[data-image-zoom-dialog] img[data-sized]) {
-  width: min(
-    var(--zoom-width),
-    100vw - 2 * var(--space-md),
-    (100vh - 2 * var(--space-md)) * var(--zoom-ratio)
-  );
+  width: min(var(--zoom-width), (100svh - 2 * var(--space-md)) * var(--zoom-ratio));
+  max-width: none;
   height: auto;
   aspect-ratio: var(--zoom-ratio);
+}
+
+@media (min-width: 768px) {
+  :global(dialog[data-image-zoom-dialog] img[data-sized]) {
+    width: min(
+      var(--zoom-width),
+      100vw - 2 * var(--space-md),
+      (100svh - 2 * var(--space-md)) * var(--zoom-ratio)
+    );
+  }
 }
