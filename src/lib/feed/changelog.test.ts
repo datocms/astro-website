@@ -89,6 +89,7 @@ describe('changelogFeedContent', () => {
                 children: [span('a record')],
               },
               { type: 'inlineItem', item: 'post' },
+              { type: 'inlineItem', item: 'feature' },
             ],
           },
         ],
@@ -102,6 +103,12 @@ describe('changelogFeedContent', () => {
               parent: [{ slug: 'group' }],
             },
             { id: 'post', __typename: 'BlogPostRecord', title: 'A post', slug: 'a-post' },
+            {
+              id: 'feature',
+              __typename: 'PlanFeatureRecord',
+              name: 'A feature',
+              moreDetailsUrl: null,
+            },
           ],
         },
       ),
@@ -116,6 +123,8 @@ describe('changelogFeedContent', () => {
         '<a rel="nofollow" href="https://example.com/">a site</a>' +
         '<a href="https://www.datocms.com/docs/group/page#part">a record</a>' +
         '<a href="https://www.datocms.com/blog/a-post">A post</a>' +
+        // A plan feature without a page of its own goes to the pricing table.
+        '<a href="https://www.datocms.com/pricing">A feature</a>' +
         '</p>',
     );
   });
@@ -134,7 +143,7 @@ describe('changelogFeedContent', () => {
     expect(html).toBe('<p>the text</p>');
   });
 
-  it('draws an image, and prefers the image of the new UI', () => {
+  it('draws an image, with its title as the caption', () => {
     const asset = (name: string, format = 'png') => ({
       format,
       url: `https://www.datocms-assets.com/205/${name}.${format}`,
@@ -153,10 +162,9 @@ describe('changelogFeedContent', () => {
             {
               id: 'a',
               __typename: 'ImageRecord',
-              asset: asset('old'),
-              nextAsset: { ...asset('new'), alt: 'The "new" UI', title: 'A caption' },
+              asset: { ...asset('shot'), alt: 'The "new" UI', title: 'A caption' },
             },
-            { id: 'b', __typename: 'ImageRecord', asset: asset('anim', 'gif'), nextAsset: null },
+            { id: 'b', __typename: 'ImageRecord', asset: asset('anim', 'gif') },
           ],
         },
       ),
@@ -165,7 +173,7 @@ describe('changelogFeedContent', () => {
 
     expect(html).toBe(
       '<figure>' +
-        '<img src="https://www.datocms-assets.com/205/new.png?auto=format&amp;fit=max&amp;w=1400" alt="The &quot;new&quot; UI">' +
+        '<img src="https://www.datocms-assets.com/205/shot.png?auto=format&amp;fit=max&amp;w=1400" alt="The &quot;new&quot; UI">' +
         '<figcaption>A caption</figcaption>' +
         '</figure>' +
         // A GIF keeps its URL: the parameters stop the animation.
@@ -188,7 +196,6 @@ describe('changelogFeedContent', () => {
                 thumbnailUrl: 'https://image.mux.com/abc/thumbnail.jpg?time=2',
               },
             },
-            nextVideo: null,
           },
         ],
       }),

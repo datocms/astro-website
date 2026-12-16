@@ -22,8 +22,8 @@ import { ChangelogEntryUrlFragment } from '~/lib/datocms/gqlUrlBuilder/changelog
 import { CustomerStoryUrlFragment } from '~/lib/datocms/gqlUrlBuilder/customerStory';
 import { DocGroupUrlFragment } from '~/lib/datocms/gqlUrlBuilder/docGroup';
 import { DocPageUrlFragment } from '~/lib/datocms/gqlUrlBuilder/docPage';
-import { FeatureUrlFragment } from '~/lib/datocms/gqlUrlBuilder/feature';
 import { PartnerUrlFragment } from '~/lib/datocms/gqlUrlBuilder/partner';
+import { PlanFeatureUrlFragment } from '~/lib/datocms/gqlUrlBuilder/planFeature';
 import { PluginUrlFragment } from '~/lib/datocms/gqlUrlBuilder/plugin';
 import { ProductComparisonUrlFragment } from '~/lib/datocms/gqlUrlBuilder/productComparison';
 import { ShowcaseProjectUrlFragment } from '~/lib/datocms/gqlUrlBuilder/showcaseProject';
@@ -48,14 +48,10 @@ const FeedImageAssetFragment = graphql(/* GraphQL */ `
   }
 `);
 
-// As on the page, imageNext (the image of the new product UI) wins over image.
 const FeedImageFragment = graphql(
   /* GraphQL */ `
     fragment FeedImageFragment on ImageRecord {
       asset: image {
-        ...FeedImageAssetFragment
-      }
-      nextAsset: imageNext {
         ...FeedImageAssetFragment
       }
     }
@@ -74,14 +70,10 @@ const FeedVideoFileFragment = graphql(/* GraphQL */ `
   }
 `);
 
-// As on the page, videoNext wins over video.
 const FeedInternalVideoFragment = graphql(
   /* GraphQL */ `
     fragment FeedInternalVideoFragment on InternalVideoRecord {
       video {
-        ...FeedVideoFileFragment
-      }
-      nextVideo: videoNext {
         ...FeedVideoFileFragment
       }
     }
@@ -101,8 +93,8 @@ const linkUrlFragments = [
   CustomerStoryUrlFragment,
   DocGroupUrlFragment,
   DocPageUrlFragment,
-  FeatureUrlFragment,
   PartnerUrlFragment,
+  PlanFeatureUrlFragment,
   PluginUrlFragment,
   ProductComparisonUrlFragment,
   ShowcaseProjectUrlFragment,
@@ -134,8 +126,8 @@ const FeedTabsFragment = graphql(
               ...CustomerStoryUrlFragment
               ...DocGroupUrlFragment
               ...DocPageUrlFragment
-              ...FeatureUrlFragment
               ...PartnerUrlFragment
+              ...PlanFeatureUrlFragment
               ...PluginUrlFragment
               ...ProductComparisonUrlFragment
               ...ShowcaseProjectUrlFragment
@@ -165,10 +157,10 @@ const FeedTabsFragment = graphql(
               ... on DocPageRecord {
                 title
               }
-              ... on FeatureRecord {
-                seoH1
-              }
               ... on PartnerRecord {
+                name
+              }
+              ... on PlanFeatureRecord {
                 name
               }
               ... on PluginRecord {
@@ -226,8 +218,8 @@ export const ChangelogFeedItemFragment = graphql(
           ...CustomerStoryUrlFragment
           ...DocGroupUrlFragment
           ...DocPageUrlFragment
-          ...FeatureUrlFragment
           ...PartnerUrlFragment
+          ...PlanFeatureUrlFragment
           ...PluginUrlFragment
           ...ProductComparisonUrlFragment
           ...ShowcaseProjectUrlFragment
@@ -257,10 +249,10 @@ export const ChangelogFeedItemFragment = graphql(
           ... on DocPageRecord {
             title
           }
-          ... on FeatureRecord {
-            seoH1
-          }
           ... on PartnerRecord {
+            name
+          }
+          ... on PlanFeatureRecord {
             name
           }
           ... on PluginRecord {
@@ -316,9 +308,7 @@ type LinkedRecord = EntryContent['links'][number];
 function recordName(record: LinkedRecord): string {
   if ('title' in record) return record.title;
   if ('name' in record) return record.name;
-  if ('product' in record) return record.product;
-  // A feature can have no H1: as on the page, the link then has no text.
-  return record.seoH1 ?? '';
+  return record.product;
 }
 
 /** A Structured Text value of the entry: its content, or the content of a tab. */
@@ -347,7 +337,7 @@ function renderImage(
   block: FragmentOf<typeof FeedImageFragment>,
 ): string | null {
   const data = readFragment(FeedImageFragment, block);
-  const asset = readFragment(FeedImageAssetFragment, data.nextAsset ?? data.asset);
+  const asset = readFragment(FeedImageAssetFragment, data.asset);
   // The asset CDN keeps the animation of a GIF only without parameters, and
   // an SVG has no pixels to resize.
   const src = asset.format === 'gif' || asset.format === 'svg' ? asset.url : asset.resizedUrl;
@@ -370,7 +360,7 @@ function renderVideo(
   { entryUrl, watchVideoLabel }: ChangelogFeedOptions,
 ): string | null {
   const data = readFragment(FeedInternalVideoFragment, block);
-  const file = readFragment(FeedVideoFileFragment, data.nextVideo ?? data.video);
+  const file = readFragment(FeedVideoFileFragment, data.video);
   const poster = muxThumbnailUrl(file.video.thumbnailUrl, {
     width: Math.min(file.video.width, IMAGE_WIDTH),
   });
