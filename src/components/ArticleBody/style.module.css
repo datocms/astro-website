@@ -9,11 +9,14 @@
  * column: the other items (the table of contents, the figures) take it.
  *
  * --bleed: the distance that a figure or a block goes past each side of
- * the text. It is the free space at each side of the text, from 0 to
- * --bleed-max (80). The content is the container, thus 100cqi is its
- * width without the padding.
+ * the text. It is the free space at each side of the text (--bleed-space),
+ * up to --bleed-max (80). Below --bleed-min (40) it is 0: a small step past
+ * the text looks like an error. The factor 1000 in the clamp() makes this
+ * change immediate. The content is the container, thus 100cqi is its width
+ * without the padding.
  */
 .content {
+  --bleed-min: 40px;
   --bleed-max: 80px;
 
   display: grid;
@@ -26,7 +29,12 @@
 
 .text {
   --column-width: calc(var(--prose-measure) * var(--prose-size));
-  --bleed: clamp(0px, (100cqi - var(--column-width)) / 2, var(--bleed-max));
+  --bleed-space: calc((100cqi - var(--column-width)) / 2);
+  --bleed: clamp(
+    0px,
+    (var(--bleed-space) - var(--bleed-min)) * 1000,
+    min(var(--bleed-space), var(--bleed-max))
+  );
 
   width: var(--column-width);
   max-width: 100%;
@@ -81,9 +89,9 @@
    * free space at each side of the text is S = (100cqi - column) / 2. The
    * table (200px) is in the middle of the first grid column (S - 80), thus
    * its right edge is S / 2 + 60 from the edge of the viewport, and S / 2 - 60
-   * from the text. The bleed is that space minus 100px, from 0 to 80.
+   * from the text. The space for the bleed is that space minus 100px.
    */
   .content:has(> .toc) .text {
-    --bleed: clamp(0px, (100cqi - var(--column-width)) / 4 - 160px, var(--bleed-max));
+    --bleed-space: calc((100cqi - var(--column-width)) / 4 - 160px);
   }
 }
