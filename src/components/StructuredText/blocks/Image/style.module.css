@@ -1,11 +1,29 @@
 /* Prose styles the figure, the image and the caption. */
 /*
- * An image or a GIF is not wider than its file. A small image is in the
- * centre of the wide figure.
+ * An image or a GIF is not wider than its file, and not taller than
+ * --image-max-height. The height limit sets the width (the height times the
+ * ratio), thus the border and the corners stay on the edge of the image. A
+ * small image is in the centre of the wide figure. The Image of
+ * @datocms/astro has an inline max-width: the component gives it
+ * --image-max-width too.
  */
+.figure {
+  --image-max-height: min(70svh, 640px);
+  --image-max-width: min(
+    100%,
+    var(--image-width, 100%),
+    var(--image-max-height) * var(--image-ratio, 100)
+  );
+}
+
 .figure :global(:is(img, video)) {
-  max-width: min(100%, var(--image-width, 100%));
+  max-width: var(--image-max-width);
   margin-inline: auto;
+}
+
+/* A GIF keeps the ratio of its file. Prose gives 16 / 9 to each video. */
+.figure :global(video) {
+  aspect-ratio: var(--image-ratio, 16 / 9);
 }
 
 /* The caption is in the centre, below the image. */

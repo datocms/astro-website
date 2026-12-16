@@ -10,7 +10,8 @@ export const ImageAssetFragment = graphql(
       alt
       width
       height
-      responsiveImage(imgixParams: { w: 1000 }) {
+      # fit: max does not make a small file larger.
+      responsiveImage(imgixParams: { w: 1000, fit: max }) {
         ...ResponsiveImageFragment
       }
       lightboxImageUrl: url(imgixParams: { w: 2000, fit: max })

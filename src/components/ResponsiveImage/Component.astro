@@ -6,10 +6,22 @@ import { ResponsiveImageFragment } from './graphql';
 
 interface Props extends Omit<ComponentProps<typeof Image>, 'data'> {
   data: FragmentOf<typeof ResponsiveImageFragment>;
+  /**
+   * The file at the width of the original. It goes in the srcset when the
+   * query gives no file that is so wide: the CMS leaves out each step of the
+   * srcset that is wider than the original.
+   */
+  fullSize?: { url: string; width: number };
 }
 
-const { data, sizes, ...rest } = Astro.props;
-const image = readFragment(ResponsiveImageFragment, data);
+const { data, sizes, fullSize, ...rest } = Astro.props;
+const fragment = readFragment(ResponsiveImageFragment, data);
+
+const widths = [...(fragment.srcSet ?? '').matchAll(/ (\d+)w/g)].map((match) => Number(match[1]));
+const image =
+  fullSize && widths.length > 0 && Math.max(...widths) < fullSize.width
+    ? { ...fragment, srcSet: `${fragment.srcSet}, ${fullSize.url} ${fullSize.width}w` }
+    : fragment;
 
 /*
  * A lazy image gets `sizes="auto"`: the browser takes the source for the

@@ -14,16 +14,36 @@ const block = readFragment(ImageFragment, Astro.props.block);
 const { frameless } = block;
 const asset = readFragment(ImageAssetFragment, block.asset);
 
-// A large image opens at full size. Without JS, the link opens the image file.
-const zoomUrl = asset.width && asset.width > 1500 ? asset.lightboxImageUrl : null;
+const { width, height } = asset;
+const ratio = width && height ? width / height : undefined;
+
+// The file at full size. ImageZoom opens it only when it is larger than the
+// image on the page. Without JS, the link opens the image file.
+const zoomUrl = asset.format === 'svg' ? asset.url : asset.lightboxImageUrl;
+
+// The srcset of the query has no file between 1 and 1.5 times 1000px. The
+// file at full size (2000px maximum) adds the width of the original.
+const fullSize =
+  width && width <= 2000 && asset.lightboxImageUrl
+    ? { url: asset.lightboxImageUrl, width }
+    : undefined;
+
+// The largest width on the screen, for a browser with no `sizes="auto"`. The
+// height limit (640px) is the same as in style.module.css.
+const maxWidth = Math.round(Math.min(1000, width ?? 1000, 640 * (ratio ?? Infinity)));
+
+const figureStyle = [width && `--image-width: ${width}px`, ratio && `--image-ratio: ${ratio}`]
+  .filter(Boolean)
+  .join('; ');
 ---
 
 {
   /*
-  An image of the article. A GIF plays as a muted video in view. A large
-  image opens in a dialog. A framed image has a border. An image that is
-  narrower than the figure is in the centre of the figure: it does not
-  grow past its width.
+  An image of the article. A GIF plays as a muted video in view. An image
+  with more detail than the page shows opens in a dialog. A framed image
+  has a border. An image that is narrower than the figure is in the centre
+  of the figure: it does not grow past its width. A tall image gets
+  narrower, so that all of it shows on the screen.
   The figure is a group of Content Link. Its target comes from the alt of
   the image (stega in draft mode). A GIF is a video with no alt attribute:
   then the figure takes the alt as its source.
@@ -31,7 +51,7 @@ const zoomUrl = asset.width && asset.width > 1500 ? asset.lightboxImageUrl : nul
 }
 <figure
   class:list={[styles.figure, !frameless && styles.framed]}
-  style={asset.width ? `--image-width: ${asset.width}px` : undefined}
+  style={figureStyle || undefined}
   data-datocms-content-link-group
   data-datocms-content-link-source={asset.format === 'gif' ? (asset.alt ?? undefined) : undefined}
 >
@@ -39,18 +59,23 @@ const zoomUrl = asset.width && asset.width > 1500 ? asset.lightboxImageUrl : nul
     asset.format === 'gif' ? (
       <InViewVideo
         src={[
-          { src: `${asset.url}?fm=webm&w=900`, type: 'video/webm' },
-          { src: `${asset.url}?fm=mp4&w=900`, type: 'video/mp4' },
+          { src: `${asset.url}?fm=webm&fit=max&w=1440`, type: 'video/webm' },
+          { src: `${asset.url}?fm=mp4&fit=max&w=1440`, type: 'video/mp4' },
         ]}
-        poster={`${asset.url}?fm=jpg&fit=max&w=900`}
-        width={asset.width ?? undefined}
-        height={asset.height ?? undefined}
+        poster={`${asset.url}?fm=jpg&fit=max&w=1440`}
+        width={width ?? undefined}
+        height={height ?? undefined}
         label={asset.alt ?? undefined}
       />
     ) : (
-      <ImageZoom url={zoomUrl} width={asset.width} height={asset.height}>
+      <ImageZoom url={zoomUrl} width={width} height={height}>
         {asset.responsiveImage ? (
-          <ResponsiveImage data={asset.responsiveImage} />
+          <ResponsiveImage
+            data={asset.responsiveImage}
+            fullSize={fullSize}
+            sizes={`auto, (max-width: ${maxWidth}px) 100vw, ${maxWidth}px`}
+            imgStyle={{ maxWidth: 'var(--image-max-width)' }}
+          />
         ) : (
           <img
             alt={asset.alt ?? ''}
