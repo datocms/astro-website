@@ -77,6 +77,16 @@ type GridSize = { width: number; cardWidth: number };
 // in a row.
 export const FRAME_GRID: GridSize = { width: 945, cardWidth: 225 };
 
+// The smallest width of the screen of the frame, in px. With the dialog it
+// is wider: the toolbar of the asset has four buttons, and on a narrower
+// screen they go over the title of the sidebar.
+const FRAME_MIN_WIDTH = 1180;
+const DETAIL_MIN_WIDTH = 1270;
+const DETAIL_GRID: GridSize = {
+  ...FRAME_GRID,
+  width: FRAME_GRID.width + DETAIL_MIN_WIDTH - FRAME_MIN_WIDTH,
+};
+
 // The target width of a card in the fragments, in px. The cards are smaller
 // than in the cms, thus the box shows more of the grid.
 const FRAGMENT_CARD_WIDTH = 120;
@@ -235,10 +245,10 @@ export function MediaLibraryScene({
           : library
       }
       sequence={detail ? OPEN_ASSET_FOCAL_POINT_SEQUENCE : undefined}
-      minWidth={1180}
+      minWidth={detail ? DETAIL_MIN_WIDTH : FRAME_MIN_WIDTH}
       height={height}
     >
-      <Library clicked={detail} grid={FRAME_GRID} />
+      <Library clicked={detail} grid={detail ? DETAIL_GRID : FRAME_GRID} />
       {detail && <Detail over sequence locale="English" previewBox={{ width: 620, height: 460 }} />}
     </Scene>
   );

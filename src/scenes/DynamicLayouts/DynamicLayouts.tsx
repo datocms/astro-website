@@ -55,6 +55,19 @@ const STORY: EditorStory = {
 };
 
 /**
+ * The click on the line of the gap, in px from its left end. The menu opens
+ * under the click. Near the left end, the menu and the start of the blocks
+ * show on a phone too: the frame cuts the right of the form there.
+ */
+const CLICK_X = 40;
+
+/**
+ * The minimum width of the screen, in px. In a narrower screen, the aside
+ * cuts the right of the card of the Feature grid.
+ */
+const MIN_WIDTH = 1120;
+
+/**
  * The menu of the open gap: the block models, and the pointer on the
  * Feature grid, thus its card shows the preview and the description that
  * the developer gave it in the schema. The card is centered on the option.
@@ -74,6 +87,7 @@ function addMenu() {
         : { name, emoji },
     ),
     hovered: { index: SECTION_MODELS.indexOf(FEATURE_GRID) },
+    click: { x: CLICK_X },
   };
 }
 
@@ -136,10 +150,11 @@ export function DynamicLayoutsScene({
 }) {
   return (
     <EditorScene
+      minWidth={MIN_WIDTH}
       {...options}
       theme="purple"
       story={STORY}
-      description={`The record editor of DatoCMS with the landing page “${PAGE_TITLE}”. Its Sections field holds five blocks, one under the other: Hero, Feature grid, Logo wall and Testimonial, closed, each with its title, and Call to action, open, with its title, button label and link. The editor clicked the space under the Logo wall, and a menu opens there with the five kinds of block that the field accepts. The pointer is on Feature grid: a card shows a picture of the block, three features in a row, and the note “${FEATURE_GRID_DESCRIPTION}”.`}
+      description={`The record editor of DatoCMS with the landing page “${PAGE_TITLE}”. Its Sections field holds five blocks, one under the other: Hero, Feature grid, Logo wall and Testimonial, closed, each with its title, and Call to action, open, with its title, button label and link. The editor clicked the line under the Logo wall, and a menu opens under the pointer with the five kinds of block that the field accepts. The pointer is on Feature grid: a card shows a picture of the block, three features in a row, and the note “${FEATURE_GRID_DESCRIPTION}”.`}
       sequence={ADD_BLOCK_SEQUENCE}
     >
       <RecordForm title={PAGE_TITLE} icon={PAGE_ICON}>
