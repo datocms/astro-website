@@ -1,7 +1,8 @@
 /**
  * The auto-hide of a sticky header. The header hides when the visitor
- * scrolls down, and shows when the visitor scrolls up by SHOW_DISTANCE or
- * more. It stays at the top of the page and while it is pinned. A jump to
+ * scrolls down by HIDE_DISTANCE or more, and shows when the visitor scrolls
+ * up by SHOW_DISTANCE or more. The show distance is long: a visitor who goes
+ * back a few lines to read them again does not want the header. It stays at the top of the page and while it is pinned. A jump to
  * an anchor of the page does not show it: the header must not cover the
  * target.
  *
@@ -9,7 +10,8 @@
  * header moves it.
  */
 
-const SHOW_DISTANCE = 10;
+const SHOW_DISTANCE = 100;
+const HIDE_DISTANCE = 10;
 
 interface Options {
   /** The custom element of the header. The keyboard focus in it shows the header. */
@@ -32,7 +34,9 @@ interface Options {
 
 export function autoHideHeader({ header, threshold, pinned, onScroll, onReady, signal }: Options) {
   const root = document.documentElement;
-  let lastY = window.scrollY;
+  // The start of the distance: the lowest point of the page since the header
+  // hid, or the highest point since it showed.
+  let turnY = window.scrollY;
   let frame = 0;
   let jumping = false;
   let jumpTimer = 0;
@@ -49,13 +53,22 @@ export function autoHideHeader({ header, threshold, pinned, onScroll, onReady, s
 
     if (!scrolled) {
       setHidden(false);
-      lastY = y;
-    } else if (jumping || y > lastY) {
+      turnY = y;
+    } else if (jumping) {
       if (!pinned()) setHidden(true);
-      lastY = y;
-    } else if (lastY - y >= SHOW_DISTANCE) {
-      setHidden(false);
-      lastY = y;
+      turnY = y;
+    } else if (root.dataset.header === 'hidden') {
+      turnY = Math.max(turnY, y);
+      if (turnY - y >= SHOW_DISTANCE) {
+        setHidden(false);
+        turnY = y;
+      }
+    } else {
+      turnY = Math.min(turnY, y);
+      if (y - turnY >= HIDE_DISTANCE) {
+        if (!pinned()) setHidden(true);
+        turnY = y;
+      }
     }
   };
 

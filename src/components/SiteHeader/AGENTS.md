@@ -7,7 +7,7 @@ The header of the site and its dropdown cards. The system is in `DESIGN.md` ("Na
 82px, on the surface of the page or of the hero band, with no line at the bottom: it runs into the hero. The logo is at the left, the links start 40px after it, the actions are at the right. "Get Started" is a pill button.
 
 - The links (`.labelMedium`) are 40px pills like the chips. One tint pill (`--surface-inverse-faint`) slides between the items (300ms, `cubic-bezier(0.3, 0, 0, 1)`): to the item under the cursor or with the focus, else it rests on the open item or on the group of the page that the visitor reads.
-- The header sticks to the top. When the visitor scrolls down past it, it slides up out of view; when the visitor scrolls up by 10px or more, it slides back (200ms, the same curve). It stays while a card or the mobile menu is open, and while the pointer or the focus is in it.
+- The header sticks to the top. When the visitor scrolls down past it, by 10px or more, it slides up out of view; when the visitor scrolls up by 100px or more, it slides back (200ms, the same curve). It stays while a card or the mobile menu is open, and while the pointer or the focus is in it.
 - After a scroll of more than its height it is 64px tall and on the page ground on all pages, with a hairline at the bottom.
 - While it shows, `--header-offset` is its height (82px or 64px), else 0. Each sticky element adds it to its top (or uses `--sticky-offset`, which contains it), thus it moves down with the header.
 
