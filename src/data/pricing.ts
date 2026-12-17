@@ -14,9 +14,7 @@ export const seo = {
 };
 
 /** The plan change in the dashboard: it buys the Professional plan. */
-const purchaseHref = dashboardUrl(
-  '/personal-account/plan-billing/change?plan_id=899&utm_source=datocms&utm_medium=website&utm_campaign=pricing',
-);
+const purchaseHref = dashboardUrl('/personal-account/plan-billing/change?plan_id=899');
 
 interface PricingPlan {
   name: string;
