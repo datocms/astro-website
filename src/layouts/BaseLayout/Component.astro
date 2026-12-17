@@ -144,23 +144,7 @@ const pageMeta = extractFromSeoTags(stripStega(finalSeo));
 </script>
 
 <script>
-  import { getCookie, setCookie } from '~/lib/cookies';
   import { GOOGLE_ADS_CONVERSIONS } from '~/lib/googleAds';
-
-  const urlParams = new URLSearchParams(window.location.search);
-  const source = urlParams.get('utm_source');
-
-  if (source) {
-    const medium = urlParams.get('utm_medium');
-    const campaign = urlParams.get('utm_campaign');
-    const cookieContent = JSON.stringify({ source, medium, campaign });
-
-    setCookie('latestDatoUtm', cookieContent, 365);
-
-    if (!getCookie('datoUtm')) {
-      setCookie('datoUtm', cookieContent, 365);
-    }
-  }
 
   document.addEventListener('click', (e) => {
     const link = (e.target as Element).closest('a');

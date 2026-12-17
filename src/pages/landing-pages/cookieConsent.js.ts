@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { LINKEDIN_PARTNER_ID } from 'astro:env/client';
 import { CONSENT_COOKIE_NAME, hasMarketingConsent, visitorCountry } from '~/lib/consent';
 import { GOOGLE_ADS_ID } from '~/lib/googleAds';
+import captureSignupSource from '~/lib/signupSource/capture.js?raw';
 
 // Usage:
 // <script type="text/javascript" src="https://www.datocms.com/landing-pages/cookieConsent.js"></script>
@@ -16,6 +17,7 @@ window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
   : '';
 
 const scriptsToAddOnCookieConsent = `
+${captureSignupSource}
 var _gtag=document.createElement("script");_gtag.async=true;_gtag.src="https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}";document.head.appendChild(_gtag);
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GOOGLE_ADS_ID}");
 ${linkedinSnippet}
@@ -288,6 +290,11 @@ const cookieConsentScript = `
   if (choice === 'true') {
     onLoad(addScripts);
     return;
+  }
+
+  // Without consent, the source of the visit does not stay on the device.
+  for (const name of ['datoUtm', 'latestDatoUtm']) {
+    document.cookie = name + '=; max-age=0; path=/;' + cookieDomain() + ' samesite=none; secure';
   }
 
   if (choice === 'false') {
