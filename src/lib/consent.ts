@@ -43,7 +43,7 @@ export function visitorCountry(request: Request): string | null {
 
 export const CONSENT_COOKIE_NAME = 'cookies-accepted';
 
-// This function has the same logic as the cookie banner in cookieConsent.js.ts.
+// This function has the same logic as the cookie banner in src/lib/cookieConsent.
 // A visitor out of the GDPR countries does not see the banner and has consent.
 // A visitor in a GDPR country has consent only after a click on Accept. The
 // value of the cookie is 'true' after Accept and 'false' after Reject.
