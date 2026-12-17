@@ -11,6 +11,7 @@ import posthog from './posthog.js?raw';
 
 // The files with `?raw` go to the browser as they are: Vite does not compile
 // them. Thus they import nothing and use only syntax that the browsers know.
+// A tracker runs in a function: it puts each global that it needs on `window`.
 
 /** Puts a file in a block of its own, with the constants that it uses. */
 function block(code: string, constants: Record<string, string> = {}) {
@@ -29,9 +30,8 @@ export const trackingScript = [
 ].join('\n');
 
 /** Asks for the consent, then runs the tracking script. */
-export const bannerScript = block(banner, {
+export const bannerScript = block(`const runTrackers = () => {\n${trackingScript}\n};\n${banner}`, {
   CONSENT_COOKIE_NAME,
-  TRACKING_SCRIPT: trackingScript,
   BANNER_HTML: bannerHtml,
   BANNER_CSS: bannerCss,
 });

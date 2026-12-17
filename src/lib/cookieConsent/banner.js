@@ -1,16 +1,12 @@
-// The cookie banner. index.ts gives the constants in capitals.
+// The cookie banner. index.ts gives the constants in capitals and
+// `runTrackers`.
+//
+// Do not put the trackers in an inline script: the content security policy of
+// the dashboard blocks it. Do not get them with a second request: the server
+// of a different domain does not get the cookie and would send the banner
+// again.
 (() => {
-  // The tracking scripts go in an inline script, thus they run in the global
-  // scope (window.gtag, window.posthog). They are in this file, thus Accept
-  // sends no second request: the server of a different domain does not get
-  // the cookie and would send the banner again.
-  function addScripts() {
-    const script = document.createElement('script');
-    script.textContent = TRACKING_SCRIPT;
-    document.getElementsByTagName('head')[0].appendChild(script);
-  }
-
-  // The tracking scripts wait for the load of the page: they do not take
+  // The trackers wait for the load of the page: they do not take
   // the network from the content.
   function onLoad(cb) {
     if (document.readyState === 'complete') {
@@ -65,7 +61,7 @@
   const choice = getCookie(CONSENT_COOKIE_NAME);
 
   if (choice === 'true') {
-    onLoad(addScripts);
+    onLoad(runTrackers);
     return;
   }
 
@@ -91,7 +87,7 @@
     document.querySelector('.consent--cookies [data-consent]').addEventListener('click', () => {
       container.parentNode.removeChild(container);
       setCookie(CONSENT_COOKIE_NAME, 'true');
-      addScripts();
+      runTrackers();
     });
 
     document.querySelector('.consent--cookies [data-decline]').addEventListener('click', () => {
