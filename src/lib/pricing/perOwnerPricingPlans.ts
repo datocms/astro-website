@@ -11,4 +11,21 @@ export const [fetchPerOwnerPricingPlans, maybeInvalidatePerOwnerPricingPlans] = 
   },
 );
 
-export type Limit = RawApiTypes.PerOwnerPricingPlanAttributes['limits'][0];
+/**
+ * A limit whose value is a list of names. `null` means "no restriction".
+ * The API sends this type, but the types of `@datocms/dashboard-client` do
+ * not have it yet. When the client has it, remove this type, set `Limit` to
+ * the item type of `limits` again, and remove the cast in `planLimits`.
+ */
+export type AllowlistSystemLimit = {
+  id: string;
+  type: 'allowlist_system_limit';
+  allowed_values: string[] | null;
+};
+
+export type Limit = RawApiTypes.PerOwnerPricingPlanAttributes['limits'][0] | AllowlistSystemLimit;
+
+/** The limits of a plan, with the types that the client does not know yet. */
+export function planLimits(plan: RawApiTypes.PerOwnerPricingPlan): Limit[] {
+  return plan.attributes.limits as Limit[];
+}

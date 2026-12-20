@@ -4,6 +4,7 @@
 import type { RawApiTypes } from '@datocms/dashboard-client';
 import type { ComparisonCategory, ComparisonRow, PlanValue } from '~/data/pricing';
 import type { FragmentOf } from '~/lib/datocms/graphql';
+import { planLimits } from '~/lib/pricing/perOwnerPricingPlans';
 import {
   formatExtra,
   formatLimit,
@@ -32,14 +33,23 @@ const limitGroups = [
   },
 ];
 
-/** The limits in the dialog that compares the Free plan and the Professional plan. */
+/**
+ * The limits in the dialog that compares the Free plan and the Professional
+ * plan. A limit that the API does not send, or that has no pricing hint in
+ * the CMS, has no row.
+ */
 const freeLimitIds = [
   ...limitGroups.flatMap((group) => group.limits),
   'indexable_pages', // Site Search: Spiderable pages
+  // Who can read and change the content. The Free plan of the new pricing
+  // has no private projects, and only some built-in roles and API token types.
+  'private_sites',
+  'hardcoded_role_types',
+  'hardcoded_access_token_roles_and_api_access',
 ];
 
 function findLimit(plan: Plan, limitId: string) {
-  return plan.attributes.limits.find((limit) => limit.id === limitId);
+  return planLimits(plan).find((limit) => limit.id === limitId);
 }
 
 /** The categories of the limits of the Professional plan. Enterprise is "Custom". */

@@ -156,10 +156,70 @@ export const formatLimit = (limit: Limit) => {
     return `${formatLimitRaw(limit)} included per project`;
   }
 
-  return limit.extra_packet_amount
-    ? `${formatLimitRaw(limit)} included`
-    : `${formatLimitRaw(limit)}`;
+  if (limit.type === 'allowlist_system_limit') {
+    return formatLimitRaw(limit);
+  }
+
+  if (
+    limit.type === 'owner_managed_resource' ||
+    limit.type === 'shared_quota_managed_site_resource' ||
+    limit.type === 'shared_quota_metered_site_resource'
+  ) {
+    return limit.extra_packet_amount
+      ? `${formatLimitRaw(limit)} included`
+      : `${formatLimitRaw(limit)}`;
+  }
+
+  return unknownLimitType(limit);
 };
+
+// The names of the values of the allowlist limits. A value with no name
+// shows as it is.
+const allowlistNames: Record<string, Record<string, string>> = {
+  hardcoded_role_types: {
+    admin: 'Admin',
+    editor: 'Editor',
+    contributor: 'Contributor',
+    viewer: 'Viewer',
+  },
+  hardcoded_access_token_roles_and_api_access: {
+    readonly: 'Content read-only',
+    content_editor: 'Content editor',
+    site_search: 'Site Search',
+  },
+};
+
+// Joins the names as an English list: "A", "A and B", "A, B, and C".
+const joinNames = (names: string[]) =>
+  names.length <= 2 ? names.join(' and ') : `${names.slice(0, -1).join(', ')}, and ${names.at(-1)}`;
+
+// The name of an allowlist row says that the plan has the feature (for
+// example "Custom roles"). A null value means no restriction: the plan has
+// the feature, like an activable feature that is available. A list means
+// that the plan has only these values.
+export const formatAllowlist = (
+  limitId: string,
+  allowedValues: string[] | null,
+): string | boolean => {
+  if (!allowedValues) {
+    return true;
+  }
+
+  if (allowedValues.length === 0) {
+    return '-';
+  }
+
+  const names = allowedValues.map((value) => allowlistNames[limitId]?.[value] ?? value);
+
+  return `Only ${joinNames(names)}`;
+};
+
+// TypeScript fails on the call to this function when a type of limit has no
+// branch. The API can send a new type before this code knows it: then the
+// value is a dash, and the page does not fail.
+function unknownLimitType(_limit: never): string {
+  return '-';
+}
 
 export const formatLimitRaw = (limit: Limit): string | boolean => {
   if (limit.type === 'activable_feature' || limit.type === 'boolean_system_limit') {
@@ -181,7 +241,19 @@ export const formatLimitRaw = (limit: Limit): string | boolean => {
     return perMonth(limit.id, formatValue(limit.id, limit.free_of_charge_per_environment_usage));
   }
 
-  return perMonth(limit.id, formatValue(limit.id, limit.free_of_charge_usage));
+  if (
+    limit.type === 'owner_managed_resource' ||
+    limit.type === 'shared_quota_managed_site_resource' ||
+    limit.type === 'shared_quota_metered_site_resource'
+  ) {
+    return perMonth(limit.id, formatValue(limit.id, limit.free_of_charge_usage));
+  }
+
+  if (limit.type === 'allowlist_system_limit') {
+    return formatAllowlist(limit.id, limit.allowed_values);
+  }
+
+  return unknownLimitType(limit);
 };
 
 export const formatUpperBoundLimitRaw = (limit: Limit) => {
