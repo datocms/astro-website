@@ -14,10 +14,12 @@ export type ButtonVariant = 'accent' | 'solid' | 'soft';
 
 /**
  * The size of a button.
+ *   s  32px tall, the caption size: a dense header, such as the header of
+ *      the plan comparison.
  *   m  40px tall, the label size (the default).
  *   l  48px tall, the body size: a hero, a page closer.
  */
-export type ButtonSize = 'm' | 'l';
+export type ButtonSize = 's' | 'm' | 'l';
 
 export type { ContactPoint };
 
