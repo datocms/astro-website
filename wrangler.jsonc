@@ -3,7 +3,9 @@
   // cache) and `astro-website-draft` (the drafts, `env.draft`). They are two
   // Workers because the cache of a Worker does not separate its hostnames:
   // with one Worker, the draft host gives the public page from the cache.
-  // `CLOUDFLARE_ENV=draft` at build time selects the draft Worker.
+  // `CLOUDFLARE_ENV=draft` at build time selects the draft Worker. The
+  // `staging` branch deploys the same pair on staging-datocms.com:
+  // `CLOUDFLARE_ENV=staging` and `CLOUDFLARE_ENV=staging-draft`.
   "name": "astro-website",
   "main": "./src/worker.ts",
   "compatibility_date": "2026-11-01",
@@ -59,6 +61,47 @@
       "services": [
         { "binding": "UI_FONTS", "service": "datocms-ui-fonts" },
         { "binding": "DRAFT_SITE", "service": "astro-website-draft" },
+      ],
+      "version_metadata": { "binding": "CF_VERSION_METADATA" },
+    },
+
+    // The site of the `staging` branch. It is the same as the public Worker,
+    // on an other zone. DEPLOYMENT_DESTINATION `staging` keeps it out of the
+    // search engines and links it to the staging dashboard.
+    "staging": {
+      "name": "astro-website-staging",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [{ "pattern": "www.staging-datocms.com", "custom_domain": true }],
+      "vars": {
+        "DEPLOYMENT_DESTINATION": "staging",
+        "DRAFT_MODE_HOSTNAME": "www-draft.staging-datocms.com",
+      },
+      "kv_namespaces": [{ "binding": "DATA_SOURCES" }],
+      "triggers": { "crons": ["*/10 * * * *"] },
+      "services": [
+        { "binding": "UI_FONTS", "service": "datocms-ui-fonts" },
+        { "binding": "DRAFT_SITE", "service": "astro-website-staging-draft" },
+      ],
+      "version_metadata": { "binding": "CF_VERSION_METADATA" },
+    },
+
+    // The drafts of the `staging` branch.
+    "staging-draft": {
+      "name": "astro-website-staging-draft",
+      "cache": { "enabled": false },
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [{ "pattern": "www-draft.staging-datocms.com", "custom_domain": true }],
+      "vars": {
+        "DEPLOYMENT_DESTINATION": "staging",
+        "DRAFT_MODE_HOSTNAME": "www-draft.staging-datocms.com",
+      },
+      "kv_namespaces": [{ "binding": "DATA_SOURCES" }],
+      "triggers": { "crons": [] },
+      "services": [
+        { "binding": "UI_FONTS", "service": "datocms-ui-fonts" },
+        { "binding": "DRAFT_SITE", "service": "astro-website-staging-draft" },
       ],
       "version_metadata": { "binding": "CF_VERSION_METADATA" },
     },

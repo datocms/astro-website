@@ -439,14 +439,16 @@ export default defineConfig({
     {
       // The tools of the developers. They are not in src/pages/, thus they
       // have no route by default. Add their routes in `astro dev` and in the
-      // build of the draft Worker (`CLOUDFLARE_ENV=draft`), which has basic
-      // auth. The build of the public Worker does not have them. An injected
+      // build of the draft Workers (`CLOUDFLARE_ENV=draft` and
+      // `staging-draft`), which have basic auth. The builds of the public
+      // Workers do not have them. An injected
       // route has the origin "external", thus the integration "routes"
       // ignores it.
       name: 'dev-tools',
       hooks: {
         'astro:config:setup': ({ command, injectRoute }) => {
-          if (command !== 'dev' && process.env.CLOUDFLARE_ENV !== 'draft') return;
+          const draftBuild = ['draft', 'staging-draft'].includes(process.env.CLOUDFLARE_ENV ?? '');
+          if (command !== 'dev' && !draftBuild) return;
           injectRoute({
             pattern: '/dev/pxv-gallery',
             entrypoint: './src/dev/pxv-gallery.astro',

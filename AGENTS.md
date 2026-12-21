@@ -27,7 +27,7 @@ Read the voice in `BRAND.md` (sections 2, 4, 5 and 7) before you change any text
 - Emojis: the middleware (`pixelEmojis`, `src/components/PixelEmoji/html.ts`) draws each emoji in the text of a page as a pixel drawing, and keeps the character in a `visuallyHidden` span. Thus print an emoji of the CMS as text, and use `PixelEmoji` only for a drawing with its own size or animation. The pass does not change attributes, code (`pre`, `code`), `svg`, the islands, the product scenes and an element with `aria-hidden="true"`. To keep the system emojis in an element, give it `data-no-pixel-emoji`. A drawing is one more inline box: in a `flex` or `grid` parent, put the text in a `<span>`. The Markdown versions keep the characters. Each drawing has a rim of one cell (`src/components/PixelEmoji/rim.ts`), outside its box: a cell of the rim shows only where the art next to it is near the lightness of the ground (`--surface-ground`), thus white eyes have an edge on a light page. `/dev/emoji-pass` shows the rim on each ground. The parser is the `HTMLRewriter` of the Workers runtime, which Node does not have: after a change to the pass, open `/dev/emoji-pass`, where each row must say `ok`.
 - Highlighted code is in a cache in KV (`src/lib/code/pageCache.ts`): the snippets (`src/lib/code/highlight.ts`), the code blocks of the docs (`src/components/docs/Code/blockCache.ts`) and the Markdown texts with code blocks (`src/lib/code/markdownCache.ts`). A change to `ec.config.mjs` and a new version of Shiki or Expressive Code give new keys (`src/lib/code/versions.ts`). After each other change that gives a different HTML for the same code (a plugin of a Markdown processor, the theme or the languages of `highlight.ts`, the props of the docs `Code`), increase the `CACHE_VERSION` of that file: else the pages keep the old HTML for 30 days.
 - `ChatCover` draws the cover of a casual chat from its guests: the portrait is a continuous black and white photograph, never cells. Its theme comes from the slug of the chat (`themeFromSlug` in `src/lib/theme.ts`).
-- The dev tools (`/dev/face-gallery`, `/dev/pxv-gallery`, `/dev/cover-gallery`, `/dev/og-gallery`, `/dev/og-scenes`, `/dev/button-gallery`, `/dev/emoji-pass`) are in `src/dev/`, and the integration `dev-tools` in `astro.config.ts` adds their routes in `astro dev` and in the build of the draft Worker (`CLOUDFLARE_ENV=draft`, behind basic auth). The public Worker does not have them.
+- The dev tools (`/dev/face-gallery`, `/dev/pxv-gallery`, `/dev/cover-gallery`, `/dev/og-gallery`, `/dev/og-scenes`, `/dev/button-gallery`, `/dev/emoji-pass`) are in `src/dev/`, and the integration `dev-tools` in `astro.config.ts` adds their routes in `astro dev` and in the builds of the draft Workers (`CLOUDFLARE_ENV=draft` and `staging-draft`, behind basic auth). The public Workers do not have them.
 - After a new tarball of the scene kit in `vendor/`, run `npm install` and restart `astro dev`.
 
 ## Styling
@@ -241,11 +241,29 @@ Workers Builds deploys both Workers on each push to `main`. Both Workers are con
 - The build needs no secret.
 - Wrangler deploys the config that the build writes (`dist/server/wrangler.json`). A Worker refuses a build whose config has a different `name`: thus the draft Worker needs `CLOUDFLARE_ENV=draft`.
 
+### Staging
+
+The branch `staging` deploys the same pair on a different zone: `astro-website-staging` (`env.staging`, `www.staging-datocms.com`) and `astro-website-staging-draft` (`env.staging-draft`, `www-draft.staging-datocms.com`). They read the same DatoCMS project and environment as production. Push a branch to `staging` to show it before it goes to `main`.
+
+| Setting                   | `astro-website-staging`                     | `astro-website-staging-draft`                     |
+| ------------------------- | ------------------------------------------- | ------------------------------------------------- |
+| Production branch         | `staging`                                   | `staging`                                         |
+| Build command             | `npm run build:cloudflare`                  | `npm run build:cloudflare`                        |
+| Deploy command            | `npx wrangler deploy`                       | `npx wrangler deploy`                             |
+| Build variables           | `NODE_VERSION=22`, `CLOUDFLARE_ENV=staging` | `NODE_VERSION=22`, `CLOUDFLARE_ENV=staging-draft` |
+| Builds for other branches | off                                         | off                                               |
+
+- `scripts/build-cloudflare.sh` reads `cloudflare.build.staging.env` before `cloudflare.build.env` for the two staging Workers: `PUBLIC_HOSTNAME` is `www.staging-datocms.com` in their bundle.
+- `DEPLOYMENT_DESTINATION` is `staging`: the pages have `noindex`, and the links go to `dashboard.staging-datocms.com`.
+- The staging Workers have their own secrets (`wrangler secret put … --name astro-website-staging`). The Turnstile widget must allow both staging hostnames.
+
 To deploy by hand:
 
 ```
 npm run build:cloudflare && npx wrangler deploy
 CLOUDFLARE_ENV=draft npm run build:cloudflare && npx wrangler deploy
+CLOUDFLARE_ENV=staging npm run build:cloudflare && npx wrangler deploy
+CLOUDFLARE_ENV=staging-draft npm run build:cloudflare && npx wrangler deploy
 ```
 
 A deploy gives a new version id, and the pages in the cache have a tag with the id: after a deploy, each page is a MISS one time.
