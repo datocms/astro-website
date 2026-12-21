@@ -16,7 +16,7 @@
  *    own --code-* colours.
  *
  * 2. Text roles. Each ground has its canonical text roles:
- *      page     --text-on-page, -soft, -muted, -headline-muted
+ *      page     --text-on-page, -body, -soft, -muted, -headline-muted
  *      accent   --text-on-accent, -soft, -muted, -headline-muted
  *      inverse  --text-on-inverse-strong, --text-on-inverse, -soft, -muted,
  *               -headline-muted
@@ -26,7 +26,7 @@
  *    or display lockup only (large text: 24 px or more).
  *
  * 3. Contextual roles. A component that does not paint a ground uses the
- *    contextual roles: --text-primary, --text-soft, --text-muted,
+ *    contextual roles: --text-primary, --text-body, --text-soft, --text-muted,
  *    --text-headline-muted, --border-default, --border-strong, --text-accent,
  *    --text-positive, --text-negative. They are the roles of the ground that
  *    the element sits on, and they follow the ground, not the theme: a theme
@@ -803,6 +803,12 @@
 
   /* The page: the ink and its tints */
   --text-on-page: var(--theme-ink);
+  /*
+   * The text of a block of data (a table, a list of values). It is the
+   * primary text in the light scheme. The dark scheme makes it the running
+   * text at full strength: a block of data in the accent is hard to read.
+   */
+  --text-on-page-body: var(--text-on-page);
   --text-on-page-soft: color-mix(in srgb, var(--theme-ink) 80%, transparent);
   --text-on-page-muted: color-mix(
     in srgb,
@@ -866,6 +872,7 @@
    */
   --surface-ground: var(--_ground-surface, var(--surface-default));
   --text-primary: var(--_ground-text, var(--text-on-page));
+  --text-body: var(--_ground-text-body, var(--text-on-page-body));
   --text-soft: var(--_ground-text-soft, var(--text-on-page-soft));
   --text-muted: var(--_ground-text-muted, var(--text-on-page-muted));
   --text-headline-muted: var(--_ground-text-headline-muted, var(--text-on-page-headline-muted));
@@ -1128,6 +1135,7 @@
     color-mix(in oklab, var(--theme-accent) 20%, var(--theme-paper))
   );
   --text-on-page: var(--_ink-dark);
+  --text-on-page-body: var(--_page-ink-dark);
   --text-on-page-soft: color-mix(in srgb, var(--_page-ink-dark) 80%, transparent);
   --text-on-page-muted: color-mix(in srgb, var(--_page-ink-dark) 70%, transparent);
   --text-on-page-headline-muted: color-mix(
@@ -1187,6 +1195,7 @@
   --_ground-surface-accent-faint: initial;
   --_ground-surface: initial;
   --_ground-text: initial;
+  --_ground-text-body: initial;
   --_ground-text-soft: initial;
   --_ground-text-muted: initial;
   --_ground-text-headline-muted: initial;
@@ -1225,6 +1234,7 @@
 .surfaceAccent {
   --_ground-surface: var(--surface-accent);
   --_ground-text: var(--text-on-accent);
+  --_ground-text-body: var(--text-on-accent);
   --_ground-text-soft: var(--text-on-accent-soft);
   --_ground-text-muted: var(--text-on-accent-muted);
   --_ground-text-headline-muted: var(--text-on-accent-headline-muted);
@@ -1400,6 +1410,7 @@
 .surfaceInverse {
   --_ground-surface: var(--surface-inverse);
   --_ground-text: var(--text-on-inverse);
+  --_ground-text-body: var(--text-on-inverse);
   --_ground-text-soft: var(--text-on-inverse-soft);
   --_ground-text-muted: var(--text-on-inverse-muted);
   --_ground-text-headline-muted: var(--text-on-inverse-headline-muted);

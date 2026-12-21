@@ -170,7 +170,7 @@ export function audit(sheet: TokenSheet): Audit {
           for (const surface of family) {
             const surfaceColor =
               surface === '--surface-default' ? base : opaque(sheet, box, surface, base);
-            for (const role of ['--text-primary', '--text-soft', '--text-muted']) {
+            for (const role of ['--text-primary', '--text-body', '--text-soft', '--text-muted']) {
               if (
                 role === '--text-muted' &&
                 (PAGE_TINTS_WITHOUT_MUTED as readonly string[]).includes(surface)
@@ -218,7 +218,7 @@ export function audit(sheet: TokenSheet): Audit {
           if (ground === 'accent') {
             for (const surface of ACCENT_TINTS) {
               const surfaceColor = opaque(sheet, box, surface, main);
-              for (const role of ['--text-primary', '--text-soft', '--text-muted']) {
+              for (const role of ['--text-primary', '--text-body', '--text-soft', '--text-muted']) {
                 pair(
                   theme,
                   scheme,
@@ -255,7 +255,7 @@ export function audit(sheet: TokenSheet): Audit {
           if (inner === theme) continue;
           const nested = [...outer, { theme: inner }];
           const context = `${GROUND_CLASS[ground]} > [data-theme=${inner}]`;
-          for (const role of ['--text-primary', '--text-soft', '--text-muted']) {
+          for (const role of ['--text-primary', '--text-body', '--text-soft', '--text-muted']) {
             pair(theme, scheme, context, nested, role, GROUND_SURFACE[ground], main, AA_TEXT);
           }
         }
@@ -264,7 +264,7 @@ export function audit(sheet: TokenSheet): Audit {
       // A page window inside the inverse ground.
       const window = pagePath(theme, scheme, ['surfaceInverse'], ['surfacePage']);
       const windowColor = sheet.color(window, '--surface-default');
-      for (const role of ['--text-primary', '--text-soft', '--text-muted']) {
+      for (const role of ['--text-primary', '--text-body', '--text-soft', '--text-muted']) {
         pair(
           theme,
           scheme,

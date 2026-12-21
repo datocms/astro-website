@@ -96,6 +96,7 @@ export const SURFACE_FILES: Record<string, string[]> = {
 export const CANONICAL_ROLES: Record<Ground, Record<string, number>> = {
   page: {
     '--text-on-page': AA_TEXT,
+    '--text-on-page-body': AA_TEXT,
     '--text-on-page-soft': AA_TEXT,
     '--text-on-page-muted': AA_TEXT,
     '--text-on-page-headline-muted': AA_LARGE_TEXT,
@@ -122,6 +123,12 @@ export const CANONICAL_ROLES: Record<Ground, Record<string, number>> = {
 export const CONTEXTUAL_ROLES: Record<string, Record<Ground, string>> = {
   '--text-primary': {
     page: '--text-on-page',
+    accent: '--text-on-accent',
+    inverse: '--text-on-inverse',
+  },
+  /* The accent and the inverse have no separate body text: it is their primary text. */
+  '--text-body': {
+    page: '--text-on-page-body',
     accent: '--text-on-accent',
     inverse: '--text-on-inverse',
   },
