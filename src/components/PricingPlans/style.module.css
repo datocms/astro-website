@@ -1,29 +1,47 @@
 /*
- * Two full-bleed halves. The
- * left half is on a faint tint of the accent, thus it is a box as the right
- * half, not a part of the hero above it. The right half is on the accent
- * surface. Under 1152 the halves stack. From 1152 the outer padding of
- * each half is --content-inset-half, thus the text of each half is 500
- * wide at 1320 and above, and stays in the centred content column at 1920
- * and 2560.
+ * One band on a faint tint of the accent, thus it is a box, not a part of
+ * the hero above it. The cards are in the centred content column: one
+ * column under 768, two from 768, and one for each plan (--plans) from
+ * 1152. The band has no vertical padding: the cards touch the edges of the
+ * band. The lead plan (the one with a highlight) is on the accent surface.
+ *
+ * From 768 each card is a subgrid of five rows (name, tagline, price,
+ * button, features). Thus the prices and the buttons of the cards in a row
+ * are on the same line, also when the taglines have different lengths.
  */
 .pricingPlans {
   display: grid;
   grid-template-columns: 1fr;
+  padding-inline: var(--content-inset);
+  background: var(--surface-accent-faint);
+}
+
+@media (min-width: 768px) {
+  .pricingPlans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 1152px) {
   .pricingPlans {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(var(--plans), minmax(0, 1fr));
   }
 }
 
 .plan {
   display: flex;
   flex-direction: column;
-  gap: var(--section-padding-y);
-  padding: var(--section-padding-y) var(--section-padding-x);
-  background: var(--surface-accent-faint);
+  align-items: flex-start;
+  padding: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .plan {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
 }
 
 .accent {
@@ -31,66 +49,78 @@
   color: var(--text-on-accent);
 }
 
-@media (min-width: 1152px) {
-  .plan:first-child {
-    padding-inline-start: var(--content-inset-half);
-  }
-
-  .plan:last-child {
-    padding-inline-end: var(--content-inset-half);
-  }
+.tagline {
+  margin-top: var(--space-xs);
+  color: var(--text-muted);
+  /* The column is narrow: the lines of the tagline have similar lengths. */
+  text-wrap: balance;
 }
 
-.top {
+/* The name and the label of the lead plan are on one line. */
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.highlight {
+  padding: var(--space-4xs) var(--space-xs);
+  border: 1px solid currentcolor;
+  border-radius: var(--radius-full);
+}
+
+/*
+ * One amount for each card, the lowest price per month, with its unit on
+ * its baseline. The note under it gives the other billing.
+ */
+.price {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  gap: var(--space-3xs);
+  margin-top: var(--space-lg);
 }
 
-/* The quiet run of a two-tone headline: the headline-muted role of the ground (3:1, large text only). */
-.name {
-  color: var(--text-headline-muted);
+.unit {
+  margin-left: var(--space-4xs);
+  color: var(--text-muted);
 }
 
-.price {
-  margin-top: var(--space-md);
+.priceNote {
   color: var(--text-muted);
 }
 
 .button {
   margin-top: var(--space-lg);
+  justify-self: start;
+}
+
+.features {
+  align-self: start;
+  width: 100%;
+  margin-top: var(--space-xl);
 }
 
 /*
- * Each feature is 36px. The text has 10px below it and a 1px line
- * (text/muted at 70%) on the bottom edge, also below the last feature.
- * The gap between features is 10px.
+ * The text of each feature has 10px below it and a 1px line (text/muted at
+ * 70%) on the bottom edge. The last feature has no line. The gap between
+ * features is 10px.
  */
 .features li {
   position: relative;
   padding: 0 0 var(--space-2xs) var(--space-md);
   box-shadow: inset 0 -1px color-mix(in srgb, var(--text-muted) 70%, transparent);
   color: var(--text-muted);
+  /* No short last line, such as "10" alone after "up to". */
+  text-wrap: pretty;
 }
 
 .features li + li {
   margin-top: var(--space-2xs);
 }
 
-/*
- * From 768 to 1152 a plan has the full width. The features are in two
- * columns, thus the lines are not much longer than the text.
- */
-@media (min-width: 768px) and (max-width: 1151px) {
-  .features {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-2xs) var(--space-xl);
-  }
-
-  .features li + li {
-    margin-top: 0;
-  }
+.features li:last-child {
+  box-shadow: none;
 }
 
 .features li::before {

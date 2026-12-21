@@ -1,10 +1,18 @@
 // The cards and the columns of the plans of the dashboard API. The name and
-// the prices come from the API. The buttons are static copy: a plan with a
-// monthly price of zero gets the signup, each other plan gets its purchase
-// in the dashboard.
+// the prices come from the API. The tagline, the highlight and the features
+// come from `planCopy` (src/data/pricing.ts). The buttons are static copy: a plan with
+// a monthly price of zero gets the signup, each other plan gets its
+// purchase in the dashboard.
 import type { RawApiTypes } from '@datocms/dashboard-client';
 import { sortBy } from 'lodash-es';
-import { purchaseHref, signupHref, type PlanColumn, type PricingPlan } from '~/data/pricing';
+import {
+  purchaseHref,
+  signupHref,
+  type PlanColumn,
+  type PlanCopy,
+  type PlanPrice,
+  type PricingPlan,
+} from '~/data/pricing';
 
 type Plan = RawApiTypes.PerOwnerPricingPlan;
 
@@ -28,36 +36,43 @@ function yearlyPerMonth(plan: Plan) {
   return plan.attributes.yearly_price ? plan.attributes.yearly_price / 12 : null;
 }
 
-/** The price of the card of a plan. */
-export function formatPlanPrice(plan: Plan): string {
-  if (isFree(plan)) return 'Free';
+/**
+ * The price of the card of a plan. The amount is the lowest price per
+ * month: the yearly billing, as in the hero. The note gives the monthly
+ * billing. Thus the row of cards has one large number for each plan.
+ */
+export function formatPlanPrice(plan: Plan): PlanPrice {
+  if (isFree(plan)) return { amount: '€0', note: 'Forever' };
 
-  const monthly = `${euros(plan.attributes.monthly_price)}/month`;
+  const monthly = euros(plan.attributes.monthly_price);
   const yearly = yearlyPerMonth(plan);
 
   return yearly === null
-    ? `${monthly} billed monthly`
-    : `From ${euros(yearly)}/month billed yearly, or ${monthly} billed monthly`;
+    ? { amount: monthly, unit: '/month', note: 'Billed monthly' }
+    : { amount: euros(yearly), unit: '/month', note: `Billed yearly, or ${monthly} monthly` };
 }
 
-/** The price under the name of a plan in the comparison table. */
+/**
+ * The price under the name of a plan in the comparison table: the lowest
+ * price per month, as in the hero.
+ */
 export function formatPlanColumnPrice(plan: Plan): string {
-  if (isFree(plan)) return 'Free';
+  if (isFree(plan)) return '€0';
 
   const yearly = yearlyPerMonth(plan);
-  const lowest = yearly === null ? plan.attributes.monthly_price : yearly;
-
-  return `From ${euros(lowest)}/month`;
+  return `From ${euros(yearly ?? plan.attributes.monthly_price)}/month`;
 }
 
-export function planCard(plan: Plan): PricingPlan {
+export function planCard(plan: Plan, copy?: PlanCopy): PricingPlan {
   return {
     name: plan.attributes.name,
+    tagline: copy?.tagline,
+    highlight: copy?.highlight,
     price: formatPlanPrice(plan),
     button: isFree(plan)
       ? { label: 'Get started', href: signupHref, arrow: false }
       : { label: 'Purchase', href: purchaseHref(plan.id) },
-    features: [],
+    features: copy?.features ?? [],
   };
 }
 

@@ -20,33 +20,35 @@ describe('sortPlans', () => {
 });
 
 describe('formatPlanPrice', () => {
-  it('shows "Free" for a plan with no monthly price', () => {
-    expect(formatPlanPrice(free)).toBe('Free');
+  it('shows €0 forever for a plan with no monthly price', () => {
+    expect(formatPlanPrice(free)).toEqual({ amount: '€0', note: 'Forever' });
   });
 
-  it('shows the yearly price per month and the monthly price', () => {
-    expect(formatPlanPrice(launch)).toBe(
-      'From €25/month billed yearly, or €29/month billed monthly',
-    );
-    expect(formatPlanPrice(pro)).toBe(
-      'From €149/month billed yearly, or €199/month billed monthly',
-    );
+  it('shows the yearly price per month, with the monthly price in the note', () => {
+    expect(formatPlanPrice(launch)).toEqual({
+      amount: '€25',
+      unit: '/month',
+      note: 'Billed yearly, or €29 monthly',
+    });
+    expect(formatPlanPrice(pro).amount).toBe('€149');
   });
 
   it('shows only the monthly price when there is no yearly price', () => {
-    expect(formatPlanPrice(plan('4', 'X', 10, 0))).toBe('€10/month billed monthly');
+    expect(formatPlanPrice(plan('4', 'X', 10, 0))).toEqual({
+      amount: '€10',
+      unit: '/month',
+      note: 'Billed monthly',
+    });
   });
 
   it('shows two decimals when the price per month is not a whole number', () => {
-    expect(formatPlanPrice(plan('4', 'X', 10, 100))).toBe(
-      'From €8.33/month billed yearly, or €10/month billed monthly',
-    );
+    expect(formatPlanPrice(plan('4', 'X', 10, 100)).amount).toBe('€8.33');
   });
 });
 
 describe('formatPlanColumnPrice', () => {
   it('shows the lowest price per month', () => {
-    expect(formatPlanColumnPrice(free)).toBe('Free');
+    expect(formatPlanColumnPrice(free)).toBe('€0');
     expect(formatPlanColumnPrice(launch)).toBe('From €25/month');
     expect(formatPlanColumnPrice(plan('4', 'X', 10, 0))).toBe('From €10/month');
   });
@@ -56,5 +58,11 @@ describe('planCard', () => {
   it('links a paid plan to its purchase, and the free plan to the signup', () => {
     expect(planCard(launch).button.href).toContain('plan_id=2');
     expect(planCard(free).button.href).toMatch(/\/signup$/);
+  });
+
+  it('takes the tagline, the highlight, and the features from the copy', () => {
+    const copy = { tagline: 'For teams.', highlight: 'Our pick', features: ['10 collaborators'] };
+    expect(planCard(launch, copy)).toMatchObject(copy);
+    expect(planCard(launch).features).toEqual([]);
   });
 });

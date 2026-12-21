@@ -13,7 +13,6 @@ import { Hero } from '~/components/Hero';
 import { JsonLd } from '~/components/JsonLd';
 import { PageCloser } from '~/components/PageCloser';
 import { PlanComparison } from '~/components/PlanComparison';
-import { PricingOffers } from '~/components/PricingOffers';
 import { PricingPlans } from '~/components/PricingPlans';
 import * as pricing from '~/data/pricing';
 import Layout from '~/layouts/Layout.astro';
@@ -77,8 +76,12 @@ const jsonLd: WithContext<FAQPage> | null =
   <meta slot="head" name="datocms-md-title" content="DatoCMS Pricing" />
 
   <Hero {...pricing.hero} variant="page" typewriter />
-  <PricingPlans plans={[...plans.map(planCard), pricing.enterprisePlan]} />
-  <PricingOffers {...pricing.offers} />
+  <PricingPlans
+    plans={[
+      ...plans.map((plan) => planCard(plan, pricing.planCopy[plan.attributes.name])),
+      pricing.enterprisePlan,
+    ]}
+  />
   <PlanComparison
     {...pricing.comparison}
     columns={[...plans.map(planColumn), pricing.enterpriseColumn]}

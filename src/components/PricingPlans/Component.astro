@@ -8,41 +8,39 @@ type Props = PricingPlansData;
 const { plans } = Astro.props;
 ---
 
-<section class={styles.pricingPlans}>
+<section class={styles.pricingPlans} style={`--plans: ${plans.length}`}>
   {
-    plans.map((plan, i) => (
-      <article
-        class:list={[styles.plan, i === plans.length - 1 && [styles.accent, 'surfaceAccent']]}
-      >
-        <div class={styles.top}>
-          <h2 class:list={[styles.title, 'headline']}>
-            <span class={styles.name}>{plan.name}</span>
-            {plan.tagline && (
-              <>
-                <br />
-                {plan.tagline}
-              </>
-            )}
-          </h2>
-          <p class:list={[styles.price, 'body', 'tabular']}>{plan.price}</p>
-          <Button
-            variant={plan.button.variant}
-            arrow={plan.button.arrow}
-            href={plan.button.href}
-            contact={plan.button.contact}
-            size="l"
-            class={styles.button}
-          >
-            {plan.button.label}
-          </Button>
+    plans.map((plan) => (
+      <article class:list={[styles.plan, plan.highlight && [styles.accent, 'surfaceAccent']]}>
+        <h2 class:list={[styles.name, 'title']}>
+          {plan.name}
+          {plan.highlight && (
+            <span class:list={[styles.highlight, 'labelMedium']}>{plan.highlight}</span>
+          )}
+        </h2>
+        <p class:list={[styles.tagline, 'bodyLong']}>{plan.tagline}</p>
+        <div class={styles.price}>
+          <p>
+            <span class:list={['headline', 'tabular']}>{plan.price.amount}</span>
+            {plan.price.unit && <span class:list={[styles.unit, 'body']}>{plan.price.unit}</span>}
+          </p>
+          <p class:list={[styles.priceNote, 'caption']}>{plan.price.note}</p>
         </div>
-        {plan.features.length > 0 && (
-          <ul class:list={[styles.features, 'body', 'tabular']}>
-            {plan.features.map((f) => (
-              <li>{f}</li>
-            ))}
-          </ul>
-        )}
+        <Button
+          variant={plan.button.variant}
+          arrow={plan.button.arrow}
+          href={plan.button.href}
+          contact={plan.button.contact}
+          size="l"
+          class={styles.button}
+        >
+          {plan.button.label}
+        </Button>
+        <ul class:list={[styles.features, 'caption', 'tabular']}>
+          {plan.features.map((f) => (
+            <li>{f}</li>
+          ))}
+        </ul>
       </article>
     ))
   }
