@@ -1,5 +1,5 @@
 ---
-import { ChevronRight, Info, Search } from 'lucide';
+import { Check, ChevronRight, Info, Search } from 'lucide';
 import { render as renderAsPlainText } from 'datocms-structured-text-to-plain-text';
 import { Button } from '~/components/Button';
 import { Icon } from '~/components/Icon';
@@ -15,7 +15,6 @@ import { sitePath } from '~/lib/datocms/gqlUrlBuilder/planFeature';
 import { readFragment, type FragmentOf } from '~/lib/datocms/graphql';
 import { planLimits } from '~/lib/pricing/perOwnerPricingPlans';
 import { formatLimitRaw } from '~/lib/pricing/planLimitsHelpers';
-import checkCircle from '~/svg/icons/check-circle-fill.svg?raw';
 import { PlanComparisonFeatureGroupFragment } from './graphql';
 import styles from './style.module.css';
 
@@ -77,6 +76,17 @@ const categories: (Omit<ComparisonCategory, 'rows'> & { rows: Row[] })[] = [
   }),
 ];
 
+// A row and the sub-rows after it make one group: the pointer tints the
+// group, and the space around the group is the same above and below.
+function groupRows<T extends { sub?: boolean }>(rows: T[]): T[][] {
+  const groups: T[][] = [];
+  for (const row of rows) {
+    if (row.sub && groups.length > 0) groups.at(-1)!.push(row);
+    else groups.push([row]);
+  }
+  return groups;
+}
+
 const id = (s: string) =>
   s
     .toLowerCase()
@@ -96,17 +106,6 @@ const id = (s: string) =>
     <div data-table-start></div>
     <div class={styles.header} data-header data-datocms-nomd>
       <div class={styles.searchCell}>
-        <label class={styles.search}>
-          <span class="visuallyHidden">Filter features</span>
-          <Icon icon={Search} width="24" height="24" />
-          <input
-            type="search"
-            class="title"
-            placeholder="Filter features…"
-            autocomplete="off"
-            data-search
-          />
-        </label>
         {
           differencesLabel && (
             <label class:list={[styles.differences, 'labelMedium']}>
@@ -116,6 +115,17 @@ const id = (s: string) =>
             </label>
           )
         }
+        <label class={styles.search}>
+          <span class="visuallyHidden">Filter features</span>
+          <Icon icon={Search} width="16" height="16" />
+          <input
+            type="search"
+            class="body"
+            placeholder="Filter features…"
+            autocomplete="off"
+            data-search
+          />
+        </label>
       </div>
       {
         columns.map((col) => (
@@ -124,7 +134,12 @@ const id = (s: string) =>
               <p class="title">{col.name}</p>
               <p class:list={[styles.muted, 'body', 'tabular']}>{col.price}</p>
             </div>
-            <Button variant={col.button.variant} arrow={col.button.arrow} href={col.button.href}>
+            <Button
+              variant={col.button.variant}
+              size="s"
+              arrow={col.button.arrow}
+              href={col.button.href}
+            >
               {col.button.label}
             </Button>
           </div>
@@ -147,95 +162,98 @@ const id = (s: string) =>
             </span>
           </summary>
           <div role="list">
-            {cat.rows.map((row) => {
-              const hasInfo = Boolean(row.info || row.infoText);
-              const tipId = hasInfo ? `tip-${id(cat.title)}-${id(row.feature)}` : undefined;
-              // The search finds the name and the keywords of the row.
-              const searchText = [row.feature, row.keywords]
-                .filter(Boolean)
-                .join(' ')
-                .toLowerCase();
-              return (
-                <div
-                  class:list={[styles.row, row.sub && styles.subRow]}
-                  role="listitem"
-                  aria-level={row.sub ? 2 : undefined}
-                  data-row
-                  data-name={searchText}
-                  data-same={row.values.every((value) => value === row.values[0]) || undefined}
-                >
-                  <div class={styles.feature}>
-                    <span class="body" data-datocms-as-tag="h4">
-                      {row.feature}
-                    </span>
-                    {hasInfo && (
-                      <span class={styles.info}>
-                        <button
-                          type="button"
-                          class={styles.infoButton}
-                          aria-describedby={tipId}
-                          aria-expanded="false"
-                          data-info-button
-                          data-datocms-nomd
-                        >
-                          <span class="visuallyHidden">About {row.feature}</span>
-                          <Icon icon={Info} width="16" height="16" />
-                        </button>
-                        {/* A bubble with a link is not a tooltip: a tooltip has no interactive content. */}
-                        <span
-                          id={tipId}
-                          role={row.moreUrl ? undefined : 'tooltip'}
-                          class:list={[styles.tooltip, 'body']}
-                          data-bubble
-                          data-datocms-as-tag="p"
-                        >
-                          {row.infoText ? <InlineParagraphs data={row.infoText} /> : row.info}
-                          {row.moreUrl && (
-                            <>
-                              {' '}
-                              <a class={styles.tooltipLink} href={row.moreUrl}>
-                                Learn more<span aria-hidden="true"> →</span>
-                              </a>
-                            </>
-                          )}
-                        </span>
-                      </span>
-                    )}
-                  </div>
-                  {row.values.map((value: PlanValue, i) => (
+            {groupRows(cat.rows).map((group) => (
+              <div class={styles.group} role="none">
+                {group.map((row) => {
+                  const hasInfo = Boolean(row.info || row.infoText);
+                  const tipId = hasInfo ? `tip-${id(cat.title)}-${id(row.feature)}` : undefined;
+                  // The search finds the name and the keywords of the row.
+                  const searchText = [row.feature, row.keywords]
+                    .filter(Boolean)
+                    .join(' ')
+                    .toLowerCase();
+                  return (
                     <div
-                      class:list={[
-                        styles.value,
-                        i === row.values.length - 1 && styles.enterprise,
-                        'body',
-                        'tabular',
-                      ]}
+                      class:list={[styles.row, row.sub && styles.subRow]}
+                      role="listitem"
+                      aria-level={row.sub ? 2 : undefined}
+                      data-row
+                      data-name={searchText}
+                      data-same={row.values.every((value) => value === row.values[0]) || undefined}
                     >
-                      <span class="visuallyHidden">{columns[i]!.name}: </span>
-                      {value === true ? (
-                        <span class={styles.check}>
-                          <span class={styles.checkIcon} aria-hidden="true">
-                            <Fragment set:html={checkCircle} />
+                      <div class={styles.feature}>
+                        {/* The name of a sub-row has the size of the values. */}
+                        <span class={row.sub ? 'caption' : 'body'} data-datocms-as-tag="h4">
+                          {row.feature}
+                        </span>
+                        {hasInfo && (
+                          <span class:list={[styles.info, row.sub ? 'caption' : 'body']}>
+                            <button
+                              type="button"
+                              class={styles.infoButton}
+                              aria-describedby={tipId}
+                              aria-expanded="false"
+                              data-info-button
+                              data-datocms-nomd
+                            >
+                              <span class="visuallyHidden">About {row.feature}</span>
+                              <Icon icon={Info} />
+                            </button>
+                            {/* A bubble with a link is not a tooltip: a tooltip has no interactive content. */}
+                            <span
+                              id={tipId}
+                              role={row.moreUrl ? undefined : 'tooltip'}
+                              class:list={[styles.tooltip, 'body']}
+                              data-bubble
+                              data-datocms-as-tag="p"
+                            >
+                              {row.infoText ? <InlineParagraphs data={row.infoText} /> : row.info}
+                              {row.moreUrl && (
+                                <>
+                                  {' '}
+                                  <a class={styles.tooltipLink} href={row.moreUrl}>
+                                    Learn more<span aria-hidden="true"> →</span>
+                                  </a>
+                                </>
+                              )}
+                            </span>
                           </span>
-                          <span class="visuallyHidden">Included</span>
-                        </span>
-                      ) : value === false ? (
-                        <span class={styles.dash}>
-                          <span class="visuallyHidden">Not included</span>
-                        </span>
-                      ) : (
-                        value.split('\n').map((line, j) => (
-                          <>
-                            {j > 0 && ' '}
-                            <span class:list={[j > 0 && styles.valueNote]}>{line}</span>
-                          </>
-                        ))
-                      )}
+                        )}
+                      </div>
+                      {row.values.map((value: PlanValue, i) => (
+                        <div
+                          class:list={[
+                            styles.value,
+                            i === row.values.length - 1 && styles.enterprise,
+                            'caption',
+                            'tabular',
+                          ]}
+                        >
+                          <span class="visuallyHidden">{columns[i]!.name}: </span>
+                          {value === true ? (
+                            <span class={styles.check}>
+                              <Icon icon={Check} />
+                              <span class="visuallyHidden">Included</span>
+                            </span>
+                          ) : value === false ? (
+                            <span class={styles.dash}>
+                              <span class="visuallyHidden">Not included</span>
+                            </span>
+                          ) : (
+                            value.split('\n').map((line, j) => (
+                              <>
+                                {j > 0 && ' '}
+                                <span class:list={[j > 0 && styles.valueNote]}>{line}</span>
+                              </>
+                            ))
+                          )}
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              );
-            })}
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </details>
       ))
@@ -391,6 +409,16 @@ const id = (s: string) =>
                 (!onlyDifferences || !row.hasAttribute('data-same'));
               row.hidden = !match;
               if (match) count += 1;
+            }
+            // A sub-row is a part of the row at the top of its group. When a
+            // sub-row shows, that row shows too, as its context. The count
+            // does not include it.
+            for (const row of rows) {
+              if (row.hidden || !row.hasAttribute('aria-level')) continue;
+              const title = row.parentElement?.querySelector<HTMLElement>(
+                '[data-row]:not([aria-level])',
+              );
+              if (title) title.hidden = false;
             }
             total += count;
             cat.hidden = count === 0;
