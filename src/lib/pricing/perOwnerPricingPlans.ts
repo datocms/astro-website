@@ -1,10 +1,12 @@
 import { buildClient, type RawApiTypes } from '@datocms/dashboard-client';
+import { DASHBOARD_API_BASE_URL } from 'astro:env/server';
 import { dataSource } from '~/lib/dataSource';
 
 export const [fetchPerOwnerPricingPlans, maybeInvalidatePerOwnerPricingPlans] = dataSource(
   'per-owner-pricing-plans',
   async () => {
-    const client = buildClient({ apiToken: undefined } as any);
+    // Without DASHBOARD_API_BASE_URL, the client uses the production API.
+    const client = buildClient({ apiToken: undefined, baseUrl: DASHBOARD_API_BASE_URL } as any);
     const { data } = await client.perOwnerPricingPlans.rawList();
 
     return data;
