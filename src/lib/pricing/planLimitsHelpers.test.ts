@@ -17,25 +17,11 @@ const allowlist = (id: string, allowed_values: string[] | null): Limit => ({
 });
 
 describe('allowlist limits', () => {
-  it('lists the built-in roles in the order of the API', () => {
-    expect(formatLimitRaw(allowlist(roles, ['admin', 'viewer']))).toBe('Only Admin and Viewer');
-    expect(formatLimitRaw(allowlist(roles, ['admin', 'editor', 'contributor', 'viewer']))).toBe(
-      'Only Admin, Editor, Contributor, and Viewer',
-    );
-  });
-
-  it('lists the built-in API token types', () => {
+  it('shows the feature as missing when the plan has a list', () => {
+    expect(formatLimitRaw(allowlist(roles, ['admin', 'viewer']))).toBe(false);
     expect(formatLimitRaw(allowlist(tokens, ['readonly', 'content_editor', 'site_search']))).toBe(
-      'Only Content read-only, Content editor, and Site Search',
+      false,
     );
-  });
-
-  it('writes a list of one name with no "and"', () => {
-    expect(formatLimitRaw(allowlist(roles, ['admin']))).toBe('Only Admin');
-  });
-
-  it('shows a dash for an empty list', () => {
-    expect(formatLimitRaw(allowlist(roles, []))).toBe('-');
   });
 
   it('shows the feature as present for null, like an activable feature', () => {
@@ -45,13 +31,9 @@ describe('allowlist limits', () => {
     expect(formatLimit(allowlist(roles, null))).toBe(true);
   });
 
-  it('shows an unknown value as it is', () => {
-    expect(formatLimitRaw(allowlist(roles, ['admin', 'owner']))).toBe('Only Admin and owner');
-  });
-
   it('is not a quota', () => {
     const limit = allowlist(roles, ['admin', 'viewer']);
-    expect(formatLimit(limit)).toBe('Only Admin and Viewer');
+    expect(formatLimit(limit)).toBe(false);
     expect(formatExtra(limit)).toBeNull();
     expect(formatUpperBoundLimitRaw(limit)).toBeUndefined();
   });

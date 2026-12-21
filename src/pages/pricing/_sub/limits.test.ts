@@ -1,10 +1,18 @@
 import type { RawApiTypes } from '@datocms/dashboard-client';
 import { describe, expect, it } from 'vitest';
 import type { Limit } from '~/lib/pricing/perOwnerPricingPlans';
-import { allowlistSubRowValues, limitCategories, limitValue } from './limits';
+import { allowlistSubRowValues, extraValue, limitCategories, limitValue } from './limits';
 
+// A plan of the tests can have up to 10 projects, unless it sends its own
+// limit of projects.
 const plan = (limits: Limit[]) =>
-  ({ attributes: { limits } }) as unknown as RawApiTypes.PerOwnerPricingPlan;
+  ({
+    attributes: {
+      limits: limits.some((limit) => limit.id === 'sites')
+        ? limits
+        : [...limits, quota('sites', 10)],
+    },
+  }) as unknown as RawApiTypes.PerOwnerPricingPlan;
 
 const hint = (apiId: string, name: string) => ({
   apiId,
@@ -40,7 +48,7 @@ const accessTokens = quota('access_tokens', 15);
 
 describe('limitValue', () => {
   it('shows a dash when the plan does not send the limit', () => {
-    expect(limitValue(undefined)).toBe('-');
+    expect(limitValue(undefined)).toBe(false);
   });
 
   it('shows a boolean for an activable feature', () => {
@@ -48,12 +56,16 @@ describe('limitValue', () => {
     expect(limitValue(privateSites(false))).toBe(false);
   });
 
-  it('shows the list of an allowlist, or a check when there is no list', () => {
-    expect(limitValue(roleTypes(['admin', 'viewer']))).toBe('Only Admin and Viewer');
+  it('shows a dash for an allowlist with a list, or a check when there is no list', () => {
+    expect(limitValue(roleTypes(['admin', 'viewer']))).toBe(false);
     expect(limitValue(roleTypes(null))).toBe(true);
   });
 
-  it('adds the price of the extra packets and the upper bound', () => {
+  it('shows a dash when the plan includes none and cannot buy more', () => {
+    expect(limitValue(quota('sandbox_environments', 0))).toBe(false);
+  });
+
+  it('gives the included value, and the extra packets in their own value', () => {
     const users = {
       id: 'users',
       type: 'per_site_quota_managed_site_resource',
@@ -62,9 +74,8 @@ describe('limitValue', () => {
       extra_packet_amount: 1,
       extra_packet_price: 9,
     } as Limit;
-    expect(limitValue(users)).toBe(
-      '2 included per project\n€9/mo per extra collaborator, up to 10',
-    );
+    expect(limitValue(users)).toBe('2 per project');
+    expect(extraValue(users)).toBe('€9 each, up to 10');
   });
 });
 
@@ -94,24 +105,12 @@ describe('limitCategories', () => {
       plan([roles, roleTypes(null), accessTokens]),
     ];
     expect(rows(plans)).toEqual([
-      [
-        'Roles',
-        '2 included per project',
-        '3 included per project',
-        '15 included per project',
-        'Custom',
-      ],
+      ['Roles', '2 per project', '3 per project', '15 per project', 'Custom'],
       ['  Admin', true, true, true, true],
       ['  Viewer', true, true, true, true],
       ['  Editor', false, true, true, true],
       ['  Custom roles', false, false, true, true],
-      [
-        'API tokens',
-        '15 included per project',
-        '15 included per project',
-        '15 included per project',
-        'Custom',
-      ],
+      ['API tokens', '15 per project', '15 per project', '15 per project', 'Custom'],
       ['  Content read-only', true, true, true, true],
       ['  Custom API token permissions', false, true, true, true],
     ]);
@@ -146,23 +145,28 @@ describe('limitCategories', () => {
   it('shows no sub-rows when no plan has a list', () => {
     const plans = [plan([roles, roleTypes(null), accessTokens]), plan([roles, accessTokens])];
     expect(rows(plans)).toEqual([
-      ['Roles', '15 included per project', '15 included per project', 'Custom'],
-      ['API tokens', '15 included per project', '15 included per project', 'Custom'],
+      ['Roles', '15 per project', '15 per project', 'Custom'],
+      ['API tokens', '15 per project', '15 per project', 'Custom'],
     ]);
   });
 
   it('gives a check to a plan that does not send the allowlist limit', () => {
     const plans = [plan([roles, roleTypes(['admin'])]), plan([roles])];
     expect(rows(plans)).toEqual([
-      ['Roles', '1 included per project', '15 included per project', 'Custom'],
+      ['Roles', '1 per project', '15 per project', 'Custom'],
       ['  Admin', true, true, true],
       ['  Custom roles', false, true, true],
     ]);
   });
 
+  it('leaves out "per project" on a plan with one project', () => {
+    const plans = [plan([roles, quota('sites', 1)]), plan([roles])];
+    expect(rows(plans)).toEqual([['Roles', '15', '15 per project', 'Custom']]);
+  });
+
   it('gives the allowlist limits no rows of their own', () => {
     const plans = [plan([privateSites(false), roleTypes(['admin'])]), plan([privateSites(true)])];
-    expect(rows(plans)).toEqual([['Private projects', false, true, 'Custom']]);
+    expect(rows(plans)).toEqual([['Private projects', false, true, true]]);
   });
 
   it('hides a row when no plan sends the limit, or when it has no hint', () => {

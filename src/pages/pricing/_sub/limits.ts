@@ -31,9 +31,9 @@ const limitGroups: { title: string; limits: GroupLimit[] }[] = [
     // Who can read and change the content.
     title: 'Access to the content',
     limits: [
+      'private_sites',
       { id: 'roles', allowlist: 'hardcoded_role_types', countList: true },
       { id: 'access_tokens', allowlist: 'hardcoded_access_token_roles_and_api_access' },
-      'private_sites',
     ],
   },
   {
@@ -49,6 +49,24 @@ const limitGroups: { title: string; limits: GroupLimit[] }[] = [
     limits: ['support_level', 'uploadable_bytes', 'history_retention_days'],
   },
 ];
+
+// "Records" gives "records", and "CDA API Calls" keeps its acronym.
+function lowerFirst(name: string) {
+  return /^.[a-z]/.test(name) ? name[0]!.toLowerCase() + name.slice(1) : name;
+}
+
+/**
+ * True when the plan can have more than one project. On a plan with one
+ * project, "per project" says nothing, and the values leave it out.
+ */
+function hasManyProjects(plan: Plan) {
+  const sites = findLimit(plan, 'sites');
+  return Number(sites && formatUpperBoundLimitRaw(sites)) > 1;
+}
+
+function withoutPerProject(value: PlanValue): PlanValue {
+  return typeof value === 'string' ? value.replace(/ per project$/, '') : value;
+}
 
 function findLimit(plan: Plan, limitId: string) {
   return planLimits(plan).find((limit) => limit.id === limitId);
@@ -66,24 +84,32 @@ function allowedValues(plan: Plan, allowlistId: string): string[] | null {
 
 /**
  * The value of a limit in a column of the comparison table: what the plan
- * includes, then the price of the extra packets and the upper bound. A plan
- * that does not send the limit shows a dash.
+ * includes. A plan that does not send the limit, or that includes none and
+ * cannot buy more, shows a dash.
  */
 export function limitValue(limit: Limit | undefined): PlanValue {
-  if (!limit) return '-';
+  if (!limit) return false;
 
   const included = formatLimit(limit);
-  const extra = formatExtra(limit);
+  if (!formatExtra(limit) && typeof included === 'string' && /^0(\D|$)/.test(included)) {
+    return false;
+  }
+  return included;
+}
+
+/**
+ * The value of a limit in the row of its extra: the price of an extra
+ * packet and the upper bound. A plan that cannot buy more shows a dash.
+ */
+export function extraValue(limit: Limit | undefined): PlanValue {
+  const extra = limit && formatExtra(limit);
+  if (!extra) return false;
+
   const upTo =
     'max_extra_packets' in limit && limit.max_extra_packets
       ? `, up to ${formatUpperBoundLimitRaw(limit)}`
       : '';
-
-  return typeof included === 'boolean'
-    ? included
-    : extra
-      ? `${included}\n${extra}${upTo}`
-      : included;
+  return `${extra}${upTo}`;
 }
 
 /**
@@ -156,13 +182,15 @@ function rowsWithAllowlist(
  */
 function rowValue(plan: Plan, groupLimit: Exclude<GroupLimit, string>): PlanValue {
   const list = groupLimit.countList ? allowedValues(plan, groupLimit.allowlist) : null;
-  return list ? `${list.length} included per project` : limitValue(findLimit(plan, groupLimit.id));
+  return list ? `${list.length} per project` : limitValue(findLimit(plan, groupLimit.id));
 }
 
 /**
  * The categories of the limits: one value for each plan, in the order of
- * `plans`, then "Custom" for Enterprise. A limit with no pricing hint in the
- * CMS, or that no plan sends, has no row.
+ * `plans`, then the value of Enterprise. Enterprise has a check on a row
+ * where each plan has a check or a dash (a feature), and "Custom" on the
+ * other rows. A limit with no pricing hint in the CMS, or that no plan
+ * sends, has no row.
  */
 export function limitCategories(plans: Plan[], hints: Hint[]): ComparisonCategory[] {
   return limitGroups.map((group) => ({
@@ -174,21 +202,37 @@ export function limitCategories(plans: Plan[], hints: Hint[]): ComparisonCategor
       const limits = plans.map((plan) => findLimit(plan, limitId));
       if (!hint?.name || limits.every((limit) => !limit)) return [];
 
+      const values = plans.map((plan, i) => {
+        const value =
+          typeof groupLimit === 'string' ? limitValue(limits[i]) : rowValue(plan, groupLimit);
+        return hasManyProjects(plan) ? value : withoutPerProject(value);
+      });
+      const feature = values.every((value) => typeof value === 'boolean');
+
       const row: ComparisonRow = {
         feature: hint.name,
         info: hint.description || undefined,
         keywords: hint.description || undefined,
-        values: [
-          ...plans.map((plan, i) =>
-            typeof groupLimit === 'string' ? limitValue(limits[i]) : rowValue(plan, groupLimit),
-          ),
-          'Custom',
-        ],
+        values: [...values, feature ? true : 'Custom'],
       };
 
-      return typeof groupLimit === 'string'
-        ? [row]
-        : rowsWithAllowlist(plans, hints, row, groupLimit.allowlist);
+      // The prices of the extra packets are in a sub-row after the row of
+      // the limit. A limit that no plan can extend has no such sub-row.
+      const extras = limits.map(extraValue);
+      const extraRow: ComparisonRow[] = extras.some(Boolean)
+        ? [
+            {
+              feature: `Additional ${lowerFirst(hint.name)}`,
+              keywords: hint.name,
+              values: [...extras, 'Custom'],
+              sub: true,
+            },
+          ]
+        : [];
+
+      if (typeof groupLimit === 'string') return [row, ...extraRow];
+      const [parent, ...subRows] = rowsWithAllowlist(plans, hints, row, groupLimit.allowlist);
+      return [parent!, ...extraRow, ...subRows];
     }),
   }));
 }

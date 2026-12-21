@@ -69,7 +69,15 @@ export const limitLabel = (limitId: string) => {
   }
 
   if (limitId === 'mux_streaming_seconds') {
-    return 'video streaming time';
+    return 'streaming';
+  }
+
+  if (limitId === 'roles') {
+    return 'role';
+  }
+
+  if (limitId === 'access_tokens') {
+    return 'API token';
   }
 
   if (limitId === 'items') {
@@ -101,7 +109,7 @@ export const limitLabel = (limitId: string) => {
 
 export const formatValue = (limitId: string, value: number): string => {
   if (limitId === 'support_level') {
-    return value === 1 ? 'Community-based' : 'Mon-Fri, response in 24h';
+    return value === 1 ? 'Community-based' : 'Mon–Fri, response in 24h';
   }
 
   if (limitId.endsWith('days')) {
@@ -153,7 +161,7 @@ export const formatLimit = (limit: Limit) => {
     limit.type === 'per_site_quota_managed_site_resource' ||
     limit.type === 'per_environment_quota_managed_site_resource'
   ) {
-    return `${formatLimitRaw(limit)} included per project`;
+    return `${formatLimitRaw(limit)} per project`;
   }
 
   if (limit.type === 'allowlist_system_limit') {
@@ -165,9 +173,7 @@ export const formatLimit = (limit: Limit) => {
     limit.type === 'shared_quota_managed_site_resource' ||
     limit.type === 'shared_quota_metered_site_resource'
   ) {
-    return limit.extra_packet_amount
-      ? `${formatLimitRaw(limit)} included`
-      : `${formatLimitRaw(limit)}`;
+    return `${formatLimitRaw(limit)}`;
   }
 
   return unknownLimitType(limit);
@@ -189,30 +195,12 @@ export const allowlistValueNames: Record<string, Record<string, string>> = {
   },
 };
 
-// Joins the names as an English list: "A", "A and B", "A, B, and C".
-const joinNames = (names: string[]) =>
-  names.length <= 2 ? names.join(' and ') : `${names.slice(0, -1).join(', ')}, and ${names.at(-1)}`;
-
 // The name of an allowlist row says that the plan has the feature (for
 // example "Custom roles"). A null value means no restriction: the plan has
 // the feature, like an activable feature that is available. A list means
-// that the plan has only these values.
-export const formatAllowlist = (
-  limitId: string,
-  allowedValues: string[] | null,
-): string | boolean => {
-  if (!allowedValues) {
-    return true;
-  }
-
-  if (allowedValues.length === 0) {
-    return '-';
-  }
-
-  const names = allowedValues.map((value) => allowlistValueNames[limitId]?.[value] ?? value);
-
-  return `Only ${joinNames(names)}`;
-};
+// that the plan has only the values in it, thus not the feature. The
+// sub-rows of the comparison table show the values of the list.
+export const formatAllowlist = (allowedValues: string[] | null): boolean => allowedValues === null;
 
 // TypeScript fails on the call to this function when a type of limit has no
 // branch. The API can send a new type before this code knows it: then the
@@ -250,7 +238,7 @@ export const formatLimitRaw = (limit: Limit): string | boolean => {
   }
 
   if (limit.type === 'allowlist_system_limit') {
-    return formatAllowlist(limit.id, limit.allowed_values);
+    return formatAllowlist(limit.allowed_values);
   }
 
   return unknownLimitType(limit);
@@ -284,7 +272,12 @@ export const formatExtra = (limit: Limit) => {
     return null;
   }
 
+  const amount = formatValue(limit.id, limit.extra_packet_amount);
+
+  // The row of the extra names what the packet adds: the value gives only
+  // the price and the size of the packet. Each price on the page is a price
+  // per month, thus the value does not say "/mo".
   return limit.extra_packet_amount === 1
-    ? `€${limit.extra_packet_price}/mo per extra ${limitLabel(limit.id)}`
-    : `€${limit.extra_packet_price}/mo every ${formatValue(limit.id, limit.extra_packet_amount)} ${hasUnit(limit.id) ? ' of ' : ' '} extra ${limitLabel(limit.id).replace(/_/g, ' ')}`;
+    ? `€${limit.extra_packet_price} each`
+    : `€${limit.extra_packet_price} per ${amount}`;
 };
