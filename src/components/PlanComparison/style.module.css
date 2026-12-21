@@ -17,8 +17,12 @@
   display: contents;
 }
 
+/*
+ * Below 768 the table shows two plans (data-off on the cells of the other
+ * plans). The script gives each cell the order of its slot (--cmpSlot).
+ */
 .planComparison {
-  --cmpColumns: repeat(var(--cmpPlans, 2), minmax(0, 1fr));
+  --cmpColumns: repeat(2, minmax(0, 1fr));
   --cmpGap: var(--space-md);
   /* The end padding. The start padding is --content-inset. */
   --cmpInsetEnd: var(--content-inset);
@@ -261,6 +265,78 @@
   gap: var(--space-2xs);
 }
 
+@media (max-width: 767px) {
+  .planComparison [data-col][data-off] {
+    display: none;
+  }
+
+  .planComparison [data-col] {
+    order: var(--cmpSlot, 0);
+  }
+
+  .planTitle {
+    display: none;
+  }
+
+  /*
+   * The cards above the table have the buttons. On a phone the sticky
+   * header stays short without them.
+   */
+  .planButton {
+    display: none;
+  }
+}
+
+/*
+ * The menu of the plan of a column, below 768: the name of the plan with a
+ * chevron. The native select opens the list of the plans.
+ */
+.planPick {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  color: var(--text-primary);
+}
+
+/*
+ * A native select is as wide as its longest option. field-sizing makes it
+ * as wide as the chosen plan, thus the chevron is next to the name.
+ */
+.planPick select {
+  field-sizing: content;
+  min-width: 0;
+  padding: 0 calc(16px + var(--space-4xs)) 0 0;
+  border: 0;
+  appearance: none;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/*
+ * The chevron goes back over the end padding of the select: it then stays
+ * next to the name, whatever the width of the label.
+ */
+.planPick svg {
+  flex: none;
+  margin-inline-start: -16px;
+  pointer-events: none;
+}
+
+.planPick select:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 768px) {
+  .planPick {
+    display: none;
+  }
+}
+
 /* The price is in the size of the values, below the name of the plan. */
 .planName {
   display: flex;
@@ -469,14 +545,12 @@
 }
 
 /*
- * The name of a sub-row is indented under the name of the row before it.
+ * From 768 the name of a sub-row is indented under the name of the row
+ * before it. In the stacked layout it is not: the values below the names
+ * have no indent, and the smaller size of the name shows the sub-row.
  * `.subRow .feature` has more specificity than `.feature` on purpose: it
  * changes only the start padding.
  */
-.subRow .feature {
-  padding-inline-start: var(--space-xs);
-}
-
 @media (min-width: 768px) {
   .subRow .feature {
     padding-inline-start: calc(var(--cmpRowIndent) + var(--space-xs));
@@ -489,25 +563,6 @@
 
 .enterprise {
   color: var(--text-muted);
-}
-
-/*
- * Stacked layout: a vertical line before the Enterprise value, in the middle
- * of the gap.
- */
-@media (max-width: 767px) {
-  .enterprise {
-    position: relative;
-  }
-
-  .enterprise::before {
-    content: '';
-    position: absolute;
-    inset-block: 0;
-    left: calc(var(--cmpGap) / -2);
-    width: 1px;
-    background: var(--border-default);
-  }
 }
 
 /*

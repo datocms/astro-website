@@ -1,5 +1,5 @@
 ---
-import { Check, ChevronRight, Info, Search } from 'lucide';
+import { Check, ChevronDown, ChevronRight, Info, Search } from 'lucide';
 import { render as renderAsPlainText } from 'datocms-structured-text-to-plain-text';
 import { Button } from '~/components/Button';
 import { Icon } from '~/components/Icon';
@@ -87,6 +87,15 @@ function groupRows<T extends { sub?: boolean }>(rows: T[]): T[][] {
   return groups;
 }
 
+// Below 768 the table shows two plans: the lead plan (the second column)
+// and the next one at first. A menu in the header of each column changes
+// its plan. The other columns have data-off.
+const pair = columns.length > 2 ? [1, 2] : [0, 1];
+const colAttrs = (i: number) => ({
+  'data-col': i,
+  'data-off': pair.includes(i) ? undefined : '',
+});
+
 const id = (s: string) =>
   s
     .toLowerCase()
@@ -128,13 +137,25 @@ const id = (s: string) =>
         </label>
       </div>
       {
-        columns.map((col) => (
-          <div class={styles.planCell} data-plan-cell>
+        columns.map((col, i) => (
+          <div class={styles.planCell} data-plan-cell {...colAttrs(i)}>
             <div class={styles.planName}>
-              <p class="title">{col.name}</p>
-              <p class:list={[styles.muted, 'body', 'tabular']}>{col.price}</p>
+              <p class:list={[styles.planTitle, 'title']}>{col.name}</p>
+              <label class={styles.planPick}>
+                <span class="visuallyHidden">Plan in this column</span>
+                <select class="title" data-plan-pick>
+                  {columns.map((option, j) => (
+                    <option value={j} selected={j === i}>
+                      {option.name}
+                    </option>
+                  ))}
+                </select>
+                <Icon icon={ChevronDown} width="16" height="16" />
+              </label>
+              <p class:list={[styles.muted, 'caption', 'tabular']}>{col.price}</p>
             </div>
             <Button
+              class={styles.planButton}
               variant={col.button.variant}
               size="s"
               arrow={col.button.arrow}
@@ -228,6 +249,7 @@ const id = (s: string) =>
                             'caption',
                             'tabular',
                           ]}
+                          {...colAttrs(i)}
                         >
                           <span class="visuallyHidden">{columns[i]!.name}: </span>
                           {value === true ? (
@@ -281,6 +303,7 @@ const id = (s: string) =>
       parsedCallback() {
         this.setUpTips();
         this.setUpFilters();
+        this.setUpPlanPicks();
         this.setUpStickyHeader();
       }
 
@@ -302,10 +325,11 @@ const id = (s: string) =>
       // viewport: then the CSS shows its bottom line.
       setUpStickyHeader() {
         const header = this.$('[data-header]');
-        const plan = this.$('[data-plan-cell]');
         const start = this.$('[data-table-start]');
 
         const resize = new ResizeObserver(() => {
+          // Below 768 some plan cells do not show: measure a visible one.
+          const plan = this.$('[data-plan-cell]:not([data-off])');
           const box = header.getBoundingClientRect();
           const paddingTop = parseFloat(getComputedStyle(header).paddingTop);
           const hide = Math.max(0, plan.getBoundingClientRect().top - box.top - paddingTop);
@@ -324,6 +348,36 @@ const id = (s: string) =>
         intersection.observe(start);
 
         this.#observers.push(resize, intersection);
+      }
+
+      // Below 768 the table shows two plans, in two slots. The menu of a
+      // column puts the chosen plan in the slot of that column. When the
+      // chosen plan is in the other slot, the two plans change places. Each
+      // cell of a plan gets data-off when the plan does not show, and the
+      // order of its slot. The menu of each cell keeps its own plan.
+      setUpPlanPicks() {
+        const cells = this.$$<HTMLElement>('[data-col]');
+        const picks = this.$$<HTMLSelectElement>('[data-plan-pick]');
+        const pair = picks
+          .map((pick, i) => (pick.closest('[data-off]') ? -1 : i))
+          .filter((i) => i >= 0);
+
+        for (const [i, pick] of picks.entries()) {
+          this.on(pick, 'change', () => {
+            const chosen = Number(pick.value);
+            pick.value = String(i);
+            const slot = pair.indexOf(i);
+            const other = pair.indexOf(chosen);
+            if (other >= 0) pair[other] = i;
+            pair[slot] = chosen;
+            for (const cell of cells) {
+              const col = Number(cell.dataset.col);
+              cell.toggleAttribute('data-off', !pair.includes(col));
+              cell.style.setProperty('--cmpSlot', String(Math.max(0, pair.indexOf(col))));
+            }
+            picks[chosen]?.focus();
+          });
+        }
       }
 
       // Tooltips: a click or a tap on the icon opens or closes its bubble.
