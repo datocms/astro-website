@@ -4,11 +4,11 @@
 import type { RawApiTypes } from '@datocms/dashboard-client';
 import type { ComparisonCategory, ComparisonRow, PlanValue } from '~/data/pricing';
 import type { FragmentOf } from '~/lib/datocms/graphql';
-import { planLimits } from '~/lib/pricing/perOwnerPricingPlans';
+import { planLimits, type Limit } from '~/lib/pricing/perOwnerPricingPlans';
 import {
+  allowlistValueNames,
   formatExtra,
   formatLimit,
-  formatLimitRaw,
   formatUpperBoundLimitRaw,
 } from '~/lib/pricing/planLimitsHelpers';
 import type { HintFragment } from '../_graphql';
@@ -16,9 +16,26 @@ import type { HintFragment } from '../_graphql';
 type Plan = RawApiTypes.PerOwnerPricingPlan;
 type Hint = FragmentOf<typeof HintFragment>;
 
+/**
+ * A limit of a group. With `allowlist`, the row of the limit has sub-rows:
+ * one for each value of the allowlist limit, then one for the plans with
+ * no list. With `countList`, the value of a plan with a list is the number
+ * of values in the list, not the value of the limit.
+ */
+type GroupLimit = string | { id: string; allowlist: string; countList?: boolean };
+
 // If you change one of these arrays, change them on the dashboard too
 // (src/utils/websiteLimitsGrouping.ts).
-const limitGroups = [
+const limitGroups: { title: string; limits: GroupLimit[] }[] = [
+  {
+    // Who can read and change the content.
+    title: 'Access to the content',
+    limits: [
+      { id: 'roles', allowlist: 'hardcoded_role_types', countList: true },
+      { id: 'access_tokens', allowlist: 'hardcoded_access_token_roles_and_api_access' },
+      'private_sites',
+    ],
+  },
   {
     title: 'Plan limits & overages',
     limits: ['sites', 'sandbox_environments', 'users', 'item_types', 'locales', 'items'],
@@ -33,85 +50,145 @@ const limitGroups = [
   },
 ];
 
-/**
- * The limits in the dialog that compares the Free plan and the Professional
- * plan. A limit that the API does not send, or that has no pricing hint in
- * the CMS, has no row.
- */
-const freeLimitIds = [
-  ...limitGroups.flatMap((group) => group.limits),
-  'indexable_pages', // Site Search: Spiderable pages
-  // Who can read and change the content. The Free plan of the new pricing
-  // has no private projects, and only some built-in roles and API token types.
-  'private_sites',
-  'hardcoded_role_types',
-  'hardcoded_access_token_roles_and_api_access',
-];
-
 function findLimit(plan: Plan, limitId: string) {
   return planLimits(plan).find((limit) => limit.id === limitId);
 }
 
-/** The categories of the limits of the Professional plan. Enterprise is "Custom". */
-export function limitCategories(proPlan: Plan, hints: Hint[]): ComparisonCategory[] {
+/**
+ * The list of an allowlist limit of a plan. `null` when the plan has no
+ * list: the limit is `null` (no restriction), or the plan does not send
+ * the limit.
+ */
+function allowedValues(plan: Plan, allowlistId: string): string[] | null {
+  const limit = findLimit(plan, allowlistId);
+  return limit?.type === 'allowlist_system_limit' ? limit.allowed_values : null;
+}
+
+/**
+ * The value of a limit in a column of the comparison table: what the plan
+ * includes, then the price of the extra packets and the upper bound. A plan
+ * that does not send the limit shows a dash.
+ */
+export function limitValue(limit: Limit | undefined): PlanValue {
+  if (!limit) return '-';
+
+  const included = formatLimit(limit);
+  const extra = formatExtra(limit);
+  const upTo =
+    'max_extra_packets' in limit && limit.max_extra_packets
+      ? `, up to ${formatUpperBoundLimitRaw(limit)}`
+      : '';
+
+  return typeof included === 'boolean'
+    ? included
+    : extra
+      ? `${included}\n${extra}${upTo}`
+      : included;
+}
+
+/**
+ * The values of an allowlist limit that the sub-rows show: the values in
+ * the lists of the plans, the value in the most lists first. Values in the
+ * same number of lists keep the order of `allowlistValueNames`, and a value
+ * with no name comes after them.
+ */
+export function allowlistSubRowValues(plans: Plan[], allowlistId: string): string[] {
+  const lists = plans.flatMap((plan) => allowedValues(plan, allowlistId) ?? []);
+  const known = Object.keys(allowlistValueNames[allowlistId] ?? {});
+  const position = (value: string) => (known.includes(value) ? known.indexOf(value) : known.length);
+  const count = (value: string) => lists.filter((v) => v === value).length;
+
+  return [...new Set(lists)].sort(
+    (a, b) => count(b) - count(a) || position(a) - position(b) || a.localeCompare(b),
+  );
+}
+
+/**
+ * The rows of a limit with an allowlist: the row of the limit, then one
+ * sub-row for each value of the lists, with a check when the plan has the
+ * value or has no list. The last sub-row, from the pricing hint of the
+ * allowlist limit, has a check only when the plan has no list. Enterprise
+ * has a check on each sub-row. When no plan has a list, the limit has no
+ * sub-rows.
+ */
+function rowsWithAllowlist(
+  plans: Plan[],
+  hints: Hint[],
+  parent: ComparisonRow,
+  allowlistId: string,
+): ComparisonRow[] {
+  const lists = plans.map((plan) => allowedValues(plan, allowlistId));
+  if (lists.every((list) => !list)) return [parent];
+
+  const subRow = (feature: string, values: boolean[], info?: string): ComparisonRow => ({
+    feature,
+    info,
+    // The search finds a sub-row also by the name of its parent.
+    keywords: [parent.feature, info].filter(Boolean).join(' '),
+    values: [...values, true],
+    sub: true,
+  });
+
+  const valueRows = allowlistSubRowValues(plans, allowlistId).map((value) =>
+    subRow(
+      allowlistValueNames[allowlistId]?.[value] ?? value,
+      lists.map((list) => !list || list.includes(value)),
+    ),
+  );
+
+  const hint = hints.find((h) => h.apiId === allowlistId);
+  const customRow = hint?.name
+    ? [
+        subRow(
+          hint.name,
+          lists.map((list) => !list),
+          hint.description || undefined,
+        ),
+      ]
+    : [];
+
+  return [parent, ...valueRows, ...customRow];
+}
+
+/**
+ * The value of a plan in the row of a limit. With `countList`, a plan with
+ * a list shows the number of values in the list.
+ */
+function rowValue(plan: Plan, groupLimit: Exclude<GroupLimit, string>): PlanValue {
+  const list = groupLimit.countList ? allowedValues(plan, groupLimit.allowlist) : null;
+  return list ? `${list.length} included per project` : limitValue(findLimit(plan, groupLimit.id));
+}
+
+/**
+ * The categories of the limits: one value for each plan, in the order of
+ * `plans`, then "Custom" for Enterprise. A limit with no pricing hint in the
+ * CMS, or that no plan sends, has no row.
+ */
+export function limitCategories(plans: Plan[], hints: Hint[]): ComparisonCategory[] {
   return limitGroups.map((group) => ({
     title: group.title,
     open: true,
-    rows: group.limits.flatMap((limitId): ComparisonRow[] => {
+    rows: group.limits.flatMap((groupLimit): ComparisonRow[] => {
+      const limitId = typeof groupLimit === 'string' ? groupLimit : groupLimit.id;
       const hint = hints.find((h) => h.apiId === limitId);
-      const limit = findLimit(proPlan, limitId);
-      if (!hint?.name || !limit) return [];
+      const limits = plans.map((plan) => findLimit(plan, limitId));
+      if (!hint?.name || limits.every((limit) => !limit)) return [];
 
-      const included = formatLimit(limit);
-      const extra = formatExtra(limit);
-      const upTo =
-        'max_extra_packets' in limit && limit.max_extra_packets
-          ? `, up to ${formatUpperBoundLimitRaw(limit)}`
-          : '';
-      const pro: PlanValue =
-        typeof included === 'boolean'
-          ? included
-          : extra
-            ? `${included}\n${extra}${upTo}`
-            : included;
+      const row: ComparisonRow = {
+        feature: hint.name,
+        info: hint.description || undefined,
+        keywords: hint.description || undefined,
+        values: [
+          ...plans.map((plan, i) =>
+            typeof groupLimit === 'string' ? limitValue(limits[i]) : rowValue(plan, groupLimit),
+          ),
+          'Custom',
+        ],
+      };
 
-      return [
-        {
-          feature: hint.name,
-          info: hint.description || undefined,
-          keywords: hint.description || undefined,
-          pro,
-          enterprise: 'Custom',
-        },
-      ];
+      return typeof groupLimit === 'string'
+        ? [row]
+        : rowsWithAllowlist(plans, hints, row, groupLimit.allowlist);
     }),
   }));
-}
-
-export interface FreeLimitRow {
-  name: string;
-  description: string | null;
-  free: string | boolean;
-  pro: string | boolean;
-  proExtra: string | null;
-}
-
-/** The rows of the dialog that compares the Free plan and the Professional plan. */
-export function freeLimitRows(freePlan: Plan, proPlan: Plan, hints: Hint[]): FreeLimitRow[] {
-  return freeLimitIds.flatMap((limitId) => {
-    const hint = hints.find((h) => h.apiId === limitId);
-    const freeLimit = findLimit(freePlan, limitId);
-    const proLimit = findLimit(proPlan, limitId);
-    if (!hint?.name || !freeLimit || !proLimit) return [];
-
-    return [
-      {
-        name: hint.name,
-        description: hint.description || null,
-        free: formatLimitRaw(freeLimit),
-        pro: formatLimitRaw(proLimit),
-        proExtra: formatExtra(proLimit),
-      },
-    ];
-  });
 }

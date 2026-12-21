@@ -11,12 +11,18 @@ const { plans } = Astro.props;
 <section class={styles.pricingPlans}>
   {
     plans.map((plan, i) => (
-      <article class:list={[styles.plan, i === 1 && [styles.accent, 'surfaceAccent']]}>
+      <article
+        class:list={[styles.plan, i === plans.length - 1 && [styles.accent, 'surfaceAccent']]}
+      >
         <div class={styles.top}>
           <h2 class:list={[styles.title, 'headline']}>
             <span class={styles.name}>{plan.name}</span>
-            <br />
-            {plan.tagline}
+            {plan.tagline && (
+              <>
+                <br />
+                {plan.tagline}
+              </>
+            )}
           </h2>
           <p class:list={[styles.price, 'body', 'tabular']}>{plan.price}</p>
           <Button
@@ -30,11 +36,13 @@ const { plans } = Astro.props;
             {plan.button.label}
           </Button>
         </div>
-        <ul class:list={[styles.features, 'body', 'tabular']}>
-          {plan.features.map((f) => (
-            <li>{f}</li>
-          ))}
-        </ul>
+        {plan.features.length > 0 && (
+          <ul class:list={[styles.features, 'body', 'tabular']}>
+            {plan.features.map((f) => (
+              <li>{f}</li>
+            ))}
+          </ul>
+        )}
       </article>
     ))
   }

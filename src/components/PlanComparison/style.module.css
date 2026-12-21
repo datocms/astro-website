@@ -1,14 +1,15 @@
 /*
  * The header row stays at the top of the viewport while the table scrolls.
- * Columns layout (1152+): 550 / 400 / 250 at 1320 (55fr / 40fr / 25fr),
- * 20px gap. The last column has no padding on the right: it goes to the
- * --frame-max edge. The enterprise value is 170px wide in it.
- * Compact layout (768+): 267 / 200 / 200 at 768 (4fr / 3fr / 3fr), also
+ * Columns layout (1152+): 55fr for the feature, 25fr for each plan, 20px
+ * gap. The last column has no padding on the right: it goes to the
+ * --frame-max edge.
+ * Compact layout (768+): 4fr for the feature, 3fr for each plan, also
  * with no padding on the right.
  * Above 1320 the grid stays --frame-max wide and centred (the cells start
  * in the 1260 content column); the backgrounds stay full width.
  * Stacked layout (393+): the feature name is on its own line, and the
- * two plan values are in two columns below it.
+ * plan values are in columns below it.
+ * The component gives the number of plan columns (--cmpPlans).
  */
 
 /* The wrapper adds no box: the section is the box. */
@@ -17,7 +18,7 @@
 }
 
 .planComparison {
-  --cmpColumns: minmax(0, 1fr) minmax(0, 1fr);
+  --cmpColumns: repeat(var(--cmpPlans, 2), minmax(0, 1fr));
   --cmpGap: var(--space-md);
   /* The end padding. The start padding is --content-inset. */
   --cmpInsetEnd: var(--content-inset);
@@ -33,7 +34,7 @@
 
 @media (min-width: 768px) {
   .planComparison {
-    --cmpColumns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr);
+    --cmpColumns: minmax(0, 4fr) repeat(var(--cmpPlans, 2), minmax(0, 3fr));
     /* The grid ends at the --frame-max edge: no padding on the right. */
     --cmpInsetEnd: calc(var(--content-inset) - var(--section-padding-x));
   }
@@ -41,7 +42,7 @@
 
 @media (min-width: 1152px) {
   .planComparison {
-    --cmpColumns: minmax(0, 55fr) minmax(0, 40fr) minmax(0, 25fr);
+    --cmpColumns: minmax(0, 55fr) repeat(var(--cmpPlans, 2), minmax(0, 25fr));
   }
 }
 
@@ -373,6 +374,21 @@
   }
 }
 
+/*
+ * The name of a sub-row is indented under the name of the row before it.
+ * `.subRow .feature` has more specificity than `.feature` on purpose: it
+ * changes only the start padding.
+ */
+.subRow .feature {
+  padding-inline-start: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .subRow .feature {
+    padding-inline-start: calc(var(--cmpRowIndent) + var(--space-lg));
+  }
+}
+
 .value {
   color: var(--text-body);
 }
@@ -382,8 +398,8 @@
 }
 
 /*
- * Stacked layout: a vertical line between the two values, in the middle of
- * the gap.
+ * Stacked layout: a vertical line before the Enterprise value, in the middle
+ * of the gap.
  */
 @media (max-width: 767px) {
   .enterprise {

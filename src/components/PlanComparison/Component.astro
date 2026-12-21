@@ -10,13 +10,21 @@ import type {
   PlanComparisonData,
   PlanValue,
 } from '~/data/pricing';
+import type { RawApiTypes } from '@datocms/dashboard-client';
 import { sitePath } from '~/lib/datocms/gqlUrlBuilder/planFeature';
 import { readFragment, type FragmentOf } from '~/lib/datocms/graphql';
+import { planLimits } from '~/lib/pricing/perOwnerPricingPlans';
+import { formatLimitRaw } from '~/lib/pricing/planLimitsHelpers';
 import checkCircle from '~/svg/icons/check-circle-fill.svg?raw';
 import { PlanComparisonFeatureGroupFragment } from './graphql';
 import styles from './style.module.css';
 
 interface Props extends PlanComparisonData {
+  /**
+   * The plans of the API, in the order of the first columns. The last
+   * column is Enterprise.
+   */
+  plans: RawApiTypes.PerOwnerPricingPlan[];
   /** The first categories of the table. */
   categories?: ComparisonCategory[];
   /** The groups of features of the CMS, after `categories`. */
@@ -29,7 +37,7 @@ interface Props extends PlanComparisonData {
  */
 type Row = ComparisonRow & { infoText?: { value: unknown }; moreUrl?: string };
 
-const { headline, differencesLabel, columns } = Astro.props;
+const { headline, differencesLabel, columns, plans } = Astro.props;
 
 const categories: (Omit<ComparisonCategory, 'rows'> & { rows: Row[] })[] = [
   ...(Astro.props.categories ?? []),
@@ -51,8 +59,18 @@ const categories: (Omit<ComparisonCategory, 'rows'> & { rows: Row[] })[] = [
             undefined,
           // A search finds a feature also by its description, its group and its tags.
           keywords: [description, group.name, ...tags].filter(Boolean).join(' '),
-          pro: feature.availableOnProfessionalPlan,
-          enterprise: true,
+          // The value of a plan comes from the limit of the pricing hint. When
+          // the feature has no hint, or the plan does not send the limit, the
+          // value is the flag of the CMS: the CMS has one flag for all the
+          // plans of the API.
+          values: [
+            ...plans.map((plan) => {
+              const apiId = feature.relatedPricingHint?.apiId;
+              const limit = apiId && planLimits(plan).find((l) => l.id === apiId);
+              return limit ? formatLimitRaw(limit) : feature.availableOnProfessionalPlan;
+            }),
+            true,
+          ],
         };
       }),
     };
@@ -67,7 +85,12 @@ const id = (s: string) =>
 ---
 
 <plan-comparison class={styles.root}>
-  <section class={styles.planComparison} data-plan-comparison data-density="dense">
+  <section
+    class={styles.planComparison}
+    style={`--cmpPlans: ${columns.length}`}
+    data-plan-comparison
+    data-density="dense"
+  >
     <h2 class:list={[styles.headline, 'headline']}>{headline}</h2>
 
     <div data-table-start></div>
@@ -134,11 +157,12 @@ const id = (s: string) =>
                 .toLowerCase();
               return (
                 <div
-                  class={styles.row}
+                  class:list={[styles.row, row.sub && styles.subRow]}
                   role="listitem"
+                  aria-level={row.sub ? 2 : undefined}
                   data-row
                   data-name={searchText}
-                  data-same={row.pro === row.enterprise || undefined}
+                  data-same={row.values.every((value) => value === row.values[0]) || undefined}
                 >
                   <div class={styles.feature}>
                     <span class="body" data-datocms-as-tag="h4">
@@ -178,9 +202,14 @@ const id = (s: string) =>
                       </span>
                     )}
                   </div>
-                  {([row.pro, row.enterprise] as PlanValue[]).map((value, i) => (
+                  {row.values.map((value: PlanValue, i) => (
                     <div
-                      class:list={[styles.value, i === 1 && styles.enterprise, 'body', 'tabular']}
+                      class:list={[
+                        styles.value,
+                        i === row.values.length - 1 && styles.enterprise,
+                        'body',
+                        'tabular',
+                      ]}
                     >
                       <span class="visuallyHidden">{columns[i]!.name}: </span>
                       {value === true ? (
@@ -333,7 +362,7 @@ const id = (s: string) =>
 
       // Search: show only the rows whose name (or keywords) contains the
       // query. The switch "only show differences" (when the table has one)
-      // hides the rows with the same value on the two plans. The two filters
+      // hides the rows with the same value on all the plans. The two filters
       // do not work together: a search turns the switch off, and the switch
       // clears the search. Categories with no match go away; categories with
       // a match open. When no filter is active again, the categories get

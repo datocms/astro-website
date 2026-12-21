@@ -13,19 +13,25 @@ export const seo = {
     'The Free, Professional, and Enterprise plans of DatoCMS, with their limits and features side by side.',
 };
 
-/** The plan change in the dashboard: it buys the Professional plan. */
-const purchaseHref = dashboardUrl('/personal-account/plan-billing/change?plan_id=899');
+/** The plan change in the dashboard: it buys the plan with this ID. */
+export const purchaseHref = (planId: string) =>
+  dashboardUrl(`/personal-account/plan-billing/change?plan_id=${planId}`);
 
-interface PricingPlan {
+/** The signup in the dashboard: it starts on the free plan. */
+export const signupHref = dashboardUrl('/signup');
+
+export interface PricingPlan {
   name: string;
-  tagline: string;
+  /** Without a tagline, the card shows only the name. */
+  tagline?: string;
   price: string;
   button: ButtonData;
   features: string[];
 }
 
+/** The plans of the API come first. The last plan is on the accent surface. */
 export interface PricingPlansData {
-  plans: [PricingPlan, PricingPlan];
+  plans: PricingPlan[];
 }
 
 /**
@@ -39,8 +45,10 @@ export interface ComparisonRow {
   info?: string;
   /** More words that the search finds (for example a description or tags). */
   keywords?: string;
-  pro: PlanValue;
-  enterprise: PlanValue;
+  /** One value for each column of the table, in the order of the columns. */
+  values: PlanValue[];
+  /** A sub-row of the row before it: it shows indented under that row. */
+  sub?: boolean;
 }
 
 export interface ComparisonCategory {
@@ -50,7 +58,7 @@ export interface ComparisonCategory {
   rows: ComparisonRow[];
 }
 
-interface PlanColumn {
+export interface PlanColumn {
   name: string;
   price: string;
   button: ButtonData;
@@ -60,11 +68,12 @@ export interface PlanComparisonData {
   headline: string;
   /**
    * The label of a switch next to the search. When it is on, the table
-   * hides the rows that have the same value on the two plans.
+   * hides the rows that have the same value on all the plans.
    * Without a label, there is no switch.
    */
   differencesLabel?: string;
-  columns: [PlanColumn, PlanColumn];
+  /** The plans of the API, then Enterprise. */
+  columns: PlanColumn[];
 }
 
 export interface FaqItem {
@@ -85,34 +94,22 @@ export const hero: HeroData = {
   face: 'money',
 };
 
-export const plans: PricingPlansData = {
-  plans: [
-    {
-      name: 'Professional',
-      tagline: 'Everything you need – and more – to build great digital projects.',
-      price: 'From €149/month billed yearly, or €199/month billed monthly',
-      button: { label: 'Purchase', href: purchaseHref },
-      features: [
-        'Generous quota with soft limits',
-        '10 collaborators / project',
-        'Additional projects for €39/month',
-        'Expanded authoring roles',
-      ],
-    },
-    {
-      name: 'Enterprise',
-      tagline: 'Premium features, high-touch support, and advanced compliance.',
-      price: 'Custom pricing',
-      button: { label: 'Contact', href: '/contact', contact: 'sales' },
-      features: [
-        'Guaranteed support and uptime SLAs',
-        'SSO, audit logs, and static webhook IPs',
-        'Fully customizable roles and tasks',
-        'Support via shared Slack channel',
-        'Editorial onboarding',
-        'Access to our solution architects',
-      ],
-    },
+/**
+ * The card of the Enterprise plan. The cards of the other plans come from
+ * the pricing plans of the dashboard API (src/pages/pricing/_sub/plans.ts).
+ */
+export const enterprisePlan: PricingPlan = {
+  name: 'Enterprise',
+  tagline: 'Premium features, high-touch support, and advanced compliance.',
+  price: 'Custom pricing',
+  button: { label: 'Contact', href: '/contact', contact: 'sales' },
+  features: [
+    'Guaranteed support and uptime SLAs',
+    'SSO, audit logs, and static webhook IPs',
+    'Fully customizable roles and tasks',
+    'Support via shared Slack channel',
+    'Editorial onboarding',
+    'Access to our solution architects',
   ],
 };
 
@@ -134,45 +131,10 @@ const freeOffer: PricingOfferData = {
   buttons: [
     {
       label: 'Get started',
-      href: dashboardUrl('/signup'),
-      arrow: false,
-    },
-    // The page opens the dialog of the free limits for each link to this hash.
-    {
-      label: 'See the free limits',
-      href: '#free-plan-details',
-      variant: 'soft',
+      href: signupHref,
       arrow: false,
     },
   ],
-};
-
-/** The dialog that compares the limits of the Free plan and of the Professional plan. */
-export interface FreeLimitsData {
-  /** The id of the dialog. A link to `#<id>` opens it, also on page load. */
-  id: string;
-  headline: string;
-  warning: string;
-  warningDetail: string;
-  columns: [string, string, string];
-  closeLabel: string;
-}
-
-export const freeLimits: FreeLimitsData = {
-  id: 'free-plan-details',
-  headline: 'Free vs Professional',
-  warning: 'In the Free plan, you can’t go over the allowed monthly limits.',
-  warningDetail: 'If you reach these limits, the service will stop responding as expected.',
-  columns: ['Plan limits & overages', 'Free plan', 'Professional plan'],
-  closeLabel: 'Close',
-};
-
-/** The line under the comparison table. The link opens the dialog of the free limits. */
-export const freeReminder = {
-  lead: 'We also offer a ',
-  strong: '100% free plan',
-  text: ', with no overages.',
-  link: { label: 'Compare Free and Professional', href: '#free-plan-details' },
 };
 
 const partnerOffer: PricingOfferData = {
@@ -192,25 +154,17 @@ const partnerOffer: PricingOfferData = {
 // left half (src/components/PricingOffers/style.module.css).
 export const offers: PricingOffersData = { offers: [partnerOffer, freeOffer] };
 
-export const comparison: PlanComparisonData = {
+/** The columns of the plans of the API come from the page. */
+export const comparison: Omit<PlanComparisonData, 'columns'> = {
   headline: 'Compare plans',
   differencesLabel: 'Only show differences',
-  columns: [
-    {
-      name: 'Professional',
-      price: 'From €149/month',
-      button: {
-        label: 'Purchase',
-        href: purchaseHref,
-        variant: 'soft',
-      },
-    },
-    {
-      name: 'Enterprise',
-      price: 'Custom',
-      button: { label: 'Contact', href: '/contact', variant: 'soft' },
-    },
-  ],
+};
+
+/** The last column of the comparison table. */
+export const enterpriseColumn: PlanColumn = {
+  name: 'Enterprise',
+  price: 'Custom',
+  button: { label: 'Contact', href: '/contact', variant: 'soft' },
 };
 
 export const aiBanner: CtaBannerData = {

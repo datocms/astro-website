@@ -19,7 +19,13 @@ const PER_SITE_PLAN_RESERVED_ATTRIBUTES = [
   'auto_packets',
 ];
 
-const VALID_FEATURE_LIMIT_TYPES = ['activable_feature', 'boolean_system_limit'];
+// The types of limit that a plan feature can show: a check, a dash, or the
+// list of an allowlist ("Only …", or a check when there is no list).
+const VALID_FEATURE_LIMIT_TYPES = [
+  'activable_feature',
+  'boolean_system_limit',
+  'allowlist_system_limit',
+];
 
 type AnyItem = AnyModel extends infer M
   ? M extends AnyModel

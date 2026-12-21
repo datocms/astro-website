@@ -173,9 +173,9 @@ export const formatLimit = (limit: Limit) => {
   return unknownLimitType(limit);
 };
 
-// The names of the values of the allowlist limits. A value with no name
-// shows as it is.
-const allowlistNames: Record<string, Record<string, string>> = {
+// The names of the values of the allowlist limits, in the order of the
+// comparison table. A value with no name shows as it is.
+export const allowlistValueNames: Record<string, Record<string, string>> = {
   hardcoded_role_types: {
     admin: 'Admin',
     editor: 'Editor',
@@ -209,7 +209,7 @@ export const formatAllowlist = (
     return '-';
   }
 
-  const names = allowedValues.map((value) => allowlistNames[limitId]?.[value] ?? value);
+  const names = allowedValues.map((value) => allowlistValueNames[limitId]?.[value] ?? value);
 
   return `Only ${joinNames(names)}`;
 };
