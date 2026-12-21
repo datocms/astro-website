@@ -245,13 +245,13 @@ Workers Builds deploys both Workers on each push to `main`. Both Workers are con
 
 The branch `staging` deploys the same pair on a different zone: `astro-website-staging` (`env.staging`, `www.staging-datocms.com`) and `astro-website-staging-draft` (`env.staging-draft`, `www-draft.staging-datocms.com`). They read the same DatoCMS project and environment as production. Push a branch to `staging` to show it before it goes to `main`.
 
-| Setting                   | `astro-website-staging`                     | `astro-website-staging-draft`                     |
-| ------------------------- | ------------------------------------------- | ------------------------------------------------- |
-| Production branch         | `staging`                                   | `staging`                                         |
-| Build command             | `npm run build:cloudflare`                  | `npm run build:cloudflare`                        |
-| Deploy command            | `npx wrangler deploy`                       | `npx wrangler deploy`                             |
-| Build variables           | `NODE_VERSION=22`, `CLOUDFLARE_ENV=staging` | `NODE_VERSION=22`, `CLOUDFLARE_ENV=staging-draft` |
-| Builds for other branches | off                                         | off                                               |
+| Setting                   | `astro-website-staging`                           | `astro-website-staging-draft`                           |
+| ------------------------- | ------------------------------------------------- | ------------------------------------------------------- |
+| Production branch         | `staging`                                         | `staging`                                               |
+| Build command             | `CLOUDFLARE_ENV=staging npm run build:cloudflare` | `CLOUDFLARE_ENV=staging-draft npm run build:cloudflare` |
+| Deploy command            | `npx wrangler deploy`                             | `npx wrangler deploy`                                   |
+| Build variables           | none (`.nvmrc` gives the Node version)            | none (`.nvmrc` gives the Node version)                  |
+| Builds for other branches | off                                               | off                                                     |
 
 - `scripts/build-cloudflare.sh` reads `cloudflare.build.staging.env` before `cloudflare.build.env` for the two staging Workers: `PUBLIC_HOSTNAME` is `www.staging-datocms.com` in their bundle.
 - `DEPLOYMENT_DESTINATION` is `staging`: the pages have `noindex`, and the links go to `dashboard.staging-datocms.com`.
