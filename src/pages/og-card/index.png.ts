@@ -306,15 +306,16 @@ function markup(data: OgCardData, palette: OgPalette, layout: Layout, proof = ''
   });
 
   const line = (words: Word[]) =>
-    `<div style="${css({ display: 'flex', flexWrap: 'wrap' })}">${words
+    // The gap is the space between the words. It is not a margin of each
+    // word: if satori wraps a word, the word then starts at the left edge.
+    `<div style="${css({ display: 'flex', flexWrap: 'wrap', columnGap: `${size * 0.22}px` })}">${words
       .map(
-        (word, index) =>
+        (word) =>
           `<div style="${css({
             display: 'flex',
             color: word.quiet ? palette.accentHeadlineMuted : palette.onAccent,
             // A word never shrinks: a narrow line wraps, it does not squeeze its words.
             flexShrink: 0,
-            marginLeft: index > 0 ? `${size * 0.22}px` : '0px',
           })}">${escape(word.text)}</div>`,
       )
       .join('')}</div>`;
