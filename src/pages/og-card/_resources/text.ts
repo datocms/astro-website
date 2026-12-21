@@ -61,20 +61,140 @@ export function chip(text: string, border: string): string {
 /** The mean advance of a character of ABC Oracle Medium with the tracking of the title, in em. */
 export const ADVANCE = 0.5;
 
+/** The tracking of the title, in em. Each character gets it. */
+const TRACKING = -0.04;
+
 /**
- * The width of a text in mean characters (`ADVANCE`). A capital and a digit
- * are wider than the mean, a space and a mark are narrower: a title in
- * capitals ("JSON") takes more space than its count of characters.
+ * The advance of each character of ABC Oracle Medium, in em, with no
+ * tracking: the values of the font file (`advanceWidth / unitsPerEm`).
+ * Read them again from the file if the font changes.
+ */
+// prettier-ignore
+const ADVANCES: Record<string, number> = {
+  "0": 0.642,
+  "1": 0.395,
+  "2": 0.602,
+  "3": 0.597,
+  "4": 0.632,
+  "5": 0.592,
+  "6": 0.617,
+  "7": 0.499,
+  "8": 0.622,
+  "9": 0.618,
+  " ": 0.225,
+  "!": 0.28,
+  "\"": 0.406,
+  "#": 0.658,
+  "$": 0.62,
+  "%": 0.924,
+  "&": 0.703,
+  "'": 0.227,
+  "(": 0.332,
+  ")": 0.332,
+  "*": 0.52,
+  "+": 0.565,
+  ",": 0.257,
+  "-": 0.376,
+  ".": 0.255,
+  "/": 0.456,
+  ":": 0.257,
+  ";": 0.276,
+  "<": 0.579,
+  "=": 0.583,
+  ">": 0.58,
+  "?": 0.535,
+  "@": 0.878,
+  "A": 0.665,
+  "B": 0.624,
+  "C": 0.736,
+  "D": 0.724,
+  "E": 0.623,
+  "F": 0.559,
+  "G": 0.788,
+  "H": 0.723,
+  "I": 0.291,
+  "J": 0.547,
+  "K": 0.688,
+  "L": 0.52,
+  "M": 0.897,
+  "N": 0.754,
+  "O": 0.804,
+  "P": 0.609,
+  "Q": 0.804,
+  "R": 0.66,
+  "S": 0.668,
+  "T": 0.543,
+  "U": 0.693,
+  "V": 0.655,
+  "W": 0.935,
+  "X": 0.645,
+  "Y": 0.622,
+  "Z": 0.607,
+  "[": 0.333,
+  "\\": 0.456,
+  "]": 0.333,
+  "^": 0.518,
+  "_": 0.59,
+  "`": 0.6,
+  "a": 0.561,
+  "b": 0.614,
+  "c": 0.558,
+  "d": 0.614,
+  "e": 0.585,
+  "f": 0.379,
+  "g": 0.608,
+  "h": 0.577,
+  "i": 0.262,
+  "j": 0.262,
+  "k": 0.562,
+  "l": 0.263,
+  "m": 0.864,
+  "n": 0.577,
+  "o": 0.597,
+  "p": 0.614,
+  "q": 0.614,
+  "r": 0.39,
+  "s": 0.528,
+  "t": 0.363,
+  "u": 0.569,
+  "v": 0.522,
+  "w": 0.794,
+  "x": 0.524,
+  "y": 0.528,
+  "z": 0.483,
+  "{": 0.354,
+  "|": 0.289,
+  "}": 0.354,
+  "~": 0.502,
+  "’": 0.244,
+  "‘": 0.249,
+  "“": 0.439,
+  "”": 0.434,
+  "—": 0.886,
+  "–": 0.611,
+  "…": 0.765,
+  "é": 0.585,
+  "è": 0.585,
+  "à": 0.561,
+  "ò": 0.597,
+  "ù": 0.569,
+  "ü": 0.569,
+  "ö": 0.597,
+  "ä": 0.561,
+  "ß": 0.6,
+  "ç": 0.558,
+};
+
+/** The advance of a character that is not in `ADVANCES`, in em. */
+const OTHER = 0.6;
+
+/**
+ * The width of a text in mean characters (`ADVANCE`), with the advances of
+ * the font and the tracking of the title. The result is near the width that
+ * satori gives: the lines of the title then wrap where the card puts them.
  */
 export function units(text: string): number {
   let em = 0;
-  for (const char of text) {
-    if (/[A-Z]/.test(char)) em += char === 'I' ? 0.3 : char === 'M' || char === 'W' ? 0.82 : 0.66;
-    else if (/[0-9]/.test(char)) em += 0.56;
-    else if (/[a-z]/.test(char))
-      em += char === 'i' || char === 'l' ? 0.24 : char === 'm' || char === 'w' ? 0.76 : 0.5;
-    else if (/[\s.,:;'’!|]/.test(char)) em += 0.26;
-    else em += 0.55;
-  }
+  for (const char of text) em += (ADVANCES[char] ?? OTHER) + TRACKING;
   return em / ADVANCE;
 }

@@ -52,11 +52,19 @@ const STAT = { size: 96, label: 30, gap: 16 };
 const LADDER = { split: [104, 92, 80, 72, 64], full: [150, 132, 116, 104, 92, 80] };
 /** The smallest size of a title with a quiet run: below it, the title is alone. */
 const MIN_QUIET = { split: 64, full: 92 };
+/** The space between two words of the title, in em: the gap of a line. */
+const WORD_GAP = 0.22;
+/**
+ * The part of the column that the lines of the title use. `units` has the
+ * advances of the font, but not its kerning: the margin keeps a line that
+ * the estimate fits from going over the column, where satori wraps it.
+ */
+const SLACK = 0.98;
 
 type Word = { text: string; quiet: boolean };
 
 /** The lines of the words at a width in mean characters, the first line that is full first. */
-const SPACE = units(' ');
+const SPACE = WORD_GAP / ADVANCE;
 
 function wrap(words: Word[], perLine: number): Word[][] {
   const lines: Word[][] = [];
@@ -96,7 +104,7 @@ function fit(words: Word[], column: number, height: number, ladder: number[]) {
   const longest = Math.max(...words.map((word) => units(word.text)));
   let fallback: { size: number; lines: Word[][]; whole: true } | undefined;
   for (const size of ladder) {
-    const perLine = Math.floor(column / (size * ADVANCE));
+    const perLine = Math.floor((column * SLACK) / (size * ADVANCE));
     if (longest > perLine) continue;
     const lines = balance(words, perLine);
     if (lines.length * size > height) continue;
@@ -110,7 +118,7 @@ function fit(words: Word[], column: number, height: number, ladder: number[]) {
   }
   if (fallback) return fallback;
   const size = ladder[ladder.length - 1]!;
-  const perLine = Math.floor(column / (size * ADVANCE));
+  const perLine = Math.floor((column * SLACK) / (size * ADVANCE));
   const lines = wrap(words, perLine).slice(0, Math.max(1, Math.floor(height / size)));
   const last = lines[lines.length - 1]!;
   last[last.length - 1] = { ...last[last.length - 1]!, text: `${last[last.length - 1]!.text}…` };
@@ -308,7 +316,7 @@ function markup(data: OgCardData, palette: OgPalette, layout: Layout, proof = ''
   const line = (words: Word[]) =>
     // The gap is the space between the words. It is not a margin of each
     // word: if satori wraps a word, the word then starts at the left edge.
-    `<div style="${css({ display: 'flex', flexWrap: 'wrap', columnGap: `${size * 0.22}px` })}">${words
+    `<div style="${css({ display: 'flex', flexWrap: 'wrap', columnGap: `${size * WORD_GAP}px` })}">${words
       .map(
         (word) =>
           `<div style="${css({
