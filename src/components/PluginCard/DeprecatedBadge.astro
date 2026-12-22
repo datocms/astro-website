@@ -1,0 +1,24 @@
+---
+import { Tooltip } from '~/components/Tooltip';
+import symbol from '~/svg/icons/warning-fill.svg?raw';
+import styles from './badge.module.css';
+
+interface Props {
+  /**
+   * The size of the icon in px. Without it, the icon has the height of the
+   * capital letters of the text around it, as a letter of the text.
+   */
+  size?: number;
+  class?: string;
+}
+
+const { size, class: className } = Astro.props;
+---
+
+<Tooltip class:list={[styles.badge, className]}>
+  <span class={styles.icon} style={size ? `--badge-size: ${size}px` : undefined} aria-hidden="true">
+    <Fragment set:html={symbol} />
+  </span>
+  <span class="visuallyHidden">Deprecated plugin</span>
+  <Fragment slot="tooltip">Deprecated plugin</Fragment>
+</Tooltip>

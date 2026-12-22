@@ -11,7 +11,7 @@ import { DraftModeQueryListener } from '~/components/DraftModeQueryListener';
 import { Fact, Facts } from '~/components/Facts';
 import { Button } from '~/components/Button';
 import { Hero } from '~/components/Hero';
-import { OfficialBadge } from '~/components/PluginCard';
+import { DeprecatedBadge, OfficialBadge } from '~/components/PluginCard';
 import { ResponsiveImage } from '~/components/ResponsiveImage';
 import { ResponsiveImageFragment } from '~/components/ResponsiveImage/graphql';
 import { Section } from '~/components/Section';
@@ -23,7 +23,7 @@ import Layout from '~/layouts/Layout.astro';
 import { dashboardUrl } from '~/lib/datocms/dashboardUrl';
 import { executeQuery } from '~/lib/datocms/executeQuery';
 import { readFragment } from '~/lib/datocms/graphql';
-import { overrideSeo, seoOgType } from '~/lib/datocms/seo';
+import { overrideSeo, seoNoindex, seoOgType } from '~/lib/datocms/seo';
 import { formatLongDate } from '~/lib/format/date';
 import { getGravatarUrl } from '~/lib/gravatar';
 import { avoidAstroTypeCheckBug, notFoundResponse } from '~/lib/notFoundResponse';
@@ -79,7 +79,7 @@ const description = (() => {
 <Layout
   ogCard={pluginCard(page)}
   theme="blue"
-  seo={overrideSeo(page.seo, seoOgType('website'))}
+  seo={overrideSeo(page.seo, seoOgType('website'), page.manuallyDeprecated && seoNoindex())}
   headerVariant="accent"
 >
   <Hero variant="accent" headline={page.title}>
@@ -91,6 +91,14 @@ const description = (() => {
           <p class:list={[s.officialNote, 'labelMedium']}>
             <OfficialBadge size={16} class={s.officialBadge} />
             {detail.officialBadge}
+          </p>
+        )
+      }
+      {
+        page.manuallyDeprecated && (
+          <p class:list={[s.deprecatedNote, 'labelMedium']}>
+            <DeprecatedBadge size={16} class={s.deprecatedBadge} />
+            {detail.deprecated}
           </p>
         )
       }

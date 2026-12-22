@@ -88,6 +88,7 @@ export const groups = {
 export const detail = {
   install: 'Install plugin',
   officialBadge: 'DatoCMS Official Plugin',
+  deprecated: 'This plugin is deprecated and may no longer be maintained.',
   /** The card next to the facts: the same for each plugin. */
   noteTitle: 'Want a plugin that isn’t here?',
   noteBody: 'Learn how to create your own plugin, or copy and remix one, in our documentation.',

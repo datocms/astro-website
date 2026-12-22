@@ -73,6 +73,7 @@ export const query = graphql(
         installs
         lastUpdate
         readme
+        manuallyDeprecated
       }
     }
   `,
@@ -84,7 +85,7 @@ export const buildSitemapUrls: BuildSitemapUrlsFn = async (executeQueryOptions) 
     graphql(
       /* GraphQL */ `
         query BuildSitemapUrls {
-          entries: allPlugins(first: 500) {
+          entries: allPlugins(first: 500, filter: { manuallyDeprecated: { eq: false } }) {
             _publishedAt
             ...PluginUrlFragment
           }
