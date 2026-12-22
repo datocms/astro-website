@@ -27,8 +27,11 @@ Docs:
 - https://www.datocms.com/docs/content-delivery-api/authentication
 - https://www.datocms.com/docs/real-time-updates-api/api-reference
 
-## OAuth (MCP server)
+## MCP server
 
-The DatoCMS MCP server at https://mcp.datocms.com authenticates via OAuth: connect it from any MCP-compatible client and authorize through DatoCMS.
+The DatoCMS MCP server at https://mcp.datocms.com accepts two kinds of authentication:
+
+- **OAuth**: connect it from any MCP-compatible client and authorize through DatoCMS. Use this if you have a DatoCMS account.
+- **API token**: send an API token of a project with **"Access the Content Management API"** enabled, as `Authorization: Bearer <API_TOKEN>`. The connection reaches that project only. Use this if you log in to DatoCMS through SSO.
 
 Docs: https://www.datocms.com/docs/mcp-server
