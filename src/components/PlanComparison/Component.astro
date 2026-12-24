@@ -14,7 +14,7 @@ import type { RawApiTypes } from '@datocms/dashboard-client';
 import { sitePath } from '~/lib/datocms/gqlUrlBuilder/planFeature';
 import { readFragment, type FragmentOf } from '~/lib/datocms/graphql';
 import { planLimits } from '~/lib/pricing/perOwnerPricingPlans';
-import { formatLimitRaw } from '~/lib/pricing/planLimitsHelpers';
+import { limitGivesFeature } from '~/lib/pricing/planLimitsHelpers';
 import { PlanComparisonFeatureGroupFragment } from './graphql';
 import styles from './style.module.css';
 
@@ -66,7 +66,7 @@ const categories: (Omit<ComparisonCategory, 'rows'> & { rows: Row[] })[] = [
             ...plans.map((plan) => {
               const apiId = feature.relatedPricingHint?.apiId;
               const limit = apiId && planLimits(plan).find((l) => l.id === apiId);
-              return limit ? formatLimitRaw(limit) : feature.availableOnProfessionalPlan;
+              return limit ? limitGivesFeature(limit) : feature.availableOnProfessionalPlan;
             }),
             true,
           ],

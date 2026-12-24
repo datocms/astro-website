@@ -281,3 +281,14 @@ export const formatExtra = (limit: Limit) => {
     ? `€${limit.extra_packet_price} each`
     : `€${limit.extra_packet_price} per ${amount}`;
 };
+
+/**
+ * True when a plan has the feature that a limit describes. A quota (for
+ * example the sandbox environments) gives the feature when the plan
+ * includes one or more, or can buy more.
+ */
+export const limitGivesFeature = (limit: Limit): boolean => {
+  const included = formatLimitRaw(limit);
+  if (typeof included === 'boolean') return included;
+  return formatExtra(limit) !== null || !/^(0(\D|$)|-$)/.test(included);
+};
