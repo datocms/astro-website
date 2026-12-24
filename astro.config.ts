@@ -414,6 +414,15 @@ export default defineConfig({
         access: 'public',
         optional: true,
       }),
+      // Base URL of the API that gives the pricing plans
+      // (`src/lib/pricing/perOwnerPricingPlans.ts`). Set it in local dev to
+      // read a local account-api, for example `http://account-api.lvh.me:3001`.
+      // Without it, the client uses https://account-api.datocms.com.
+      DASHBOARD_API_BASE_URL: envField.string({
+        context: 'server',
+        access: 'public',
+        optional: true,
+      }),
     },
     validateSecrets: false,
   },

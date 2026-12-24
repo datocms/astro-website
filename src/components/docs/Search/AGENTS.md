@@ -2,7 +2,7 @@
 
 The search modal is the reference for each modal of the site. The short rule is in `DESIGN.md`, "Modals".
 
-A modal is a small page, not a box of boxes. The search (`src/components/docs/Search`) is the reference, and the dialog that compares the Free plan and the Professional plan (`src/pages/pricing/_sub/FreeLimitsDialog.astro`) follows it.
+A modal is a small page, not a box of boxes. The search (`src/components/docs/Search`) is the reference.
 
 - **Card:** below 768, a sheet that fills the screen. From 768, a card in the centre of the viewport, on the page ground (`--surface-default`), with the 8px radius and no shadow. The card is as tall as its content, and not taller than the viewport less 30px at the top and at the bottom: it never has empty space below its content. The page behind it is dimmed with `--scrim-modal`. In the dark scheme, a 1px ring in `--border-default` shows the edge of the card. The radius is the only one: nothing inside the card has a radius, except the controls (pills).
 - **Bands, not boxes:** the Full Bleed Rule applies inside the card. A coloured surface (a note, a warning, a row with a tint, the row under the pointer) goes from side to side of the card. A coloured box with a radius and a margin around it is not permitted. The card cuts the bands at its edges.

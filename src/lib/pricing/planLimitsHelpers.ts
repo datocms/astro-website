@@ -69,7 +69,15 @@ export const limitLabel = (limitId: string) => {
   }
 
   if (limitId === 'mux_streaming_seconds') {
-    return 'video streaming time';
+    return 'streaming';
+  }
+
+  if (limitId === 'roles') {
+    return 'role';
+  }
+
+  if (limitId === 'access_tokens') {
+    return 'API token';
   }
 
   if (limitId === 'items') {
@@ -101,7 +109,7 @@ export const limitLabel = (limitId: string) => {
 
 export const formatValue = (limitId: string, value: number): string => {
   if (limitId === 'support_level') {
-    return value === 1 ? 'Community-based' : 'Mon-Fri, response in 24h';
+    return value === 1 ? 'Community-based' : 'Mon–Fri, response in 24h';
   }
 
   if (limitId.endsWith('days')) {
@@ -153,13 +161,53 @@ export const formatLimit = (limit: Limit) => {
     limit.type === 'per_site_quota_managed_site_resource' ||
     limit.type === 'per_environment_quota_managed_site_resource'
   ) {
-    return `${formatLimitRaw(limit)} included per project`;
+    return `${formatLimitRaw(limit)} per project`;
   }
 
-  return limit.extra_packet_amount
-    ? `${formatLimitRaw(limit)} included`
-    : `${formatLimitRaw(limit)}`;
+  if (limit.type === 'allowlist_system_limit') {
+    return formatLimitRaw(limit);
+  }
+
+  if (
+    limit.type === 'owner_managed_resource' ||
+    limit.type === 'shared_quota_managed_site_resource' ||
+    limit.type === 'shared_quota_metered_site_resource'
+  ) {
+    return `${formatLimitRaw(limit)}`;
+  }
+
+  return unknownLimitType(limit);
 };
+
+// The names of the values of the allowlist limits, in the order of the
+// comparison table. A value with no name shows as it is.
+export const allowlistValueNames: Record<string, Record<string, string>> = {
+  hardcoded_role_types: {
+    admin: 'Admin',
+    editor: 'Editor',
+    contributor: 'Contributor',
+    viewer: 'Viewer',
+  },
+  hardcoded_access_token_roles_and_api_access: {
+    readonly: 'Content read-only',
+    content_editor: 'Content editor',
+    site_search: 'Site Search',
+  },
+};
+
+// The name of an allowlist row says that the plan has the feature (for
+// example "Custom roles"). A null value means no restriction: the plan has
+// the feature, like an activable feature that is available. A list means
+// that the plan has only the values in it, thus not the feature. The
+// sub-rows of the comparison table show the values of the list.
+export const formatAllowlist = (allowedValues: string[] | null): boolean => allowedValues === null;
+
+// TypeScript fails on the call to this function when a type of limit has no
+// branch. The API can send a new type before this code knows it: then the
+// value is a dash, and the page does not fail.
+function unknownLimitType(_limit: never): string {
+  return '-';
+}
 
 export const formatLimitRaw = (limit: Limit): string | boolean => {
   if (limit.type === 'activable_feature' || limit.type === 'boolean_system_limit') {
@@ -181,7 +229,19 @@ export const formatLimitRaw = (limit: Limit): string | boolean => {
     return perMonth(limit.id, formatValue(limit.id, limit.free_of_charge_per_environment_usage));
   }
 
-  return perMonth(limit.id, formatValue(limit.id, limit.free_of_charge_usage));
+  if (
+    limit.type === 'owner_managed_resource' ||
+    limit.type === 'shared_quota_managed_site_resource' ||
+    limit.type === 'shared_quota_metered_site_resource'
+  ) {
+    return perMonth(limit.id, formatValue(limit.id, limit.free_of_charge_usage));
+  }
+
+  if (limit.type === 'allowlist_system_limit') {
+    return formatAllowlist(limit.allowed_values);
+  }
+
+  return unknownLimitType(limit);
 };
 
 export const formatUpperBoundLimitRaw = (limit: Limit) => {
@@ -212,7 +272,23 @@ export const formatExtra = (limit: Limit) => {
     return null;
   }
 
+  const amount = formatValue(limit.id, limit.extra_packet_amount);
+
+  // The row of the extra names what the packet adds: the value gives only
+  // the price and the size of the packet. Each price on the page is a price
+  // per month, thus the value does not say "/mo".
   return limit.extra_packet_amount === 1
-    ? `€${limit.extra_packet_price}/mo per extra ${limitLabel(limit.id)}`
-    : `€${limit.extra_packet_price}/mo every ${formatValue(limit.id, limit.extra_packet_amount)} ${hasUnit(limit.id) ? ' of ' : ' '} extra ${limitLabel(limit.id).replace(/_/g, ' ')}`;
+    ? `€${limit.extra_packet_price} each`
+    : `€${limit.extra_packet_price} per ${amount}`;
+};
+
+/**
+ * True when a plan has the feature that a limit describes. A quota (for
+ * example the sandbox environments) gives the feature when the plan
+ * includes one or more, or can buy more.
+ */
+export const limitGivesFeature = (limit: Limit): boolean => {
+  const included = formatLimitRaw(limit);
+  if (typeof included === 'boolean') return included;
+  return formatExtra(limit) !== null || !/^(0(\D|$)|-$)/.test(included);
 };

@@ -1,14 +1,15 @@
 /*
  * The header row stays at the top of the viewport while the table scrolls.
- * Columns layout (1152+): 550 / 400 / 250 at 1320 (55fr / 40fr / 25fr),
- * 20px gap. The last column has no padding on the right: it goes to the
- * --frame-max edge. The enterprise value is 170px wide in it.
- * Compact layout (768+): 267 / 200 / 200 at 768 (4fr / 3fr / 3fr), also
+ * Columns layout (1152+): 55fr for the feature, 25fr for each plan, 20px
+ * gap. The last column has no padding on the right: it goes to the
+ * --frame-max edge.
+ * Compact layout (768+): 4fr for the feature, 3fr for each plan, also
  * with no padding on the right.
  * Above 1320 the grid stays --frame-max wide and centred (the cells start
  * in the 1260 content column); the backgrounds stay full width.
  * Stacked layout (393+): the feature name is on its own line, and the
- * two plan values are in two columns below it.
+ * plan values are in columns below it.
+ * The component gives the number of plan columns (--cmpPlans).
  */
 
 /* The wrapper adds no box: the section is the box. */
@@ -16,8 +17,12 @@
   display: contents;
 }
 
+/*
+ * Below 768 the table shows two plans (data-off on the cells of the other
+ * plans). The script gives each cell the order of its slot (--cmpSlot).
+ */
 .planComparison {
-  --cmpColumns: minmax(0, 1fr) minmax(0, 1fr);
+  --cmpColumns: repeat(2, minmax(0, 1fr));
   --cmpGap: var(--space-md);
   /* The end padding. The start padding is --content-inset. */
   --cmpInsetEnd: var(--content-inset);
@@ -33,7 +38,7 @@
 
 @media (min-width: 768px) {
   .planComparison {
-    --cmpColumns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr);
+    --cmpColumns: minmax(0, 4fr) repeat(var(--cmpPlans, 2), minmax(0, 3fr));
     /* The grid ends at the --frame-max edge: no padding on the right. */
     --cmpInsetEnd: calc(var(--content-inset) - var(--section-padding-x));
   }
@@ -41,7 +46,7 @@
 
 @media (min-width: 1152px) {
   .planComparison {
-    --cmpColumns: minmax(0, 55fr) minmax(0, 40fr) minmax(0, 25fr);
+    --cmpColumns: minmax(0, 55fr) repeat(var(--cmpPlans, 2), minmax(0, 25fr));
   }
 }
 
@@ -58,8 +63,13 @@
   padding-inline: var(--content-inset) var(--cmpInsetEnd);
 }
 
+/*
+ * From 768 each row is at least as high as a check icon (20px): rows with
+ * text and rows with checks then have the same height.
+ */
 @media (min-width: 768px) {
   .row {
+    grid-auto-rows: minmax(20px, auto);
     align-items: center;
   }
 }
@@ -87,6 +97,10 @@
   box-shadow: inset 0 -1px var(--border-default);
 }
 
+/*
+ * The switch is above the search. From 768 the cell is at the bottom of the
+ * header row: the search is on the line of the buttons of the plans.
+ */
 .searchCell {
   grid-column: 1 / -1;
 }
@@ -94,6 +108,7 @@
 @media (min-width: 768px) {
   .searchCell {
     grid-column: auto;
+    align-self: end;
   }
 
   .search {
@@ -101,13 +116,24 @@
   }
 }
 
+/*
+ * The search is a pill with the fill and the height of the small soft
+ * buttons of the header: all the controls of the header have one shape, and no line
+ * looks like a border of the table. Its text has the size of the body,
+ * smaller than the names of the plans.
+ */
 .search {
   display: flex;
   align-items: center;
   gap: var(--space-3xs);
-  padding-bottom: var(--space-2xs);
-  border-bottom: 1px solid var(--text-muted);
+  /* About the width of a plan column: the search is a control, not a bar. */
+  max-width: 240px;
+  min-height: 32px;
+  padding-inline: var(--space-xs);
+  border-radius: var(--radius-full);
+  background: var(--surface-button-soft);
   color: var(--text-muted);
+  cursor: text;
 }
 
 .search svg {
@@ -128,21 +154,48 @@
   outline: none;
 }
 
-.search:focus-within {
-  border-bottom-color: var(--text-primary);
+.search input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
 }
 
 /*
- * The switch "only show differences". It is below the
- * search line, in the muted colour of the search. The native checkbox
+ * The clear button of the browser, in the colours of the field: an X of
+ * the icon set (16px, as the search icon), muted, primary on hover. The
+ * SVG is only a mask, thus its colour has no effect.
+ */
+.search input::-webkit-search-cancel-button {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--text-muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .search input::-webkit-search-cancel-button:hover {
+    background: var(--text-primary);
+  }
+}
+
+.search:focus-within {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+/*
+ * The switch "show what every plan includes". It is above the
+ * search, in the muted colour of the search. The native checkbox
  * stays in the DOM for the keyboard and the screen readers; the track
  * shows its state.
  */
-.differences {
+.showAll {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2xs);
-  margin-top: var(--space-xs);
+  gap: var(--space-3xs);
+  margin-bottom: var(--space-sm);
   color: var(--text-muted);
   cursor: pointer;
 }
@@ -159,8 +212,8 @@
 .switchTrack {
   position: relative;
   flex: none;
-  width: 32px;
-  height: 18px;
+  width: 26px;
+  height: 14px;
   border-radius: var(--radius-full);
   background: var(--surface-inverse-faint);
   transition: background-color 150ms ease-out;
@@ -171,8 +224,8 @@
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 14px;
-  height: 14px;
+  width: 10px;
+  height: 10px;
   border-radius: var(--radius-full);
   background: var(--text-muted);
   transition:
@@ -186,7 +239,7 @@
 
 .switchInput:checked + .switchTrack::before {
   background: var(--surface-default);
-  transform: translateX(14px);
+  transform: translateX(12px);
 }
 
 .switchInput:focus-visible + .switchTrack {
@@ -194,7 +247,7 @@
   outline-offset: 2px;
 }
 
-.differences:has(.switchInput:checked) {
+.showAll:has(.switchInput:checked) {
   color: var(--text-primary);
 }
 
@@ -210,6 +263,78 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-2xs);
+}
+
+@media (max-width: 767px) {
+  .planComparison [data-col][data-off] {
+    display: none;
+  }
+
+  .planComparison [data-col] {
+    order: var(--cmpSlot, 0);
+  }
+
+  .planTitle {
+    display: none;
+  }
+
+  /*
+   * The cards above the table have the buttons. On a phone the sticky
+   * header stays short without them.
+   */
+  .planButton {
+    display: none;
+  }
+}
+
+/*
+ * The menu of the plan of a column, below 768: the name of the plan with a
+ * chevron. The native select opens the list of the plans.
+ */
+.planPick {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  color: var(--text-primary);
+}
+
+/*
+ * A native select is as wide as its longest option. field-sizing makes it
+ * as wide as the chosen plan, thus the chevron is next to the name.
+ */
+.planPick select {
+  field-sizing: content;
+  min-width: 0;
+  padding: 0 calc(16px + var(--space-4xs)) 0 0;
+  border: 0;
+  appearance: none;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/*
+ * The chevron goes back over the end padding of the select: it then stays
+ * next to the name, whatever the width of the label.
+ */
+.planPick svg {
+  flex: none;
+  margin-inline-start: -16px;
+  pointer-events: none;
+}
+
+.planPick select:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 768px) {
+  .planPick {
+    display: none;
+  }
 }
 
 /* The price is in the size of the values, below the name of the plan. */
@@ -325,7 +450,6 @@
 
   row-gap: var(--space-3xs);
   padding-block: var(--rowPaddingY);
-  border-bottom: 1px solid var(--border-default);
 }
 @media (min-width: 768px) {
   .row {
@@ -333,15 +457,82 @@
   }
 }
 
-/* The rows have no stripes. The row under the pointer gets a tint. */
+/*
+ * A group is a row and its sub-rows. A line closes each group. The rows
+ * have no stripes: the row under the pointer gets a tint. A group whose
+ * rows the filter hides all does not show.
+ */
+.group {
+  border-bottom: 1px solid var(--border-default);
+}
+
+.group:not(:has(> .row:not([hidden]))) {
+  display: none;
+}
+
 @media (hover: hover) {
   .row:hover {
     background: var(--surface-accent-faint);
   }
 }
 
+/*
+ * The last group of a category has no line and more space under it, before
+ * the header of the next category. The space is outside the tint.
+ */
+.group:not(:has(~ .group > .row:not([hidden]))) {
+  margin-bottom: var(--space-md);
+  border-bottom-color: transparent;
+}
+
 .row[hidden] {
   display: none;
+}
+
+/*
+ * With no script the switch does nothing: all the rows show. The counts are
+ * those of the filtered rows, thus they do not show.
+ */
+@media (scripting: none) {
+  .showAll,
+  .categoryTitle .count {
+    display: none;
+  }
+
+  .category[hidden],
+  .group:not(:has(> .row:not([hidden]))) {
+    display: block;
+  }
+
+  .row[hidden] {
+    display: grid;
+  }
+}
+
+/*
+ * In a group with sub-rows, the rows are close together, all at the same
+ * distance. The group has more space around it: the sub-rows read as parts
+ * of the row above them. Each row has the same padding above and below,
+ * thus the tint of a row is even. The space of the group is outside the
+ * tints.
+ *
+ * Specificity, on purpose: `.group:has() > .row` is more specific than
+ * `.row`, thus the smaller padding wins also from 768.
+ */
+.group:has(> .subRow:not([hidden])) {
+  padding-block: var(--space-xs);
+}
+
+.group:has(> .subRow:not([hidden])) > .row {
+  --rowPaddingY: var(--space-3xs);
+}
+
+/*
+ * The title row of the group has more space below it than the sub-rows
+ * between them. The space is a margin, thus it is outside the tint.
+ */
+.group:has(> .subRow:not([hidden])) > .row:where(:not(.subRow)) {
+  margin-bottom: var(--space-3xs);
 }
 
 /*
@@ -373,6 +564,19 @@
   }
 }
 
+/*
+ * From 768 the name of a sub-row is indented under the name of the row
+ * before it. In the stacked layout it is not: the values below the names
+ * have no indent, and the smaller size of the name shows the sub-row.
+ * `.subRow .feature` has more specificity than `.feature` on purpose: it
+ * changes only the start padding.
+ */
+@media (min-width: 768px) {
+  .subRow .feature {
+    padding-inline-start: calc(var(--cmpRowIndent) + var(--space-xs));
+  }
+}
+
 .value {
   color: var(--text-body);
 }
@@ -382,59 +586,40 @@
 }
 
 /*
- * Stacked layout: a vertical line between the two values, in the middle of
- * the gap.
- */
-@media (max-width: 767px) {
-  .enterprise {
-    position: relative;
-  }
-
-  .enterprise::before {
-    content: '';
-    position: absolute;
-    inset-block: 0;
-    left: calc(var(--cmpGap) / -2);
-    width: 1px;
-    background: var(--border-default);
-  }
-}
-
-/*
  * The lines after the first line of a value (for example the price of the
- * overage) are smaller and muted. Each line is a block. The line height
- * comes from .body.
+ * overage) are muted. Each line is a block. The size and the line height
+ * come from .caption.
  */
 .valueNote {
   display: block;
   margin-top: var(--space-5xs);
   color: var(--text-muted);
-  font-size: var(--type-s);
 }
 
-/* The icon is a solid circle with the check cut out. The row shows through the check. */
+/*
+ * The icon is a plain check mark, with no circle: a circle of 16px is not
+ * round on a 1x screen.
+ */
 .check {
   display: inline-flex;
   color: var(--text-primary);
   vertical-align: middle;
 }
 
-/* The SVG file has no size. Its circle is 16px wide in the 20px box. */
-.checkIcon {
-  display: flex;
-}
-
-.checkIcon svg {
-  width: 20px;
-  height: 20px;
+.check svg {
+  width: 16px;
+  height: 16px;
+  /* A thicker stroke than the other icons: the check is the value of the cell. */
+  stroke-width: 2.5;
 }
 
 .dash {
   display: inline-block;
   width: 13px;
   height: 2px;
-  border-radius: 10px;
-  background: var(--text-primary);
+  border-radius: var(--radius-full);
+  /* A plan without the feature: the colour of the row lines, so the checks lead. */
+  background: var(--border-default);
   vertical-align: middle;
 }
 
@@ -448,14 +633,24 @@
   display: inline-flex;
 }
 
+/*
+ * The icon always shows: it tells that the name has a description. With a
+ * pointer, the hover of the feature cell opens the bubble too.
+ */
 .infoButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  /* The icon has the size of the text of the name: the em comes from it. */
+  width: 1em;
+  height: 1em;
   border-radius: var(--radius-full);
   color: var(--text-muted);
+}
+
+.infoButton svg {
+  width: 0.8em;
+  height: 0.8em;
 }
 
 .info[data-open] .infoButton {
@@ -465,21 +660,6 @@
 .infoButton:focus-visible {
   outline: 2px solid var(--text-primary);
   outline-offset: 1px;
-}
-
-/*
- * With a pointer, the hover of the feature cell opens the bubble: the icon
- * shows only for the keyboard, when it has the focus. Touch screens have no
- * hover, thus they always show the icon.
- */
-@media (hover: hover) {
-  .infoButton {
-    opacity: 0;
-  }
-
-  .infoButton:focus-visible {
-    opacity: 1;
-  }
 }
 
 .tooltip {

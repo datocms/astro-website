@@ -1,5 +1,5 @@
 ---
-import { ChevronRight, Info, Search } from 'lucide';
+import { Check, ChevronDown, ChevronRight, Info, Search } from 'lucide';
 import { render as renderAsPlainText } from 'datocms-structured-text-to-plain-text';
 import { Button } from '~/components/Button';
 import { Icon } from '~/components/Icon';
@@ -10,13 +10,20 @@ import type {
   PlanComparisonData,
   PlanValue,
 } from '~/data/pricing';
+import type { RawApiTypes } from '@datocms/dashboard-client';
 import { sitePath } from '~/lib/datocms/gqlUrlBuilder/planFeature';
 import { readFragment, type FragmentOf } from '~/lib/datocms/graphql';
-import checkCircle from '~/svg/icons/check-circle-fill.svg?raw';
+import { planLimits } from '~/lib/pricing/perOwnerPricingPlans';
+import { limitGivesFeature } from '~/lib/pricing/planLimitsHelpers';
 import { PlanComparisonFeatureGroupFragment } from './graphql';
 import styles from './style.module.css';
 
 interface Props extends PlanComparisonData {
+  /**
+   * The plans of the API, in the order of the first columns. The last
+   * column is Enterprise.
+   */
+  plans: RawApiTypes.PerOwnerPricingPlan[];
   /** The first categories of the table. */
   categories?: ComparisonCategory[];
   /** The groups of features of the CMS, after `categories`. */
@@ -29,7 +36,7 @@ interface Props extends PlanComparisonData {
  */
 type Row = ComparisonRow & { infoText?: { value: unknown }; moreUrl?: string };
 
-const { headline, differencesLabel, columns } = Astro.props;
+const { headline, showAllLabel, columns, plans } = Astro.props;
 
 const categories: (Omit<ComparisonCategory, 'rows'> & { rows: Row[] })[] = [
   ...(Astro.props.categories ?? []),
@@ -51,13 +58,49 @@ const categories: (Omit<ComparisonCategory, 'rows'> & { rows: Row[] })[] = [
             undefined,
           // A search finds a feature also by its description, its group and its tags.
           keywords: [description, group.name, ...tags].filter(Boolean).join(' '),
-          pro: feature.availableOnProfessionalPlan,
-          enterprise: true,
+          // The value of a plan comes from the limit of the pricing hint. When
+          // the feature has no hint, or the plan does not send the limit, the
+          // value is the flag of the CMS: the CMS has one flag for all the
+          // plans of the API.
+          values: [
+            ...plans.map((plan) => {
+              const apiId = feature.relatedPricingHint?.apiId;
+              const limit = apiId && planLimits(plan).find((l) => l.id === apiId);
+              return limit ? limitGivesFeature(limit) : feature.availableOnProfessionalPlan;
+            }),
+            true,
+          ],
         };
       }),
     };
   }),
 ];
+
+// With the switch, the table shows at first only the rows with a difference
+// between the plans, in open categories. The script has the same rules.
+const onlyDifferences = Boolean(showAllLabel);
+const isSame = (row: Row) => row.values.every((value) => value === row.values[0]);
+const matches = (row: Row) => !onlyDifferences || !isSame(row);
+
+// A row and the sub-rows after it make one group: the pointer tints the
+// group, and the space around the group is the same above and below.
+function groupRows<T extends { sub?: boolean }>(rows: T[]): T[][] {
+  const groups: T[][] = [];
+  for (const row of rows) {
+    if (row.sub && groups.length > 0) groups.at(-1)!.push(row);
+    else groups.push([row]);
+  }
+  return groups;
+}
+
+// Below 768 the table shows two plans: the lead plan (the second column)
+// and the next one at first. A menu in the header of each column changes
+// its plan. The other columns have data-off.
+const pair = columns.length > 2 ? [1, 2] : [0, 1];
+const colAttrs = (i: number) => ({
+  'data-col': i,
+  'data-off': pair.includes(i) ? undefined : '',
+});
 
 const id = (s: string) =>
   s
@@ -67,41 +110,63 @@ const id = (s: string) =>
 ---
 
 <plan-comparison class={styles.root}>
-  <section class={styles.planComparison} data-plan-comparison data-density="dense">
+  <section
+    class={styles.planComparison}
+    style={`--cmpPlans: ${columns.length}`}
+    data-plan-comparison
+    data-density="dense"
+  >
     <h2 class:list={[styles.headline, 'headline']}>{headline}</h2>
 
     <div data-table-start></div>
     <div class={styles.header} data-header data-datocms-nomd>
       <div class={styles.searchCell}>
+        {
+          showAllLabel && (
+            <label class:list={[styles.showAll, 'labelMedium']}>
+              <input type="checkbox" role="switch" class={styles.switchInput} data-show-all />
+              <span class={styles.switchTrack} aria-hidden="true" />
+              <span class="capTrim">{showAllLabel}</span>
+            </label>
+          )
+        }
         <label class={styles.search}>
           <span class="visuallyHidden">Filter features</span>
-          <Icon icon={Search} width="24" height="24" />
+          <Icon icon={Search} width="16" height="16" />
           <input
             type="search"
-            class="title"
+            class="body"
             placeholder="Filter features…"
             autocomplete="off"
             data-search
           />
         </label>
-        {
-          differencesLabel && (
-            <label class:list={[styles.differences, 'labelMedium']}>
-              <input type="checkbox" role="switch" class={styles.switchInput} data-differences />
-              <span class={styles.switchTrack} aria-hidden="true" />
-              <span class="capTrim">{differencesLabel}</span>
-            </label>
-          )
-        }
       </div>
       {
-        columns.map((col) => (
-          <div class={styles.planCell} data-plan-cell>
+        columns.map((col, i) => (
+          <div class={styles.planCell} data-plan-cell {...colAttrs(i)}>
             <div class={styles.planName}>
-              <p class="title">{col.name}</p>
-              <p class:list={[styles.muted, 'body', 'tabular']}>{col.price}</p>
+              <p class:list={[styles.planTitle, 'title']}>{col.name}</p>
+              <label class={styles.planPick}>
+                <span class="visuallyHidden">Plan in this column</span>
+                <select class="title" data-plan-pick>
+                  {columns.map((option, j) => (
+                    <option value={j} selected={j === i}>
+                      {option.name}
+                    </option>
+                  ))}
+                </select>
+                <Icon icon={ChevronDown} width="16" height="16" />
+              </label>
+              <p class:list={[styles.muted, 'caption', 'tabular']}>{col.price}</p>
             </div>
-            <Button variant={col.button.variant} arrow={col.button.arrow} href={col.button.href}>
+            <Button
+              class={styles.planButton}
+              variant={col.button.variant}
+              size="s"
+              arrow={col.button.arrow}
+              href={col.button.href}
+            >
               {col.button.label}
             </Button>
           </div>
@@ -111,7 +176,13 @@ const id = (s: string) =>
 
     {
       categories.map((cat) => (
-        <details class={styles.category} open={cat.open} data-category>
+        <details
+          class={styles.category}
+          open={onlyDifferences ? cat.rows.some(matches) : cat.open}
+          hidden={!cat.rows.some(matches)}
+          data-category
+          data-open-at-first={cat.open || undefined}
+        >
           <summary class={styles.categoryHeader}>
             <span class={styles.chevron} aria-hidden="true">
               <Icon icon={ChevronRight} width="16" height="16" />
@@ -119,94 +190,107 @@ const id = (s: string) =>
             <span class:list={[styles.categoryTitle, 'title']}>
               {cat.title}
               <span class:list={[styles.count, 'tabular']} data-count data-datocms-nomd>
-                {cat.rows.length}
+                {cat.rows.filter(matches).length}
               </span>
             </span>
           </summary>
           <div role="list">
-            {cat.rows.map((row) => {
-              const hasInfo = Boolean(row.info || row.infoText);
-              const tipId = hasInfo ? `tip-${id(cat.title)}-${id(row.feature)}` : undefined;
-              // The search finds the name and the keywords of the row.
-              const searchText = [row.feature, row.keywords]
-                .filter(Boolean)
-                .join(' ')
-                .toLowerCase();
-              return (
-                <div
-                  class={styles.row}
-                  role="listitem"
-                  data-row
-                  data-name={searchText}
-                  data-same={row.pro === row.enterprise || undefined}
-                >
-                  <div class={styles.feature}>
-                    <span class="body" data-datocms-as-tag="h4">
-                      {row.feature}
-                    </span>
-                    {hasInfo && (
-                      <span class={styles.info}>
-                        <button
-                          type="button"
-                          class={styles.infoButton}
-                          aria-describedby={tipId}
-                          aria-expanded="false"
-                          data-info-button
-                          data-datocms-nomd
-                        >
-                          <span class="visuallyHidden">About {row.feature}</span>
-                          <Icon icon={Info} width="16" height="16" />
-                        </button>
-                        {/* A bubble with a link is not a tooltip: a tooltip has no interactive content. */}
-                        <span
-                          id={tipId}
-                          role={row.moreUrl ? undefined : 'tooltip'}
-                          class:list={[styles.tooltip, 'body']}
-                          data-bubble
-                          data-datocms-as-tag="p"
-                        >
-                          {row.infoText ? <InlineParagraphs data={row.infoText} /> : row.info}
-                          {row.moreUrl && (
-                            <>
-                              {' '}
-                              <a class={styles.tooltipLink} href={row.moreUrl}>
-                                Learn more<span aria-hidden="true"> →</span>
-                              </a>
-                            </>
-                          )}
-                        </span>
-                      </span>
-                    )}
-                  </div>
-                  {([row.pro, row.enterprise] as PlanValue[]).map((value, i) => (
+            {groupRows(cat.rows).map((group) => (
+              <div class={styles.group} role="none">
+                {group.map((row) => {
+                  const hasInfo = Boolean(row.info || row.infoText);
+                  const tipId = hasInfo ? `tip-${id(cat.title)}-${id(row.feature)}` : undefined;
+                  // The search finds the name and the keywords of the row.
+                  const searchText = [row.feature, row.keywords]
+                    .filter(Boolean)
+                    .join(' ')
+                    .toLowerCase();
+                  // The row at the top of a group shows with each of its sub-rows.
+                  const hidden = !matches(row) && (row.sub || !group.some(matches));
+                  return (
                     <div
-                      class:list={[styles.value, i === 1 && styles.enterprise, 'body', 'tabular']}
+                      class:list={[styles.row, row.sub && styles.subRow]}
+                      role="listitem"
+                      aria-level={row.sub ? 2 : undefined}
+                      data-row
+                      data-name={searchText}
+                      data-same={isSame(row) || undefined}
+                      hidden={hidden}
                     >
-                      <span class="visuallyHidden">{columns[i]!.name}: </span>
-                      {value === true ? (
-                        <span class={styles.check}>
-                          <span class={styles.checkIcon} aria-hidden="true">
-                            <Fragment set:html={checkCircle} />
+                      <div class={styles.feature}>
+                        {/* The name of a sub-row has the size of the values. */}
+                        <span class={row.sub ? 'caption' : 'body'} data-datocms-as-tag="h4">
+                          {row.feature}
+                        </span>
+                        {hasInfo && (
+                          <span class:list={[styles.info, row.sub ? 'caption' : 'body']}>
+                            <button
+                              type="button"
+                              class={styles.infoButton}
+                              aria-describedby={tipId}
+                              aria-expanded="false"
+                              data-info-button
+                              data-datocms-nomd
+                            >
+                              <span class="visuallyHidden">About {row.feature}</span>
+                              <Icon icon={Info} />
+                            </button>
+                            {/* A bubble with a link is not a tooltip: a tooltip has no interactive content. */}
+                            <span
+                              id={tipId}
+                              role={row.moreUrl ? undefined : 'tooltip'}
+                              class:list={[styles.tooltip, 'body']}
+                              data-bubble
+                              data-datocms-as-tag="p"
+                            >
+                              {row.infoText ? <InlineParagraphs data={row.infoText} /> : row.info}
+                              {row.moreUrl && (
+                                <>
+                                  {' '}
+                                  <a class={styles.tooltipLink} href={row.moreUrl}>
+                                    Learn more<span aria-hidden="true"> →</span>
+                                  </a>
+                                </>
+                              )}
+                            </span>
                           </span>
-                          <span class="visuallyHidden">Included</span>
-                        </span>
-                      ) : value === false ? (
-                        <span class={styles.dash}>
-                          <span class="visuallyHidden">Not included</span>
-                        </span>
-                      ) : (
-                        value.split('\n').map((line, j) => (
-                          <>
-                            {j > 0 && ' '}
-                            <span class:list={[j > 0 && styles.valueNote]}>{line}</span>
-                          </>
-                        ))
-                      )}
+                        )}
+                      </div>
+                      {row.values.map((value: PlanValue, i) => (
+                        <div
+                          class:list={[
+                            styles.value,
+                            i === row.values.length - 1 && styles.enterprise,
+                            'caption',
+                            'tabular',
+                          ]}
+                          {...colAttrs(i)}
+                        >
+                          <span class="visuallyHidden">{columns[i]!.name}: </span>
+                          {value === true ? (
+                            <span class={styles.check}>
+                              <Icon icon={Check} />
+                              <span class="visuallyHidden">Included</span>
+                            </span>
+                          ) : value === false ? (
+                            <span class={styles.dash}>
+                              <span class="visuallyHidden">Not included</span>
+                            </span>
+                          ) : (
+                            value.split('\n').map((line, j) => (
+                              <>
+                                {j > 0 && ' '}
+                                <span class:list={[j > 0 && styles.valueNote]}>{line}</span>
+                              </>
+                            ))
+                          )}
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              );
-            })}
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </details>
       ))
@@ -234,6 +318,7 @@ const id = (s: string) =>
       parsedCallback() {
         this.setUpTips();
         this.setUpFilters();
+        this.setUpPlanPicks();
         this.setUpStickyHeader();
       }
 
@@ -255,10 +340,11 @@ const id = (s: string) =>
       // viewport: then the CSS shows its bottom line.
       setUpStickyHeader() {
         const header = this.$('[data-header]');
-        const plan = this.$('[data-plan-cell]');
         const start = this.$('[data-table-start]');
 
         const resize = new ResizeObserver(() => {
+          // Below 768 some plan cells do not show: measure a visible one.
+          const plan = this.$('[data-plan-cell]:not([data-off])');
           const box = header.getBoundingClientRect();
           const paddingTop = parseFloat(getComputedStyle(header).paddingTop);
           const hide = Math.max(0, plan.getBoundingClientRect().top - box.top - paddingTop);
@@ -277,6 +363,36 @@ const id = (s: string) =>
         intersection.observe(start);
 
         this.#observers.push(resize, intersection);
+      }
+
+      // Below 768 the table shows two plans, in two slots. The menu of a
+      // column puts the chosen plan in the slot of that column. When the
+      // chosen plan is in the other slot, the two plans change places. Each
+      // cell of a plan gets data-off when the plan does not show, and the
+      // order of its slot. The menu of each cell keeps its own plan.
+      setUpPlanPicks() {
+        const cells = this.$$<HTMLElement>('[data-col]');
+        const picks = this.$$<HTMLSelectElement>('[data-plan-pick]');
+        const pair = picks
+          .map((pick, i) => (pick.closest('[data-off]') ? -1 : i))
+          .filter((i) => i >= 0);
+
+        for (const [i, pick] of picks.entries()) {
+          this.on(pick, 'change', () => {
+            const chosen = Number(pick.value);
+            pick.value = String(i);
+            const slot = pair.indexOf(i);
+            const other = pair.indexOf(chosen);
+            if (other >= 0) pair[other] = i;
+            pair[slot] = chosen;
+            for (const cell of cells) {
+              const col = Number(cell.dataset.col);
+              cell.toggleAttribute('data-off', !pair.includes(col));
+              cell.style.setProperty('--cmpSlot', String(Math.max(0, pair.indexOf(col))));
+            }
+            picks[chosen]?.focus();
+          });
+        }
       }
 
       // Tooltips: a click or a tap on the icon opens or closes its bubble.
@@ -332,24 +448,28 @@ const id = (s: string) =>
       }
 
       // Search: show only the rows whose name (or keywords) contains the
-      // query. The switch "only show differences" (when the table has one)
-      // hides the rows with the same value on the two plans. The two filters
-      // do not work together: a search turns the switch off, and the switch
-      // clears the search. Categories with no match go away; categories with
-      // a match open. When no filter is active again, the categories get
-      // their open state from before the filter.
+      // query. With no query, the switch "show what every plan includes" (when
+      // the table has one) is the filter: when it is off, the rows with the
+      // same value on all the plans do not show. A search looks in all the rows, also
+      // when the switch is off, and a change of the switch clears the search.
+      // Categories with no match go away; categories with a match open. When
+      // no filter is active, the categories get their open state from before
+      // the filter.
       setUpFilters() {
         const input = this.$<HTMLInputElement>('[data-search]');
         // The switch shows only when the page gives its label.
-        const differences = this.querySelector<HTMLInputElement>('[data-differences]');
+        const showAll = this.querySelector<HTMLInputElement>('[data-show-all]');
         const empty = this.$('[data-empty]');
         const start = this.$('[data-table-start]');
         const categories = this.$$<HTMLDetailsElement>('[data-category]');
-        let saved: boolean[] | null = null;
+        // The page starts with a filter when it has the switch.
+        let saved: boolean[] | null = showAll
+          ? categories.map((c) => c.hasAttribute('data-open-at-first'))
+          : null;
 
         const apply = () => {
           const query = input.value.trim().toLowerCase();
-          const onlyDifferences = differences?.checked ?? false;
+          const onlyDifferences = !query && showAll?.checked === false;
           const filtering = Boolean(query) || onlyDifferences;
           if (filtering && !saved) saved = categories.map((c) => c.open);
           let total = 0;
@@ -362,6 +482,16 @@ const id = (s: string) =>
                 (!onlyDifferences || !row.hasAttribute('data-same'));
               row.hidden = !match;
               if (match) count += 1;
+            }
+            // A sub-row is a part of the row at the top of its group. When a
+            // sub-row shows, that row shows too, as its context. The count
+            // does not include it.
+            for (const row of rows) {
+              if (row.hidden || !row.hasAttribute('aria-level')) continue;
+              const title = row.parentElement?.querySelector<HTMLElement>(
+                '[data-row]:not([aria-level])',
+              );
+              if (title) title.hidden = false;
             }
             total += count;
             cat.hidden = count === 0;
@@ -376,14 +506,13 @@ const id = (s: string) =>
           empty.hidden = total > 0;
         };
 
-        this.on(input, 'input', () => {
-          if (differences && input.value.trim()) differences.checked = false;
-          apply();
-        });
+        this.on(input, 'input', apply);
 
-        if (differences) {
-          this.on(differences, 'change', () => {
-            if (differences.checked) input.value = '';
+        if (showAll) {
+          // A browser can restore the switch as the visitor left it.
+          if (showAll.checked) apply();
+          this.on(showAll, 'change', () => {
+            input.value = '';
             apply();
             // The table gets shorter or longer. When the start of the table is
             // above the viewport, go back to it.
