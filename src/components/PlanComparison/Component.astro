@@ -36,7 +36,7 @@ interface Props extends PlanComparisonData {
  */
 type Row = ComparisonRow & { infoText?: { value: unknown }; moreUrl?: string };
 
-const { headline, differencesLabel, columns, plans } = Astro.props;
+const { headline, showAllLabel, columns, plans } = Astro.props;
 
 const categories: (Omit<ComparisonCategory, 'rows'> & { rows: Row[] })[] = [
   ...(Astro.props.categories ?? []),
@@ -75,6 +75,12 @@ const categories: (Omit<ComparisonCategory, 'rows'> & { rows: Row[] })[] = [
     };
   }),
 ];
+
+// With the switch, the table shows at first only the rows with a difference
+// between the plans, in open categories. The script has the same rules.
+const onlyDifferences = Boolean(showAllLabel);
+const isSame = (row: Row) => row.values.every((value) => value === row.values[0]);
+const matches = (row: Row) => !onlyDifferences || !isSame(row);
 
 // A row and the sub-rows after it make one group: the pointer tints the
 // group, and the space around the group is the same above and below.
@@ -116,11 +122,11 @@ const id = (s: string) =>
     <div class={styles.header} data-header data-datocms-nomd>
       <div class={styles.searchCell}>
         {
-          differencesLabel && (
-            <label class:list={[styles.differences, 'labelMedium']}>
-              <input type="checkbox" role="switch" class={styles.switchInput} data-differences />
+          showAllLabel && (
+            <label class:list={[styles.showAll, 'labelMedium']}>
+              <input type="checkbox" role="switch" class={styles.switchInput} data-show-all />
               <span class={styles.switchTrack} aria-hidden="true" />
-              <span class="capTrim">{differencesLabel}</span>
+              <span class="capTrim">{showAllLabel}</span>
             </label>
           )
         }
@@ -170,7 +176,13 @@ const id = (s: string) =>
 
     {
       categories.map((cat) => (
-        <details class={styles.category} open={cat.open} data-category>
+        <details
+          class={styles.category}
+          open={onlyDifferences ? cat.rows.some(matches) : cat.open}
+          hidden={!cat.rows.some(matches)}
+          data-category
+          data-open-at-first={cat.open || undefined}
+        >
           <summary class={styles.categoryHeader}>
             <span class={styles.chevron} aria-hidden="true">
               <Icon icon={ChevronRight} width="16" height="16" />
@@ -178,7 +190,7 @@ const id = (s: string) =>
             <span class:list={[styles.categoryTitle, 'title']}>
               {cat.title}
               <span class:list={[styles.count, 'tabular']} data-count data-datocms-nomd>
-                {cat.rows.length}
+                {cat.rows.filter(matches).length}
               </span>
             </span>
           </summary>
@@ -193,6 +205,8 @@ const id = (s: string) =>
                     .filter(Boolean)
                     .join(' ')
                     .toLowerCase();
+                  // The row at the top of a group shows with each of its sub-rows.
+                  const hidden = !matches(row) && (row.sub || !group.some(matches));
                   return (
                     <div
                       class:list={[styles.row, row.sub && styles.subRow]}
@@ -200,7 +214,8 @@ const id = (s: string) =>
                       aria-level={row.sub ? 2 : undefined}
                       data-row
                       data-name={searchText}
-                      data-same={row.values.every((value) => value === row.values[0]) || undefined}
+                      data-same={isSame(row) || undefined}
+                      hidden={hidden}
                     >
                       <div class={styles.feature}>
                         {/* The name of a sub-row has the size of the values. */}
@@ -433,24 +448,28 @@ const id = (s: string) =>
       }
 
       // Search: show only the rows whose name (or keywords) contains the
-      // query. The switch "only show differences" (when the table has one)
-      // hides the rows with the same value on all the plans. The two filters
-      // do not work together: a search turns the switch off, and the switch
-      // clears the search. Categories with no match go away; categories with
-      // a match open. When no filter is active again, the categories get
-      // their open state from before the filter.
+      // query. With no query, the switch "show what every plan includes" (when
+      // the table has one) is the filter: when it is off, the rows with the
+      // same value on all the plans do not show. A search looks in all the rows, also
+      // when the switch is off, and a change of the switch clears the search.
+      // Categories with no match go away; categories with a match open. When
+      // no filter is active, the categories get their open state from before
+      // the filter.
       setUpFilters() {
         const input = this.$<HTMLInputElement>('[data-search]');
         // The switch shows only when the page gives its label.
-        const differences = this.querySelector<HTMLInputElement>('[data-differences]');
+        const showAll = this.querySelector<HTMLInputElement>('[data-show-all]');
         const empty = this.$('[data-empty]');
         const start = this.$('[data-table-start]');
         const categories = this.$$<HTMLDetailsElement>('[data-category]');
-        let saved: boolean[] | null = null;
+        // The page starts with a filter when it has the switch.
+        let saved: boolean[] | null = showAll
+          ? categories.map((c) => c.hasAttribute('data-open-at-first'))
+          : null;
 
         const apply = () => {
           const query = input.value.trim().toLowerCase();
-          const onlyDifferences = differences?.checked ?? false;
+          const onlyDifferences = !query && showAll?.checked === false;
           const filtering = Boolean(query) || onlyDifferences;
           if (filtering && !saved) saved = categories.map((c) => c.open);
           let total = 0;
@@ -487,14 +506,13 @@ const id = (s: string) =>
           empty.hidden = total > 0;
         };
 
-        this.on(input, 'input', () => {
-          if (differences && input.value.trim()) differences.checked = false;
-          apply();
-        });
+        this.on(input, 'input', apply);
 
-        if (differences) {
-          this.on(differences, 'change', () => {
-            if (differences.checked) input.value = '';
+        if (showAll) {
+          // A browser can restore the switch as the visitor left it.
+          if (showAll.checked) apply();
+          this.on(showAll, 'change', () => {
+            input.value = '';
             apply();
             // The table gets shorter or longer. When the start of the table is
             // above the viewport, go back to it.

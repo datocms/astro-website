@@ -186,12 +186,12 @@
 }
 
 /*
- * The switch "only show differences". It is above the
+ * The switch "show what every plan includes". It is above the
  * search, in the muted colour of the search. The native checkbox
  * stays in the DOM for the keyboard and the screen readers; the track
  * shows its state.
  */
-.differences {
+.showAll {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3xs);
@@ -247,7 +247,7 @@
   outline-offset: 2px;
 }
 
-.differences:has(.switchInput:checked) {
+.showAll:has(.switchInput:checked) {
   color: var(--text-primary);
 }
 
@@ -487,6 +487,26 @@
 
 .row[hidden] {
   display: none;
+}
+
+/*
+ * With no script the switch does nothing: all the rows show. The counts are
+ * those of the filtered rows, thus they do not show.
+ */
+@media (scripting: none) {
+  .showAll,
+  .categoryTitle .count {
+    display: none;
+  }
+
+  .category[hidden],
+  .group:not(:has(> .row:not([hidden]))) {
+    display: block;
+  }
+
+  .row[hidden] {
+    display: grid;
+  }
 }
 
 /*

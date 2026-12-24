@@ -86,11 +86,12 @@ export interface PlanColumn {
 export interface PlanComparisonData {
   headline: string;
   /**
-   * The label of a switch next to the search. When it is on, the table
-   * hides the rows that have the same value on all the plans.
-   * Without a label, there is no switch.
+   * The label of a switch next to the search. The switch is off at first,
+   * and the table hides the rows that have the same value on all the plans.
+   * When it is on, the table shows all the rows. Without a label, there is
+   * no switch, and the table shows all the rows.
    */
-  differencesLabel?: string;
+  showAllLabel?: string;
   /** The plans of the API, then Enterprise. */
   columns: PlanColumn[];
 }
@@ -180,7 +181,7 @@ export const enterprisePlan: PricingPlan = {
 /** The columns of the plans of the API come from the page. */
 export const comparison: Omit<PlanComparisonData, 'columns'> = {
   headline: 'Compare plans',
-  differencesLabel: 'Only show differences',
+  showAllLabel: 'Show what every plan includes',
 };
 
 /** The last column of the comparison table. */
