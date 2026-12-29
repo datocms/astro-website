@@ -208,6 +208,7 @@ export const redirects: Record<string, string> = {
   '/use-cases/headless-ecommerce': '/case-studies',
   '/use-cases/headless-cms-knowledge-management': '/case-studies',
   '/partners/boldboy': '/partners/peter-coolen',
+  '/partners/jespercodes': '/partners/lund-consult',
   '/marketplace/starters/nuxt-js-blog': '/blog/how-to-build-a-nuxt-blog',
   '/docs/building-plugins/publishing': '/docs/plugin-sdk/publishing-to-the-plugin-directory',
   '/docs/pro-tips/create-a-select-with-a-single-line-string-field':
